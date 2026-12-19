@@ -1,0 +1,155 @@
+/* HOPE Atlas shared helpers: i18n, formatting, safe links, tooltips, base map. No external services. */
+(function () {
+  const H = (window.H = {});
+  H.ROUTES = ['Central', 'Eastern', 'Western'];
+  H.LANGS = ['en', 'it', 'fr', 'es', 'el', 'ar', 'tr'];
+  H.dict = {}; H.en = {}; H.lang = 'en'; H.vars = {};
+  H.base = document.currentScript ? new URL('.', document.currentScript.src).href : './';
+
+  H.loadJSON = (url) => fetch(url, { credentials: 'same-origin' }).then((r) => { if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); });
+
+  H.t = (key, vars) => {
+    let s = H.dict[key] ?? H.en[key] ?? key;
+    if (typeof s !== 'string') return key;
+    return s.replace(/\{(\w+)\}/g, (m, k) => { const v = (vars || H.vars)[k]; return v === undefined ? m : String(v); });
+  };
+  H.tc = (corridor) => (H.dict.corr && H.dict.corr[corridor]) || corridor;
+  H.locale = () => (H.lang === 'ar' ? 'ar-u-nu-latn' : H.lang);
+  H.nf = (n) => (n == null || isNaN(n) ? '–' : new Intl.NumberFormat(H.locale()).format(Math.round(n)));
+  H.nf1 = (n) => new Intl.NumberFormat(H.locale(), { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(n);
+  H.pct = (x) => new Intl.NumberFormat(H.locale(), { style: 'percent', maximumFractionDigits: 0 }).format(x);
+  H.month = (m, len) => new Intl.DateTimeFormat(H.locale(), { month: len || 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2020, m - 1, 1)));
+  H.date = (iso, opts) => new Intl.DateTimeFormat(H.locale(), Object.assign({ day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }, opts || {})).format(new Date(iso));
+  H.safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null);
+
+  /* [label](https://…) → link; everything else is text. Never uses innerHTML. */
+  H.md = (el, text) => {
+    el.replaceChildren();
+    const re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+(?:\([^)\s]*\)[^)\s]*)*)\)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) el.append(text.slice(last, m.index));
+      const a = document.createElement('a'); a.href = m[2]; a.textContent = m[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; el.append(a);
+      last = re.lastIndex;
+    }
+    if (last < text.length) el.append(text.slice(last));
+  };
+
+  H.applyI18n = (root) => {
+    const r = root || document;
+    r.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = H.t(el.dataset.i18n); });
+    r.querySelectorAll('[data-i18n-label]').forEach((el) => el.setAttribute('aria-label', H.t(el.dataset.i18nLabel)));
+    r.querySelectorAll('[data-md]').forEach((el) => H.md(el, H.t(el.dataset.md)));
+    r.querySelectorAll('[data-t]').forEach((el) => H.md(el, H.t(el.dataset.t)));
+  };
+
+  H.setLang = async (code) => {
+    if (!H.LANGS.includes(code)) code = 'en';
+    if (!Object.keys(H.en).length) H.en = await H.loadJSON(H.base + 'i18n/en.json');
+    H.dict = code === 'en' ? H.en : await H.loadJSON(H.base + 'i18n/' + code + '.json').catch(() => H.en);
+    H.lang = code;
+    document.documentElement.lang = code;
+    document.documentElement.dir = H.dict.dir || 'ltr';
+    try { localStorage.setItem('hope-lang', code); } catch (e) { /* storage off */ }
+    const note = document.getElementById('trnote'); if (note) note.hidden = code === 'en';
+    H.applyI18n();
+  };
+  H.initialLang = () => {
+    const q = new URLSearchParams(location.search).get('lang');
+    let saved = null; try { saved = localStorage.getItem('hope-lang'); } catch (e) { /* */ }
+    const nav = (navigator.language || 'en').slice(0, 2);
+    return [q, saved, nav].find((c) => c && H.LANGS.includes(c)) || 'en';
+  };
+
+  H.cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  H.col = (route) => H.cssVar('--c-' + String(route).toLowerCase()) || H.cssVar('--accent');
+  H.tip = (box) => { let t = box.querySelector(':scope > .tt'); if (!t) { t = document.createElement('div'); t.className = 'tt'; t.hidden = true; box.appendChild(t); } return t; };
+  H.place = (box, t, x, y) => {
+    t.hidden = false; const bw = box.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+    let L = x + 14; if (L + tw > bw - 4) L = Math.max(4, x - tw - 14);
+    let T = y - th - 10; if (T < 4) T = y + 14;
+    t.style.left = L + 'px'; t.style.top = T + 'px';
+  };
+  H.line = (tt, text, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; tt.append(d); return d; };
+  H.legend = (el) => el.replaceChildren(...H.ROUTES.map((r) => { const s = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = H.col(r); s.append(i, H.t(r) + ' ' + H.t('route_suffix')); return s; }));
+
+  H.BBOX = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[-6.5, 30], [-6.5, 46], [37, 46], [37, 30], [-6.5, 30]]] } };
+  /* Base map: land outline, zoom and pan. Returns the projection and a group to draw into. */
+  H.mapBase = (el, land, opts) => {
+    const o = Object.assign({ ratio: 0.6, bbox: H.BBOX, label: '' }, opts || {});
+    const W = Math.max(280, el.clientWidth), Hh = Math.round(W * o.ratio);
+    el.replaceChildren();
+    const proj = d3.geoMercator().fitExtent([[4, 4], [W - 4, Hh - 4]], o.bbox);
+    const path = d3.geoPath(proj);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('viewBox', `0 0 ${W} ${Hh}`).style('display', 'block').attr('role', 'img').attr('aria-label', o.label);
+    svg.append('rect').attr('width', W).attr('height', Hh).style('fill', 'var(--bg)');
+    const zg = svg.append('g');
+    if (land) zg.append('path').datum(land).attr('d', path).style('fill', 'var(--panel)').style('stroke', 'var(--axis)').style('stroke-width', 0.5).style('vector-effect', 'non-scaling-stroke');
+    return { svg, proj, path, zg, W, H: Hh };
+  };
+  H.zoomable = (m, state, onZoom) => {
+    const z = d3.zoom().scaleExtent([1, 14]).translateExtent([[0, 0], [m.W, m.H]]).on('zoom', (ev) => {
+      m.zg.attr('transform', ev.transform); if (state) state.zoom = { x: ev.transform.x / m.W, y: ev.transform.y / m.W, k: ev.transform.k }; if (onZoom) onZoom(ev.transform.k);
+    });
+    m.svg.call(z);
+    if (state && state.zoom) { const s = state.zoom; m.svg.call(z.transform, d3.zoomIdentity.translate(s.x * m.W, s.y * m.W).scale(s.k)); }
+    return z;
+  };
+
+  /* Schematic corridor lines (departure area → arrival area). Not boat tracks. */
+  H.CORRIDOR_LINES = [
+    { c: 'Western Libya–Italy, Malta', r: 'Central', pts: [[12.4, 32.95], [12.6, 35.45]] },
+    { c: 'Western Libya–Italy, Malta', r: 'Central', pts: [[13.2, 32.9], [14.4, 35.85]] },
+    { c: 'Tunisia–Italy', r: 'Central', pts: [[10.8, 34.75], [12.55, 35.5]] },
+    { c: 'Eastern Libya–Italy', r: 'Central', pts: [[20.1, 32.2], [16.6, 38.1]] },
+    { c: 'Egypt–Italy', r: 'Central', pts: [[29.9, 31.3], [17.2, 38.6]] },
+    { c: 'Algeria–Sardinia', r: 'Central', pts: [[7.8, 36.95], [8.6, 38.95]] },
+    { c: 'Libya–Crete', r: 'Eastern', pts: [[23.95, 32.1], [24.7, 34.9]] },
+    { c: 'Türkiye–Greece (Aegean)', r: 'Eastern', pts: [[26.85, 38.85], [26.45, 39.15]] },
+    { c: 'Türkiye–Greece (Aegean)', r: 'Eastern', pts: [[27.45, 37.0], [26.95, 36.95]] },
+    { c: 'Lebanon, Syria–Cyprus', r: 'Eastern', pts: [[35.8, 34.45], [33.65, 34.95]] },
+    { c: 'Morocco–Spain (Alboran, Strait)', r: 'Western', pts: [[-3.0, 35.2], [-3.5, 36.7]] },
+    { c: 'Morocco–Spain (Alboran, Strait)', r: 'Western', pts: [[-5.75, 35.85], [-5.6, 36.05]] },
+    { c: 'Algeria–Spain', r: 'Western', pts: [[-0.6, 35.75], [-1.9, 36.8]] },
+    { c: 'Algeria–Balearics, Sardinia', r: 'Western', pts: [[3.0, 36.8], [2.65, 39.45]] },
+  ];
+  H.drawCorridors = (m, routes) => {
+    const id = 'arr' + Math.random().toString(36).slice(2, 8);
+    const defs = m.svg.append('defs');
+    H.ROUTES.forEach((r) => defs.append('marker').attr('id', id + r).attr('viewBox', '0 0 10 10').attr('refX', 8).attr('refY', 5).attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto-start-reverse')
+      .append('path').attr('d', 'M0 0L10 5L0 10z').style('fill', H.col(r)));
+    const g = m.zg.append('g');
+    H.CORRIDOR_LINES.filter((l) => !routes || routes.has(l.r)).forEach((l) => {
+      const p = l.pts.map((q) => m.proj(q));
+      g.append('path').attr('d', d3.line().curve(d3.curveBundle.beta(0.6))(p)).style('fill', 'none').style('stroke', H.col(l.r)).style('stroke-width', 2.2)
+        .style('stroke-dasharray', '6 4').style('vector-effect', 'non-scaling-stroke').attr('marker-end', `url(#${id + l.r})`).append('title').text(H.tc(l.c));
+    });
+    return g;
+  };
+
+  /* Heat map rows × columns of {row, col, v}. */
+  H.heat = (el, cells, rowsOrder, cols, colLabel, aria) => {
+    const W = Math.max(300, el.clientWidth - 2), m = { t: 22, r: 8, b: 6, l: Math.min(210, W * 0.38) }, ch = 22, Ht = m.t + rowsOrder.length * ch + m.b;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', Ht).attr('viewBox', `0 0 ${W} ${Ht}`).attr('role', 'img').attr('aria-label', aria);
+    const x = d3.scaleBand().domain(cols).range(document.dir === 'rtl' ? [W - m.l, m.r] : [m.l, W - m.r]).padding(0.06);
+    const y = d3.scaleBand().domain(rowsOrder).range([m.t, Ht - m.b]).padding(0.08);
+    const vmax = d3.max(cells, (d) => d.v) || 1, look = new Map(cells.map((d) => [d.row + '|' + d.col, d.v]));
+    svg.append('g').selectAll('text').data(cols).join('text').attr('x', (d) => x(d) + x.bandwidth() / 2).attr('y', 14).attr('text-anchor', 'middle').style('font-size', '11px').text((d) => colLabel(d, x.bandwidth()));
+    const rtl = document.dir === 'rtl';
+    svg.append('g').selectAll('text').data(rowsOrder).join('text').attr('x', rtl ? W - m.l + 6 : m.l - 6).attr('y', (d) => y(d) + y.bandwidth() / 2 + 4)
+      .attr('text-anchor', rtl ? 'start' : 'end').style('font-size', '11.5px').style('fill', 'var(--fg)').text((d) => { const s = H.tc(d); return s.length > 32 ? s.slice(0, 30) + '…' : s; });
+    const tt = H.tip(el), all = [];
+    rowsOrder.forEach((r) => cols.forEach((c) => all.push({ r, c, v: look.get(r + '|' + c) || 0 })));
+    const g = svg.append('g').selectAll('g').data(all).join('g');
+    g.append('rect').attr('x', (d) => x(d.c)).attr('y', (d) => y(d.r)).attr('width', x.bandwidth()).attr('height', y.bandwidth()).attr('rx', 2)
+      .style('fill', (d) => (d.v ? 'var(--accent)' : 'var(--grid)')).style('fill-opacity', (d) => (d.v ? 0.1 + 0.9 * Math.sqrt(d.v / vmax) : 0.6));
+    if (x.bandwidth() > 26) g.filter((d) => d.v > 0).append('text').attr('x', (d) => x(d.c) + x.bandwidth() / 2).attr('y', (d) => y(d.r) + y.bandwidth() / 2 + 4).attr('text-anchor', 'middle')
+      .style('font-size', '10.5px').style('fill', (d) => (d.v / vmax > 0.3 ? '#fff' : 'var(--fg)')).text((d) => (d.v >= 1000 ? d3.format('.2s')(d.v) : d.v));
+    g.on('pointerenter pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, H.tc(d.r)).style.fontWeight = '600'; H.line(tt, colLabel(d.c, 99) + ': ' + H.nf(d.v) + ' ' + H.t('dead_missing')); H.place(el, tt, px, py); })
+      .on('pointerleave', () => { tt.hidden = true; });
+  };
+
+  H.hazardColor = (h) => H.cssVar('--hz-' + String(h).toLowerCase());
+  H.HZ = ['Hazardous', 'Severe', 'Extreme'];
+})();

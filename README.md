@@ -1,0 +1,38 @@
+# HOPE Atlas
+
+**Humanitarian Open Platform for Evidence on Mediterranean crossings**
+
+An open, non-commercial atlas of recorded migrant deaths in the Mediterranean since 2014: routes and corridors, hotspots, seasons, risk per crossing, data quality and unrecorded deaths, the law of rescue at sea, and emergency contacts. In English, Italian, French, Spanish, Greek, Arabic and Turkish.
+
+The site is static: it runs on any static host (Cloudflare Pages, GitHub Pages) with no server, no cookies and no third-party services.
+
+| Folder | Contents |
+|---|---|
+| `web/public/` | The atlas (`index.html`), About, Methods and Privacy pages, data, translations (`i18n/`) |
+| `web/public/demo/` | A demo of the responder console, running on **invented** sea-state, current and case data and the real public IOM records |
+| `pipeline/` | `weekly_update.py` (IOM records → corridors, flags, hotspots, with safety checks), `forecast.py` (Open-Meteo sea-state outlook), `make_demo.py` (demo data) |
+| `.github/workflows/update.yml` | Weekly data update and daily sea-state outlook, committed automatically |
+
+## Run it locally
+
+```bash
+cd web/public && python3 -m http.server 8000
+```
+
+Open http://localhost:8000 and http://localhost:8000/demo/.
+
+## Update the data
+
+```bash
+pip install pandas numpy
+python pipeline/weekly_update.py web/public/data      # IOM records and hotspots; stops if the change looks wrong
+python pipeline/forecast.py /tmp/private web/public/data   # sea-state outlook (the hourly grid in /tmp/private is for the console only)
+```
+
+## Principles
+
+Nothing on this site can locate a boat at sea today. No photos or videos of victims are shown; links to original reports stay hidden until the reader chooses to see them. Every figure is a minimum. Translations are drafts until reviewed by native speakers; English is authoritative. Not legal advice. See `web/public/about.html` and `web/public/methods.html`.
+
+## Licences and citation
+
+Code: MIT (`LICENSE`). Derived data and texts: CC BY 4.0 (`LICENSE-DATA.md`). Underlying records: IOM Missing Migrants Project. Citation: `CITATION.cff`; a DOI will be issued through Zenodo.

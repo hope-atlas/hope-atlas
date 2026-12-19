@@ -1,0 +1,42 @@
+id,date,route,country,location,lat,lon,total,url
+2015.MMP00019,2015-01-16,Central,Libya,"Off the coast of Zliten, Libya",36.81,27.271,45,http://bit.ly/1xsyut2
+2015.MMP00025,2015-01-22,Central,Malta,"Off the coast of Mellieha, Malta",35.273,-2.925,21,http://bit.ly/2jTwUTF
+2015.MMP00041,2015-02-07,Eastern,Türkiye,"Marmaris, en route to Rhodes",34.579,12.437,9,http://bit.ly/1zPaELI
+2015.MMP00110,2015-04-20,Eastern,Greece,"Zephyros beach, Rhodes, Greece (right on coast)",33.712,11.447,3,http://reut.rs/1aJQdqM
+2015.MMP00149,2015-05-25,Central,Egypt,"off coast of Kafr el-Sheikh, Egypt",38.324,26.289,5,http://bit.ly/1AqSSCy
+2015.MMP00228,2015-07-09,Central,Libya,About 40 miles north of Libya,37.779,26.353,12,http://reut.rs/1M3kAIt
+2015.MMP00298,2015-08-15,Central,Libya,About 34 kilometers off the Libyan coast,36.941,27.344,49,
+2015.MMP00327,2015-08-23,Central,Tunisia,Off the Coast of Tunisia,37.501,27.079,1,
+2015.MMP00336,2015-08-25,Central,Italy,Unspecified location in the Central Mediterranean,36.633,-3.532,1,
+2015.MMP00394,2015-09-15,Eastern,Türkiye,Off the coast of Türkiye’s southwestern Datça district. En route to Kos,34.866,12.605,22,http://bit.ly/1OT7Gfr
+2015.MMP00399,2015-09-18,Central,Libya,"Off the coast of Tripoli, Libya",36.504,27.363,7,http://bit.ly/1MIzuju
+2015.MMP00519,2015-10-19,Eastern,Greece,Off the coast of Megisti/Kastellorizo,34.234,14.744,5,http://www.hcg.gr/node/11299
+2015.MMP00563,2015-10-28,Eastern,Greece,"off of Lesvos, Greece",34.271,15.007,3,http://bit.ly/1PVZYnv
+2015.MMP00635,2015-11-17,Central,Egypt,"Off the coast of Alexandria, Egypt",39.274,26.388,8,http://bit.ly/1SDFeja
+2015.MMP00689,2015-12-08,Eastern,Greece,"off the coast of Cesme, Izmir, Türkiye near Chios",39.025,15.297,6,http://bit.ly/1XW83hJ
+2015.MMP00770,2015-12-22,Eastern,Greece,"Off the coast of Çeşme in İzmir province, Türkiye. En route to Chios island, Greece.",39.025,15.297,2,http://bit.ly/1Mvd9pi
+2021.MMP0309,2021-05-20,Western,Morocco,"Unspecified location off the coast of Tangier, Morocco",33.015,12.549,6,https://caminandofronteras.org/wp-content/uploads/2022/01/MONITORE-DALVEN_v01.pdf
+2021.MMP0310,2021-08-27,Western,Morocco,"Unspecified location in the Alboran Sea - embarkation from Nador, Morocco on 27 Aug",33.015,12.549,2,https://caminandofronteras.org/wp-content/uploads/2022/01/MONITORE-DALVEN_v01.pdf
+2021.MMP0347,2021-09-20,Eastern,Türkiye,Unspecified location in the Aegen Sea,33.015,12.549,2,https://archive.ph/VPaQl
+2021.MMP0314,2021-10-29,Western,Algeria,"Unspecified location in the Alboran Sea - embarkation from Mostaganem, Algeria on 29 Dec 0200hrs",33.015,12.549,14,https://archive.vn/mwr4M
+2021.MMP0311,2021-11-30,Western,Spain,"Unspecified location in the Strait of Gibraltar - departure from Ceuta, Spain",33.015,12.549,5,https://archive.ph/Of2bN
+2021.MMP0344,2021-12-02,Eastern,Türkiye,"Off the coast of Manavgat, Antalya, Türkiye",33.015,12.549,2,https://archive.ph/RR6PJ
+2021.MMP0315,2021-12-06,Western,Algeria,"Remains washed ashore Afouzer, El Aouana, Jijel, Algeria",33.015,12.549,1,https://archive.vn/IfqGJ
+2021.MMP0316,2021-12-09,Western,Algeria,"Skeletal remains found in the beach of Plage Chalite, El Aouana, Jijel, Algeria",33.015,12.549,1,https://archive.vn/av0jZ
+2021.MMP0312,2021-12-12,Western,Morocco,"Remains washed ashore plage Fnideq, Morocco - likely swimming attempt to Ceuta",33.015,12.549,1,https://archive.vn/DrQ6m
+2021.MMP0313,2021-12-14,Western,Morocco,"Remains washed ashore plage municipale, Tangier, Morocco",33.015,12.549,1,https://archive.vn/IkFCn
+2021.MMP0324,2021-12-21,Western,Spain,"Remains washed ashore at Playa de los muertos, Almeria, Spain",33.015,12.549,1,https://archive.ph/4CKLw
+2021.MMP0307,2021-12-23,Western,Algeria,"3 KM off plage du Chlef, Mostaganem, Algeria - embarkation from plage du Chlef on 22 or 23 Dec",33.015,12.549,5,https://archive.vn/7woOe
+2021.MMP0317,2021-12-28,Western,Algeria,"Remains washed ashore El Marsa, Chlef, Algeria",33.015,12.549,2,https://archive.vn/Q8ZwE
+2021.MMP0345,2021-12-28,Eastern,Türkiye,"Off the coast of Sığacık, Izmir, Türkiye",33.015,12.549,2,https://archive.ph/u9l3D
+2021.MMP0318,2021-12-30,Western,Algeria,"Remains retreived from the sea half of mile North port de Beni Haoua, Chlef, Algeria",33.015,12.549,1,https://archive.vn/LYTBl
+2021.MMP0319,2021-12-30,Western,Algeria,"Remains washed ashore plage Ténès and retrieved through port de Ténès, Chlef, Algeria",33.015,12.549,1,https://archive.vn/5b0FO
+2021.MMP0320,2021-12-31,Western,Algeria,"Remains retrieved from the sea in the coast of Cherchell, Tipaza, Algeria",33.015,12.549,2,https://archive.vn/eQx5D
+2021.MMP0321,2021-12-31,Western,Algeria,"Remains retrieved from the sea near Port de BouHaroun, Tipaza, Algeria",33.015,12.549,1,https://archive.vn/EtSuZ#selection-1065.145-1065.158
+2021.MMP0336,2021-12-31,Western,Spain,"35 miles off the coast of Almería, Spain",33.015,12.549,6,https://archive.ph/nks3M
+2022.MMP0765,2022-06-23,Central,Libya,"Remains washed ashore at Sealine beach, Khums, Libya",24.858,51.509,1,
+2023.MMP1342,2023-12-27,Central,Libya,"At the time of boarding in Zuwara, Libya",32.938,-12.089,1,https://www.lasiciliaweb.it/2023/12/due-sbarchi-a-lampedusa-ce-anche-un-morto/
+2023.MMP1341,2023-12-29,Central,Italy,"The boat set off from Zuwara, Libya and the death occurred on board on the way to Lampedusa, Italy",34.286,-12.347,1,https://agrigento.gds.it/articoli/cronaca/2023/12/29/due-sbarchi-a-lampedusa-a-bordo-di-un-barcone-anche-un-morto-94d18577-f3bb-4294-8de7-d777ab9bb0f3/
+2025.MMP2404,2025-07-31,Central,Libya,"Remains washed ashore in Abu Nawas beach, Tripoli, Libya",34.461,35.829,1,https://perma.cc/SYF4-6YX7
+2026.MMP0250,2026-03-27,Eastern,Libya,"Remains found in Bishr, Ajdabiya, Libya",30.259,19.199,3,https://perma.cc/U9QF-2BFV
+2026.MMP1345,2026-09-05,Eastern,Libya,"Off the coasts of Sultan, 60 km East of Sirte, Libya",31.334,17.136,1,

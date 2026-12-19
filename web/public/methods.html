@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOPE Atlas · Methods</title>
+<link rel="stylesheet" href="styles.css">
+<style>main{max-width:760px} main p,main li{font-size:15.5px}</style>
+</head>
+<body>
+<p class="small"><a href="./">← HOPE Atlas</a> · <a href="about.html">About</a> · <a href="methods.html">Methods</a> · <a href="privacy.html">Privacy</a> · <a href="demo/">Console demo</a></p>
+<main>
+<h1>Methods</h1>
+<p class="note">This page is in English only for now.</p>
+
+<p>A short account of where the numbers come from and how they are processed. The scripts are in the project's code repository and are run on a schedule.</p>
+
+<h2>Records of deaths</h2>
+<p>Source: IOM Missing Migrants Project, <i>Missing Migrants global figures, all data</i>, downloaded each week. We keep records whose region is the Mediterranean (Central, Eastern and Western routes), from January 2014. "Dead and missing" is IOM's total; "never found" uses IOM's minimum estimate of missing people. A small number of records are cumulative counts of bodies recovered over a period; they are dated at the end of that period.</p>
+
+<h2>Corridors</h2>
+<p>We split IOM's three routes into corridors (for example western Libya to Italy and Malta, Tunisia to Italy, Libya to Crete) using the route, the country of the incident and the position. The rules are written out in the script <code>prepare_data.py</code>. Corridor lines on the maps are schematic and are not boat tracks.</p>
+
+<h2>Position checks</h2>
+<p>We compare each record's coordinates with its route. Records whose position contradicts the route (for example a Central-route record placed in the Aegean) are flagged: they count in every total but are not drawn on the map. A <a href="data/position_errors.csv">list of these records</a> is published so they can be checked with IOM. Bodies found ashore are placed where they were found.</p>
+
+<h2>Hotspots</h2>
+<p>We count dead and missing on a grid of hexagons about 30 km across and apply the Getis-Ord Gi* statistic with a neighbourhood of two rings of hexagons. Cells are shown as hotspots at 90, 95 and 99% confidence. This shows where deaths cluster more than chance would explain; it does not show where boats are now.</p>
+
+<h2>Risk per crossing</h2>
+<p>Dead and missing divided by all attempted crossings (arrivals, interceptions at sea and deaths) using IOM's series for 2016–2024. On the Western route interception data are missing, so the risk there is overstated.</p>
+
+<h2>Sea state</h2>
+<p>Daily forecasts from Open-Meteo for fixed points along each corridor. Hazard levels are our own thresholds for small, overloaded boats, based on the WMO sea-state code and the Beaufort scale: Extreme (waves ≥ 2.5 m or gusts ≥ 62 km/h), Severe (waves ≥ 1.25 m or wind ≥ 29 km/h), Hazardous (all other conditions). There is no "safe" level.</p>
+
+<h2>Updates and checks</h2>
+<p>Records and hotspots are refreshed every week. The update stops, and the published data stay unchanged, if more than 20 records disappear or the total falls by more than 10%: both would suggest a problem with the source file rather than a real change. Each update lists records added, removed and revised.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>All figures are minimums. Boats that sink without survivors or witnesses leave no record; one 2026 study estimates that records capture about 66–85% of deaths on the Central route.</li>
+  <li>Totals from other organisations differ because of dates, areas and definitions; the main page compares them.</li>
+  <li>Translations are drafts until reviewed by native speakers; the English text is authoritative.</li>
+</ul>
+
+<h2 id="corrections">Report an error</h2>
+<p>If a record or a statement looks wrong, write to <b>[contact e-mail]</b> with the record's date and place (and its IOM ID if you have it). We correct our own errors and pass errors in the source records to IOM. Corrections are listed in the update notes.</p>
+</main>
+<footer class="foot">HOPE Atlas · Humanitarian Open Platform for Evidence on Mediterranean crossings</footer>
+</body>
+</html>

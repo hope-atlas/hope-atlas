@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOPE Atlas · Responder console demo</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/demo/console.css">
+</head>
+<body data-mode="demo">
+<header class="cbar">
+  <div><h1>HOPE Atlas · Responder console <span class="pill">demo</span></h1><p class="small" id="sub">Planning and coordination tools for vetted responders</p></div>
+  <div class="who"><span id="who"></span><button class="btn" id="signout" type="button">Sign out</button><a class="btn primary" href="/about.html#contact">Interested? Contact us</a></div>
+</header>
+<div class="demo-banner" id="banner" hidden></div>
+
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-tab="sea" aria-selected="true">Sea state</button>
+  <button role="tab" data-tab="drift" aria-selected="false">Drift forecast</button>
+  <button role="tab" data-tab="risk" aria-selected="false">Hotspots and risk</button>
+  <button role="tab" data-tab="cases" aria-selected="false" data-min="responder">Case log</button>
+  <button role="tab" data-tab="admin" aria-selected="false" data-min="admin">Access and audit</button>
+</nav>
+
+<section class="pane on" id="pane-sea" role="tabpanel">
+  <h2>Sea state along the corridors, next 4 days</h2>
+  <p class="small" id="sea-issued"></p>
+  <div class="filters" id="sea-days"></div>
+  <div class="two">
+    <div><div class="mapbox" id="sea-map"></div><div class="legend" id="sea-legend"></div></div>
+    <div class="tblwrap"><table class="tbl" id="sea-table"></table></div>
+  </div>
+  <p class="note" id="sea-rule"></p>
+</section>
+
+<section class="pane" id="pane-drift" role="tabpanel">
+  <h2>Where could a drifting boat be?</h2>
+  <p class="small">Click the map or type a last known position. The model moves 400 virtual boats with the forecast surface current plus 2.5–4.5% of the wind (leeway), with random spread, and stops any that reach the coast. Grid: 10–20°E, 31–38°N.</p>
+  <div class="two">
+    <div><div class="mapbox" id="drift-map"></div><div class="legend" id="drift-legend"></div></div>
+    <div>
+      <form class="form card" id="drift-form">
+        <div class="row"><label>Latitude (°N)<input type="number" step="0.001" id="d-lat" required></label>
+          <label>Longitude (°E)<input type="number" step="0.001" id="d-lon" required></label></div>
+        <div class="row"><label>Last known at (forecast hour)<select id="d-start"></select></label>
+          <label>Forecast length<select id="d-hours"><option value="6">6 hours</option><option value="12">12 hours</option><option value="24" selected>24 hours</option><option value="48">48 hours</option></select></label></div>
+        <button class="btn primary" type="submit">Run drift forecast</button>
+      </form>
+      <div id="drift-out" class="card" hidden></div>
+      <p class="note">This is a planning aid, not a search plan. Leeway for overloaded rubber and metal boats is uncertain and the forecast currents are coarse. Rescue centres should use their own tools (such as SAROPS or OpenDrift) and the latest sightings.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="pane-risk" role="tabpanel">
+  <h2>Hotspots, risk calendar and past incidents near a place</h2>
+  <div class="filters"><span class="lbl">Hotspot period</span><select id="r-period"><option value="all">All years</option><option value="recent">Last 3 years</option></select>
+    <span class="lbl">Radius</span><select id="r-radius"><option value="25">25 km</option><option value="50" selected>50 km</option><option value="100">100 km</option></select>
+    <span class="small">Click the map to list past incidents near a point.</span></div>
+  <div class="two">
+    <div><div class="mapbox" id="risk-map"></div><div class="legend" id="risk-legend"></div></div>
+    <div id="near" class="card"><p class="small">No point selected.</p></div>
+  </div>
+  <h3>Risk calendar: dead and missing by corridor and month, 2014–2025</h3>
+  <div class="chart" id="risk-cal"></div>
+</section>
+
+<section class="pane" id="pane-cases" role="tabpanel">
+  <h2>Case log</h2>
+  <div class="filters"><span class="lbl">Show</span><select id="c-status"><option value="open">Open cases</option><option value="closed">Closed cases</option><option value="all">All cases</option></select>
+    <button class="btn" type="button" id="c-new">New case</button></div>
+  <div class="two">
+    <div><div class="mapbox" id="cases-map"></div><div class="tblwrap"><table class="tbl" id="cases-table"></table></div></div>
+    <div>
+      <form class="form card" id="case-form" hidden>
+        <b>New case</b><span class="small">Click the map to set the position.</span>
+        <div class="row"><label>First alert (UTC)<input type="datetime-local" id="n-at" required></label></div>
+        <div class="row"><label>Latitude (°N)<input type="number" step="0.001" id="n-lat" required min="28" max="47"></label>
+          <label>Longitude (°E)<input type="number" step="0.001" id="n-lon" required min="-7" max="37"></label></div>
+        <div class="row"><label>People<input type="number" id="n-people" min="0" max="2000"></label><label>Children<input type="number" id="n-children" min="0" max="2000"></label>
+          <label>Boat<select id="n-boat"><option value="">Unknown</option><option>rubber</option><option>metal</option><option>wooden</option><option>sailing</option><option>other</option></select></label></div>
+        <label>Condition<input type="text" id="n-cond" maxlength="300"></label>
+        <label>Who can see this case<select id="n-vis"><option value="organisation">My organisation only (share later if needed)</option><option value="all">All approved responders</option></select></label>
+        <button class="btn primary" type="submit">Open case</button>
+      </form>
+      <div id="case-detail" class="card"><p class="small">Select a case.</p></div>
+    </div>
+  </div>
+  <p class="note">A case is visible to the organisation that opened it, to organisations it is shared with, and to administrators. Closed cases appear on the public site only after 30 days, with positions rounded to 0.5° and without free text.</p>
+</section>
+
+<section class="pane" id="pane-admin" role="tabpanel">
+  <h2>Access requests</h2>
+  <p class="small">Check the organisation and contact the referee at an address on the organisation's own domain before approving. Give the smallest role that fits. See ACCESS_POLICY.md.</p>
+  <div class="tblwrap"><table class="tbl" id="a-req"></table></div>
+  <h3>Users</h3><div class="tblwrap"><table class="tbl" id="a-users"></table></div>
+  <h3>Audit log (latest 200)</h3><div class="tblwrap"><table class="tbl" id="a-audit"></table></div>
+</section>
+
+<p class="msg" id="msg" role="status"></p>
+<footer class="foot">HOPE Atlas responder console demo. The live console is being tested with partner organisations. <a href="/">Public atlas</a> · <a href="/about.html">About</a></footer>
+<script src="/vendor/d3.min.js"></script>
+<script src="/common.js"></script>
+<script src="/demo/tools.js"></script>
+</body>
+</html>

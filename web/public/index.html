@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOPE Atlas</title>
+<meta name="description" content="Humanitarian Open Platform for Evidence on Mediterranean crossings: an open atlas of recorded migrant deaths, 2014 to today.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HOPE Atlas: lives lost in the Mediterranean">
+<meta property="og:description" content="An open, non-commercial atlas of recorded migrant deaths in the Mediterranean since 2014: routes, hotspots, data quality, the law of rescue at sea. In 7 languages.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#story" data-i18n="ch1_h">Skip to content</a>
+<header class="top" id="top">
+  <div class="brand">
+    <h1><span data-i18n="title">HOPE Atlas</span></h1>
+    <p class="sub"><b data-i18n="subtitle"></b> · <span data-t="tagline"></span></p>
+    <p class="ver" data-t="version"></p>
+  </div>
+  <label class="langsel"><span data-i18n="language">Language</span>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option>
+      <option value="es">Español</option><option value="el">Ελληνικά</option><option value="ar">العربية</option><option value="tr">Türkçe</option>
+    </select>
+  </label>
+</header>
+<p class="trnote" id="trnote" data-i18n="translation_note" hidden></p>
+<p class="lede" data-t="lede"></p>
+<div class="warn" id="content-warning">
+  <b data-i18n="warn_title"></b> <span data-i18n="warn_text"></span>
+  <label><input type="checkbox" id="showlinks"> <span data-i18n="warn_toggle"></span></label>
+</div>
+
+<div class="layout">
+  <main class="story" id="story">
+    <section class="step" id="ch-overview" data-view='{"mode":"dots"}'>
+      <span class="tag" data-i18n="ch1_tag"></span><h2 data-i18n="ch1_h"></h2>
+      <p data-t="ch1_p1"></p><p data-i18n="ch1_p2"></p>
+    </section>
+
+    <section class="step" id="ch-years" data-view='{"mode":"dots"}'>
+      <span class="tag" data-i18n="ch2_tag"></span><h2 data-i18n="ch2_h"></h2>
+      <p data-i18n="ch2_p"></p>
+      <div class="legend" data-legend></div>
+      <div class="chart card" id="chart-years"></div>
+    </section>
+
+    <section class="step" id="ch-corridors" data-view='{"mode":"density","routesLayer":true}'>
+      <span class="tag" data-i18n="ch3_tag"></span><h2 data-i18n="ch3_h"></h2>
+      <p data-t="ch3_p1"></p>
+      <div class="tblwrap card"><table class="tbl" id="tbl-corridors"><thead><tr>
+        <th data-i18n="th_corridor"></th><th class="n" data-i18n="th_incidents"></th><th class="n" data-i18n="th_victims"></th>
+        <th class="n" data-i18n="th_missing"></th><th class="n" data-i18n="th_per"></th><th class="n" data-i18n="th_largest"></th></tr></thead><tbody></tbody></table></div>
+      <p data-i18n="ch3_p2"></p>
+      <div class="chart card" id="chart-corridor-years"></div>
+      <p class="note" data-i18n="ch3_note"></p>
+    </section>
+
+    <section class="step" id="ch-hotspots" data-view='{"mode":"hotspots"}'>
+      <span class="tag" data-i18n="ch4_tag"></span><h2 data-i18n="ch4_h"></h2>
+      <p data-i18n="ch4_p"></p>
+      <p class="note" data-i18n="ch4_note"></p>
+    </section>
+
+    <section class="step" id="ch-outlook" data-view='{"mode":"seastate"}'>
+      <span class="tag" data-i18n="out_tag"></span><h2 data-i18n="out_h"></h2>
+      <p data-i18n="out_p"></p>
+      <div class="tblwrap card"><table class="tbl" id="tbl-outlook"><thead></thead><tbody></tbody></table></div>
+      <p class="note" id="out-issued"></p>
+      <p class="note" data-i18n="hz_rule"></p>
+    </section>
+
+    <section class="step" id="ch-risk" data-view='{"mode":"dots","from":"2019-01-01","to":"2019-12-31","routes":["Central"]}'>
+      <span class="tag" data-i18n="ch5_tag"></span><h2 data-i18n="ch5_h"></h2>
+      <p data-t="ch5_p"></p>
+      <div class="legend" data-legend></div>
+      <div class="chart card" id="chart-risk"></div>
+      <p class="note" data-i18n="ch5_note"></p>
+    </section>
+
+    <section class="step" id="ch-season" data-view='{"mode":"dots","routes":["Central"]}'>
+      <span class="tag" data-i18n="ch6_tag"></span><h2 data-i18n="ch6_h"></h2>
+      <p data-i18n="ch6_p"></p>
+      <div class="legend" data-legend></div>
+      <div class="chart card" id="chart-season"></div>
+      <p class="note" data-i18n="ch6_note"></p>
+    </section>
+
+    <section class="step" id="ch-mass" data-view='{"mode":"dots","min":100}'>
+      <span class="tag" data-i18n="ch7_tag"></span><h2 data-i18n="ch7_h"></h2>
+      <p data-t="ch7_p"></p>
+      <div class="chart card" id="chart-size"></div>
+    </section>
+
+    <section class="step" id="ch-invisible" data-view='{"mode":"dots"}'>
+      <span class="tag" data-i18n="ch8_tag"></span><h2 data-i18n="ch8_h"></h2>
+      <p data-i18n="ch8_p"></p>
+      <div class="chart card" id="chart-invisible"></div>
+    </section>
+
+    <section class="step" id="ch-who" data-view='{"mode":"dots"}'>
+      <span class="tag" data-i18n="ch9_tag"></span><h2 data-i18n="ch9_h"></h2>
+      <p data-t="ch9_p"></p>
+      <div class="chart card" id="chart-origin"></div>
+      <p class="note" data-i18n="ch9_note"></p>
+    </section>
+
+    <section class="step" id="ch-emergency" data-view='{"mode":"dots","min":21}'>
+      <span class="tag" data-i18n="ch10_tag"></span><h2 data-i18n="ch10_h"></h2>
+      <div class="card emergency"><ul>
+        <li data-md="em_sea"></li><li data-md="em_rcc"></li><li data-md="em_ap"></li><li data-md="em_report"></li>
+      </ul></div>
+      <p class="note" data-i18n="em_check"></p>
+      <h3 data-i18n="cal_h"></h3>
+      <p data-i18n="cal_p"></p>
+      <div class="chart card" id="chart-calendar"></div>
+    </section>
+
+    <section class="step" id="ch-law" data-view='{"mode":"dots"}'>
+      <span class="tag" data-i18n="ch11_tag"></span><h2 data-i18n="ch11_h"></h2>
+      <p data-i18n="ch11_p"></p>
+      <div class="tblwrap card"><table class="tbl"><thead><tr><th data-i18n="law_th1"></th><th data-i18n="law_th2"></th><th data-i18n="law_th3"></th></tr></thead><tbody>
+        <tr><td data-i18n="law1_s"></td><td data-i18n="law1_a"></td><td data-md="law1_b"></td></tr>
+        <tr><td data-i18n="law2_s"></td><td data-i18n="law2_a"></td><td data-md="law2_b"></td></tr>
+        <tr><td data-i18n="law3_s"></td><td data-i18n="law3_a"></td><td data-md="law3_b"></td></tr>
+        <tr><td data-i18n="law4_s"></td><td data-i18n="law4_a"></td><td data-md="law4_b"></td></tr>
+        <tr><td data-i18n="law5_s"></td><td data-i18n="law5_a"></td><td data-md="law5_b"></td></tr>
+        <tr><td data-i18n="law6_s"></td><td data-i18n="law6_a"></td><td data-md="law6_b"></td></tr>
+      </tbody></table></div>
+      <p class="note" data-md="law_guide"></p>
+    </section>
+
+    <section class="step" id="ch-confidence" data-view='{"mode":"dots","q":"low"}'>
+      <span class="tag" data-i18n="ch12_tag"></span><h2 data-i18n="ch12_h"></h2>
+      <p data-i18n="ch12_p1"></p>
+      <p data-md="ch12_p2"></p>
+      <p><b data-i18n="ch12_why"></b></p>
+      <ul><li data-i18n="why1"></li><li data-i18n="why2"></li><li data-i18n="why3"></li><li data-i18n="why4"></li><li data-i18n="why5"></li><li data-i18n="why6"></li></ul>
+      <p data-t="ch12_err"></p>
+      <p data-t="ch12_q"></p>
+      <div class="chart card" id="chart-quality"></div>
+      <p data-i18n="ch12_est"></p>
+      <div class="tblwrap card"><table class="tbl" id="tbl-estimates"><thead><tr><th data-i18n="est_th1"></th><th data-i18n="est_th2"></th><th class="n" data-i18n="est_th3"></th><th data-i18n="est_th4"></th><th class="n" data-i18n="est_th5"></th><th data-i18n="est_th6"></th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="step" id="ch-deadliest" data-view='{"mode":"dots"}'>
+      <span class="tag" data-i18n="ch13_tag"></span><h2 data-i18n="ch13_h"></h2>
+      <p data-i18n="ch13_p"></p>
+      <div class="tblwrap card"><table class="tbl" id="tbl-deadliest"><thead><tr><th data-i18n="th_date"></th><th data-i18n="th_route"></th><th data-i18n="th_where"></th><th class="n" data-i18n="th_victims"></th><th class="n" data-i18n="th_survivors"></th><th data-i18n="th_source"></th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="step" id="ch-responders" data-view='{"mode":"hotspots"}'>
+      <span class="tag" data-i18n="ch14_tag"></span><h2 data-i18n="ch14_h"></h2>
+      <p data-i18n="ch14_p"></p>
+      <ul><li data-i18n="cap1"></li><li data-i18n="cap2"></li><li data-i18n="cap3"></li><li data-i18n="cap4"></li></ul>
+      <h3 data-i18n="who_h"></h3>
+      <p data-i18n="who_p"></p>
+      <p class="note" data-i18n="pilot_note"></p>
+      <p class="actions"><a class="btn" href="demo/" data-i18n="demo_link"></a> <a class="btn primary" href="about.html#contact" data-i18n="apply_link"></a></p>
+    </section>
+
+    <section class="step" id="ch-sources" data-view='{"mode":"dots"}'>
+      <h2 data-i18n="src_h"></h2>
+      <ul class="sources">
+        <li><a href="https://missingmigrants.iom.int/downloads" rel="noopener noreferrer" target="_blank">IOM Missing Migrants Project — data</a> · <a href="https://missingmigrants.iom.int/methodology" rel="noopener noreferrer" target="_blank">methodology</a> · <a href="https://missingmigrants.iom.int/mediterranean-data/xls" rel="noopener noreferrer" target="_blank">attempted crossings</a></li>
+        <li><a href="https://data.unhcr.org/en/situations/mediterranean?id=105" rel="noopener noreferrer" target="_blank">UNHCR Operational Data Portal</a></li>
+        <li><a href="https://alarmphone.org/?p=173577" rel="noopener noreferrer" target="_blank">Alarm Phone reports</a> · <a href="https://civilmrcc.eu/sarchive/" rel="noopener noreferrer" target="_blank">Civil MRCC SARchive</a></li>
+        <li><a href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Open-Meteo</a> forecasts · <a href="https://github.com/topojson/world-atlas" rel="noopener noreferrer" target="_blank">Natural Earth via world-atlas</a></li>
+      </ul>
+      <h2 data-i18n="cite_h"></h2>
+      <p class="cite" data-t="cite_text"></p>
+      <p class="note" data-i18n="cite_data"></p>
+      <h2 data-i18n="upd_h"></h2>
+      <p data-i18n="upd_p"></p>
+    </section>
+  </main>
+
+  <aside class="mapcol" id="explorer" aria-label="Map and filters">
+    <div class="filters">
+      <span class="lbl" data-i18n="f_route"></span>
+      <button class="chip" type="button" data-route="Central" aria-pressed="true"><i class="sw"></i><span data-i18n="Central"></span></button>
+      <button class="chip" type="button" data-route="Eastern" aria-pressed="true"><i class="sw"></i><span data-i18n="Eastern"></span></button>
+      <button class="chip" type="button" data-route="Western" aria-pressed="true"><i class="sw"></i><span data-i18n="Western"></span></button>
+    </div>
+    <div class="filters">
+      <span class="lbl" data-i18n="f_from"></span><select id="yfrom"></select>
+      <span class="lbl" data-i18n="f_to"></span><select id="yto"></select>
+      <select id="fsize" data-i18n-label="f_size">
+        <option value="1" data-i18n="f_size_any"></option><option value="6" data-i18n="f_size_6"></option><option value="21" data-i18n="f_size_21"></option><option value="100" data-i18n="f_size_100"></option>
+      </select>
+      <select id="fq" data-i18n-label="f_quality">
+        <option value="all" data-i18n="f_q_all"></option><option value="high" data-i18n="f_q_high"></option><option value="low" data-i18n="f_q_low"></option>
+      </select>
+      <button class="chip" id="freset" type="button" data-i18n="f_reset"></button>
+    </div>
+    <div class="filters">
+      <span class="lbl" data-i18n="f_layers"></span>
+      <button class="chip" type="button" data-mode="dots" aria-pressed="true" data-i18n="l_incidents"></button>
+      <button class="chip" type="button" data-mode="density" aria-pressed="false" data-i18n="l_density"></button>
+      <button class="chip" type="button" data-mode="hotspots" aria-pressed="false" data-i18n="l_hotspots"></button>
+      <button class="chip" type="button" data-mode="seastate" aria-pressed="false" data-i18n="l_seastate"></button>
+      <button class="chip" type="button" id="routesbtn" aria-pressed="false" data-i18n="l_routes"></button>
+      <select id="hotperiod" data-i18n-label="hot_period" hidden><option value="all" data-i18n="hot_all"></option><option value="recent" data-i18n="hot_recent"></option></select>
+    </div>
+    <div class="card sel">
+      <div><div class="v" id="sel-n">—</div><div class="l" data-i18n="sel_incidents"></div></div>
+      <div><div class="v" id="sel-v">—</div><div class="l" data-i18n="sel_victims"></div></div>
+      <div><div class="v" id="sel-m">—</div><div class="l" data-i18n="sel_missing"></div></div>
+      <div><div class="v" id="sel-max">—</div><div class="l" data-i18n="sel_largest"></div></div>
+    </div>
+    <div class="mapbox" id="map"></div>
+    <p class="note" id="unplaced"></p>
+    <div class="tl" id="timeline"></div>
+    <p class="note" data-i18n="map_note"></p>
+  </aside>
+</div>
+<footer class="foot"><span data-i18n="title"></span> · <span data-i18n="subtitle"></span> ·
+  <a href="about.html" data-i18n="nav_about"></a> · <a href="methods.html" data-i18n="nav_methods"></a> · <a href="privacy.html" data-i18n="nav_privacy"></a> · <a href="demo/" data-i18n="demo_link"></a></footer>
+<script src="vendor/d3.min.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

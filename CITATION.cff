@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use HOPE Atlas, please cite it as below, and cite the IOM Missing Migrants Project data."
+title: "HOPE Atlas: Humanitarian Open Platform for Evidence on Mediterranean crossings"
+type: dataset
+authors:
+  - name: "HOPE Atlas"
+license: CC-BY-4.0
+repository-code: "https://github.com/[account]/hope-atlas"
+keywords: [migration, Mediterranean, search and rescue, missing migrants, open data]

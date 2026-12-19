@@ -1,0 +1,34 @@
+name: Update public data
+
+on:
+  schedule:
+    - cron: "0 6 * * 2"    # weekly, Tuesday 06:00 UTC: IOM records and hotspots
+    - cron: "10 5 * * *"   # daily 05:10 UTC: sea-state outlook for the public site
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy
+      - name: Weekly IOM update (stops if the change looks wrong)
+        if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
+        run: python pipeline/weekly_update.py web/public/data
+      - name: Daily sea-state outlook (public file only; the hourly grid stays on the console server)
+        run: |
+          python pipeline/forecast.py "$RUNNER_TEMP/private" web/public/data
+          rm -rf "$RUNNER_TEMP/private"
+      - name: Commit
+        run: |
+          git config user.name "hope-atlas-bot"
+          git config user.email "hope-atlas-bot@users.noreply.github.com"
+          git add web/public/data
+          git diff --cached --quiet || git commit -m "Data update $(date -u +%F)"
+          git push

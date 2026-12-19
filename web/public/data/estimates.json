@@ -1,0 +1,94 @@
+{
+"rows": [
+{
+"period": "2014\u20132025",
+"route": "All",
+"start": "2014-01-01",
+"end": "2025-12-31",
+"published": 33000,
+"published_text": "more than 33,000",
+"publisher": "IOM Missing Migrants Project",
+"reported_by": "Dawn (Reuters/AFP), 27 Jan 2026",
+"url": "https://www.dawn.com/news/1969261",
+"note": "Same source as this page; rounded figure."
+},
+{
+"period": "2024",
+"route": "Central",
+"start": "2024-01-01",
+"end": "2024-12-31",
+"published": 1700,
+"published_text": "1,700",
+"publisher": "IOM estimate",
+"reported_by": "Alarm Phone half-year report",
+"url": "https://alarmphone.org/?p=172820",
+"note": "Published early 2025; IOM has added verified incidents since."
+},
+{
+"period": "2025",
+"route": "Central",
+"start": "2025-01-01",
+"end": "2025-12-31",
+"published": 1340,
+"published_text": "at least 1,340",
+"publisher": "IOM statement",
+"reported_by": "Euronews, 26 Jan 2026",
+"url": "https://euronews.com/2026/01/26/hundreds-of-migrants-feared-dead-in-mediterranean-shipwrecks-since-start-of-2026-un-says",
+"note": "Rounded press figure."
+},
+{
+"period": "2025",
+"route": "Central",
+"start": "2025-01-01",
+"end": "2025-12-31",
+"published": 1314,
+"published_text": "1,314",
+"publisher": "IOM estimate",
+"reported_by": "Alarm Phone report, H2 2025",
+"url": "https://alarmphone.org/?p=173305",
+"note": "Same source, different date of extraction."
+},
+{
+"period": "2025",
+"route": "All",
+"start": "2025-01-01",
+"end": "2025-12-31",
+"published": 2950,
+"published_text": "2,950",
+"publisher": "UNHCR Operational Data Portal",
+"reported_by": "UNHCR",
+"url": "https://data.unhcr.org/en/situations/mediterranean?id=105",
+"note": "Wider scope: includes the West Africa Atlantic route to the Canary Islands."
+},
+{
+"period": "Jan\u2013Jun 2026",
+"route": "Central",
+"start": "2026-01-01",
+"end": "2026-06-30",
+"published": 865,
+"published_text": "about 865",
+"publisher": "IOM estimate",
+"reported_by": "Alarm Phone report, H1 2026",
+"url": "https://alarmphone.org/?p=173577",
+"note": ""
+},
+{
+"period": "1 Jan\u201315 Sep 2026",
+"route": "Central",
+"start": "2026-01-01",
+"end": "2026-09-15",
+"published": 996,
+"published_text": "996",
+"publisher": "IOM (DTM and Missing Migrants Project)",
+"reported_by": "Al Jazeera, 17 Sep 2026",
+"url": "https://www.aljazeera.com/news/2026/9/17/migrant-crossings-to-europe-by-sea-drop-sharply-amid-heightened-risks-iom",
+"note": ""
+}
+],
+"meta": [
+{
+"label": "Method",
+"value": "Published figures transcribed by hand from the linked pages on 19 Dec 2026; the page compares each with a sum of the IOM incident file over the same route and dates."
+}
+]
+}
