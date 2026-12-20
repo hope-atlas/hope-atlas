@@ -68,7 +68,7 @@
     tt.classList.remove('pin');
     if (pin) {
       tt.append(H.sourceLinks(r, D.links));
-      tt.append(H.dossier(D.tl && D.tl[r.id], r, D.dosF, { near: D.near && D.near[r.id], img: D.img && D.img[r.id] }));
+      tt.append(H.dossier(D.tl && D.tl[r.id], r, D.dosF, { near: D.near && D.near[r.id], img: D.img && D.img[r.id], dep: D.dep && D.dep[r.id] }));
       tt.append(H.timeline(D.tl && D.tl[r.id]));
       tt.append(H.nearby(D.near && D.near[r.id]));
       tt.append(H.satLinks(r));
@@ -454,7 +454,7 @@
   function tableGaps() {
     const F = D.dosF, tb = $('#tbl-gaps tbody'); if (!F || !tb || !D.inc) return; tb.replaceChildren();
     const ents = (D.tl ? Object.values(D.tl) : []), byId = new Map(D.inc.map((r) => [r.id, r]));
-    const recs = ents.map((e) => H.dossierFacts(e, byId.get(e.incident_id) || {}, F, { near: D.near && D.near[e.incident_id], img: D.img && D.img[e.incident_id] }));
+    const recs = ents.map((e) => H.dossierFacts(e, byId.get(e.incident_id) || {}, F, { near: D.near && D.near[e.incident_id], img: D.img && D.img[e.incident_id], dep: D.dep && D.dep[e.incident_id] }));
     $('#gaps-n').textContent = H.t('gaps_n', { n: recs.length });
     F.fields.filter((f) => f.public).forEach((f) => { const tr = document.createElement('tr');
       const k = recs.filter((x) => x[f.id] && x[f.id].status === 'known').length;
@@ -536,6 +536,7 @@
     H.loadJSON('data/timelines.json').then((x) => { D.tl = {}; (x.entries || []).forEach((e) => { D.tl[e.incident_id] = e; }); tableGaps(); }).catch(() => {});
     H.loadJSON('data/nearby_ships.json').then((x) => { D.near = x.incidents || {}; }).catch(() => {});
     H.loadJSON('data/dossier_fields.json').then((x) => { D.dosF = x; tableGaps(); }).catch(() => {});
+    H.loadJSON('data/departures.json').then((x) => { D.dep = x.incidents || {}; }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }

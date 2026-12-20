@@ -17,8 +17,10 @@
     ['Tangier', -5.80, 35.78], ['Izmir', 27.14, 38.42], ['Ayvalık', 26.69, 39.32], ['Çeşme', 26.30, 38.32], ['Bodrum', 27.43, 37.03],
     ['Mersin', 34.64, 36.80], ['Tartus', 35.89, 34.89], ['Tripoli (Lebanon)', 35.83, 34.44], ['Alexandria', 29.92, 31.20], ['Damietta', 31.81, 31.42]];
 
-  const facts = () => H.dossierFacts(D.tl, D.r, D.F, { near: D.near, img: D.img });
+  const facts = () => H.dossierFacts(D.tl, D.r, D.F, { near: D.near, img: D.img, dep: D.dep });
   const known = (f, id) => f[id] && f[id].status === 'known' ? f[id].value : null;
+  const plain = (v) => (v ? String(v).split(' · IOM:')[0] : v);
+  const lc = (v) => (v && H.lang !== 'de' ? v.charAt(0).toLowerCase() + v.slice(1) : v);
 
   function header() {
     const r = D.r;
@@ -34,7 +36,7 @@
   /* A short account built only from answers marked known, each sentence traceable to the record below. */
   function story() {
     const r = D.r, f = facts(), parts = [];
-    const dep = known(f, 'departure_place'), when = known(f, 'departure_time'), boat = known(f, 'boat');
+    const dep = plain(known(f, 'departure_place')), when = lc(known(f, 'departure_time')), boat = lc(known(f, 'boat'));
     if (dep || boat) parts.push(H.t('st_left', { boat: boat || H.t('st_a_boat'), dep: dep || H.t('st_unknown_place'), when: when ? ' (' + when + ')' : '' }));
     const nat = known(f, 'nationalities'); if (nat) parts.push(H.t('st_people', { v: nat }));
     parts.push(H.t('st_toll', { date: H.date(r.date, { month: 'long' }), where: r.location || r.country || H.t('st_unknown_place'), n: H.nf(r.total) }) +
@@ -51,7 +53,7 @@
     const r = D.r, box = $('#inc-map'), f = facts();
     if (r.lat == null || r.coord_flag) { box.replaceChildren(el('p', 'm', H.t('inc_noplace'))); return; }
     const depName = known(f, 'departure_place') || '';
-    const port = PORTS.find(([n]) => depName.toLowerCase().includes(n.toLowerCase().split(' (')[0]));
+    const port = D.dep && D.dep.place ? [D.dep.place, D.dep.lon, D.dep.lat] : PORTS.find(([n]) => depName.toLowerCase().includes(n.toLowerCase().split(' (')[0]));
     const pts = [[r.lon, r.lat]]; if (port) pts.push([port[1], port[2]]);
     const lo = d3.extent(pts, (p) => p[0]), la = d3.extent(pts, (p) => p[1]), pad = Math.max(port ? 0.8 : 2.2, (lo[1] - lo[0]) * 0.35, (la[1] - la[0]) * 0.35);
     const bbox = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[lo[0] - pad, la[0] - pad], [lo[0] - pad, la[1] + pad], [lo[1] + pad, la[1] + pad], [lo[1] + pad, la[0] - pad], [lo[0] - pad, la[0] - pad]]] } };
@@ -87,7 +89,7 @@
       ['rule_distress', ['reg656', 'guide'], ev(['detected', 'boat', 'people_on_board'])],
       ['rule_first_rcc', ['comsar60', 'msc528'], ev(['alert_logged', 'alert_forwarded', 'dispatch'])],
       ['rule_respond', ['sar', 'guide'], ev(['dispatch', 'response_time', 'assets_on_duty'])],
-      ['rule_pos', ['sar', 'msc167', 'unhcr_libya'], ev(['place'])],
+      ['rule_pos', ['sar', 'msc167', 'unhcr_libya'], ev(['disembarkation'])],
       ['rule_investigate', ['echr2'], ev(['investigation', 'testimony'])]];
     R.forEach(([k, src, e]) => {
       const tr = el('tr'), a = el('td'), b = el('td');
@@ -125,7 +127,7 @@
     H.applyI18n(); header(); story(); map(); rules(); consequences(); around();
     const tl = $('#inc-tl'); tl.replaceChildren(); $('#inc-tl-sec').hidden = !D.tl;
     if (D.tl) { const t = H.timeline(D.tl); t.open = true; tl.append(t); }
-    const rec = H.dossier(D.tl, D.r, D.F, { near: D.near, img: D.img }); rec.open = true; $('#inc-record').replaceChildren(rec);
+    const rec = H.dossier(D.tl, D.r, D.F, { near: D.near, img: D.img, dep: D.dep }); rec.open = true; $('#inc-record').replaceChildren(rec);
     const nb = H.nearby(D.near); nb.open = true; $('#inc-near').replaceChildren(D.near ? nb : el('p', 'm', H.t(D.r.date >= '2017-01-01' ? 'inc_near_pending' : 'inc_near_before')));
     $('#inc-sat').replaceChildren(H.satLinks(D.r)); $('#inc-img').replaceChildren(H.imagery(D.img));
     const src = $('#inc-src'); src.replaceChildren(H.sourceLinks(D.r, D.links));
@@ -141,9 +143,9 @@
     const r = inc.rows.find((x) => x.id === id);
     if (!r) { $('#inc').replaceChildren(el('p', null, H.t('inc_notfound'))); return; }
     const opt = (u) => H.loadJSON(u).catch(() => null);
-    const [tl, near, img, law, links] = await Promise.all([opt('data/timelines.json'), opt('data/nearby_ships.json'), opt('data/imagery.json'), opt('data/law_actors.json'), opt('data/link_status.json')]);
+    const [tl, near, img, law, links, deps] = await Promise.all([opt('data/timelines.json'), opt('data/nearby_ships.json'), opt('data/imagery.json'), opt('data/law_actors.json'), opt('data/link_status.json'), opt('data/departures.json')]);
     const R = 6371, rad = Math.PI / 180, dist = (a, b) => 2 * R * Math.asin(Math.sqrt(Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2));
-    D = { r, land, F, law, links,
+    D = { r, land, F, law, links, dep: deps && deps.incidents && deps.incidents[id],
       tl: tl && (tl.entries || []).find((e) => e.incident_id === id),
       near: near && near.incidents && near.incidents[id],
       img: img && (img.entries || []).filter((e) => e.incident_id === id),

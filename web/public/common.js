@@ -148,6 +148,10 @@
   H.dossierFacts = (e, r, F, ctx) => {
     const facts = Object.assign({}, (e && e.facts) || {});
     const iom = [['IOM record ' + r.id, H.urls(r.url)[0] || 'https://missingmigrants.iom.int/']];
+    if (!facts.departure_place && ctx.dep) {
+      const d = ctx.dep, v = (d.uncertain ? H.t('dep_possibly') + ' ' : '') + (d.place ? d.place + ', ' + d.country : d.country);
+      facts.departure_place = { status: 'known', value: v + ' · IOM: “' + d.quote + '”', src: iom };
+    }
     F.fields.forEach((f) => {
       if (facts[f.id] || !f.auto) return;
       if (f.auto === 'iom' && f.id === 'place' && r.location) facts.place = { status: 'known', value: r.location, src: iom };

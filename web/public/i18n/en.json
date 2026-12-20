@@ -383,5 +383,6 @@
  "inc_km": "km away",
  "inc_place_sum": "{n} other incidents, with {v} dead and missing, were recorded within {km} km of this position since 2014.",
  "inc_src_h": "Sources",
- "inc_notfound": "No incident with this record number."
+ "inc_notfound": "No incident with this record number.",
+ "dep_possibly": "possibly"
 }

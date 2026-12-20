@@ -166,6 +166,13 @@
   },
   {
    "group": "outcome",
+   "id": "disembarkation",
+   "label": "Where survivors were taken (place of safety)",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "outcome",
    "id": "cause",
    "label": "Cause of death",
    "public": true,

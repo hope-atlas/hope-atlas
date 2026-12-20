@@ -168,6 +168,834 @@
        "https://beloud.com/news/153257058"
       ]
      ]
+    },
+    "disembarkation": {
+     "status": "known",
+     "value": "Survivors taken to the medical centre on Lampedusa",
+     "src": [
+      [
+       "Tgcom24, 18 Dec 2026",
+       "https://www.tgcom24.mediaset.it/cronaca/naufragio-lampedusa-migranti_120255571-202602k.shtml"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "incident_id": "2015.MMP00108",
+   "title": "Channel of Sicily, 18 April 2015",
+   "detected_before_landing": true,
+   "detected_note": "A distress call was received and the Italian Coast Guard sent a merchant ship to assist.",
+   "alert_to_authorities": "yes",
+   "updated": "2026-12-19",
+   "steps": [
+    {
+     "when": "2015-04-18 (morning)",
+     "who": "People on board",
+     "what": "A three-deck fishing boat about 20 m long leaves the beach of Garabulli, east of Tripoli, Libya; survivors told UNHCR it left Tripoli with about 850 people.",
+     "src": [
+      [
+       "Internazionale, 19 Apr 2018",
+       "https://www.internazionale.it/reportage/annalisa-camilli/2018/04/19/la-barca-senza-nome"
+      ],
+      [
+       "UNHCR, 21 Apr 2015",
+       "https://www.unhcr.org/mt/?p=3250"
+      ],
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ]
+     ]
+    },
+    {
+     "when": "2015-04-18",
+     "who": "Italian Coast Guard",
+     "what": "After a distress call, the Coast Guard sends the Portuguese-flagged container ship King Jacob to assist.",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ],
+      [
+       "AP, 21 Apr 2015",
+       "https://www.mississippifreepress.org/?p=111955"
+      ]
+     ]
+    },
+    {
+     "when": "2015-04-18 (late night)",
+     "who": "",
+     "what": "As the King Jacob approaches, the overloaded boat strikes it and capsizes. Most people were locked in the hold and lower decks.",
+     "src": [
+      [
+       "Reuters, 21 Apr 2015",
+       "https://jordantimes.com/node/263878"
+      ],
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ]
+     ]
+    },
+    {
+     "when": "2015-04-19",
+     "who": "18 ships, Italy and Malta",
+     "what": "Search and rescue: 28 survivors and 24 bodies recovered by nightfall.",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ]
+     ]
+    },
+    {
+     "when": "2016-12",
+     "who": "Catania court",
+     "what": "The Tunisian man said to have steered is sentenced to 18 years for multiple manslaughter, a Syrian crew member to 5 years for facilitation. Both said they were migrants made to steer.",
+     "src": [
+      [
+       "Al Jazeera, 14 Dec 2016",
+       "https://www.aljazeera.com/news/2016/12/14/italy-jails-boat-captain-for-2015-refugee-deaths"
+      ],
+      [
+       "CBS News, Dec 2016",
+       "https://cbsnews.com/news/italy-migrant-ship-captain-crew-prison-mediterranean-sinking"
+      ]
+     ]
+    },
+    {
+     "when": "2016–2019",
+     "who": "Italian Navy, forensic team led by Cristina Cattaneo",
+     "what": "The wreck is raised and hundreds of bodies recovered; forensic work to identify the dead suggests up to about 1,100 people were on board.",
+     "src": [
+      [
+       "CBS News, Dec 2016",
+       "https://cbsnews.com/news/italy-migrant-ship-captain-crew-prison-mediterranean-sinking"
+      ],
+      [
+       "AP via VOA, Jan 2019",
+       "https://www.voanews.com/a/mediterranean-africa-italy-deadliest-shipwreck-just-got-deadlier/4709033.html"
+      ]
+     ]
+    }
+   ],
+   "facts": {
+    "departure_place": {
+     "status": "known",
+     "value": "Garabulli beach, east of Tripoli, Libya (survivors to UNHCR: Tripoli)",
+     "src": [
+      [
+       "Internazionale, 19 Apr 2018",
+       "https://www.internazionale.it/reportage/annalisa-camilli/2018/04/19/la-barca-senza-nome"
+      ],
+      [
+       "UNHCR, 21 Apr 2015",
+       "https://www.unhcr.org/mt/?p=3250"
+      ]
+     ]
+    },
+    "departure_time": {
+     "status": "known",
+     "value": "Morning of 18 April 2015",
+     "src": [
+      [
+       "Internazionale, 19 Apr 2018",
+       "https://www.internazionale.it/reportage/annalisa-camilli/2018/04/19/la-barca-senza-nome"
+      ],
+      [
+       "UNHCR, 21 Apr 2015",
+       "https://www.unhcr.org/mt/?p=3250"
+      ]
+     ]
+    },
+    "boat": {
+     "status": "known",
+     "value": "Three-deck fishing boat, about 20 m",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ],
+      [
+       "Reuters, 21 Apr 2015",
+       "https://jordantimes.com/node/263878"
+      ]
+     ]
+    },
+    "people_on_board": {
+     "status": "known",
+     "value": "About 850 according to survivors; up to about 1,100 according to later forensic work",
+     "src": [
+      [
+       "UNHCR, 21 Apr 2015",
+       "https://www.unhcr.org/mt/?p=3250"
+      ],
+      [
+       "AP via VOA, Jan 2019",
+       "https://www.voanews.com/a/mediterranean-africa-italy-deadliest-shipwreck-just-got-deadlier/4709033.html"
+      ]
+     ]
+    },
+    "nationalities": {
+     "status": "known",
+     "value": "Mainly West African (Gambia, Senegal, Mali) and Bangladeshi",
+     "src": [
+      [
+       "Al Jazeera, 14 Dec 2016",
+       "https://www.aljazeera.com/news/2016/12/14/italy-jails-boat-captain-for-2015-refugee-deaths"
+      ],
+      [
+       "Reuters, 21 Apr 2015",
+       "https://jordantimes.com/node/263878"
+      ]
+     ]
+    },
+    "distress_call": {
+     "status": "known",
+     "value": "Yes: the King Jacob responded to a distress call relayed by the Italian Coast Guard",
+     "src": [
+      [
+       "AP, 21 Apr 2015",
+       "https://www.mississippifreepress.org/?p=111955"
+      ],
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ]
+     ]
+    },
+    "ships_seen": {
+     "status": "known",
+     "value": "The container ship King Jacob, sent to assist; the boat collided with it and capsized",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ],
+      [
+       "Reuters, 21 Apr 2015",
+       "https://jordantimes.com/node/263878"
+      ]
+     ]
+    },
+    "detected": {
+     "status": "known",
+     "value": "Yes: located by the Italian Coast Guard, which sent the King Jacob",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ]
+     ]
+    },
+    "dispatch": {
+     "status": "known",
+     "value": "Italian Coast Guard; 18 ships joined the search, with Malta",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ]
+     ]
+    },
+    "investigation": {
+     "status": "known",
+     "value": "Catania prosecutors (chief prosecutor Giovanni Salvi)",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ],
+      [
+       "Reuters, 21 Apr 2015",
+       "https://jordantimes.com/node/263878"
+      ]
+     ]
+    },
+    "testimony": {
+     "status": "known",
+     "value": "Survivors interviewed by prosecutors and UNHCR",
+     "src": [
+      [
+       "UNHCR, 21 Apr 2015",
+       "https://www.unhcr.org/mt/?p=3250"
+      ],
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ]
+     ]
+    },
+    "drivers_charged": {
+     "status": "known",
+     "value": "Two convicted in December 2016: 18 years (manslaughter) and 5 years (facilitation); both said they had been made to steer",
+     "src": [
+      [
+       "Al Jazeera, 14 Dec 2016",
+       "https://www.aljazeera.com/news/2016/12/14/italy-jails-boat-captain-for-2015-refugee-deaths"
+      ],
+      [
+       "CBS News, Dec 2016",
+       "https://cbsnews.com/news/italy-migrant-ship-captain-crew-prison-mediterranean-sinking"
+      ]
+     ]
+    },
+    "organisers": {
+     "status": "unknown"
+    },
+    "disembarkation": {
+     "status": "known",
+     "value": "Survivors brought to Catania, Sicily",
+     "src": [
+      [
+       "CBC, 21 Apr 2015",
+       "https://www.cbc.ca/news/world/migrant-ship-sinking-collision-with-cargo-ship-movement-of-migrants-to-blame-1.3041785"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "incident_id": "2023.MMP0412",
+   "title": "Off Pylos, Greece, 13–14 June 2023 (the Adriana)",
+   "detected_before_landing": true,
+   "detected_note": "Known to the Italian and Greek coast guards and to Frontex about 15 hours before it sank.",
+   "alert_to_authorities": "yes",
+   "updated": "2026-12-19",
+   "steps": [
+    {
+     "when": "2023-06-09 (morning)",
+     "who": "People on board",
+     "what": "The fishing trawler Adriana leaves Tobruk, Libya, for Italy with about 750 people.",
+     "src": [
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ]
+     ]
+    },
+    {
+     "when": "2023-06-13 11:00",
+     "who": "Italian Coast Guard",
+     "what": "Alerts the Hellenic Coast Guard that the overloaded Adriana is in the Greek search and rescue region.",
+     "src": [
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ],
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ]
+     ]
+    },
+    {
+     "when": "2023-06-13 12:47",
+     "who": "Frontex aircraft",
+     "what": "Detects the trawler and notifies the Greek authorities.",
+     "src": [
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ]
+     ]
+    },
+    {
+     "when": "2023-06-13 (afternoon)",
+     "who": "Merchant tankers sent by JRCC Piraeus",
+     "what": "The Lucky Sailor, then the Faithful Warrior, supply food and water.",
+     "src": [
+      [
+       "Frontex Serious Incident Report, Dec 2023",
+       "https://rsaegean.org/wp-content/uploads/2024/02/Pylos-Frontex-Incident-Report.pdf"
+      ],
+      [
+       "Human Rights Watch / Amnesty, Dec 2023",
+       "https://www.greekherald.com/news/274064267/greece-6-months-on-no-justice-for-pylos-shipwreck"
+      ]
+     ]
+    },
+    {
+     "when": "2023-06-13 17:53",
+     "who": "Alarm Phone",
+     "what": "Emails the Greek authorities and Frontex: children on board, people very sick, urgently asking for help.",
+     "src": [
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ],
+      [
+       "Human Rights Watch / Amnesty, Dec 2023",
+       "https://www.greekherald.com/news/274064267/greece-6-months-on-no-justice-for-pylos-shipwreck"
+      ]
+     ]
+    },
+    {
+     "when": "2023-06-14 (night)",
+     "who": "Hellenic Coast Guard patrol boat",
+     "what": "The Coast Guard says the engine stopped around 01:40; most survivors say a towing attempt made the trawler capsize. It sinks within minutes.",
+     "src": [
+      [
+       "Human Rights Watch / Amnesty, Dec 2023",
+       "https://www.greekherald.com/news/274064267/greece-6-months-on-no-justice-for-pylos-shipwreck"
+      ],
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ],
+      [
+       "GIJN on the Forensis/Solomon reconstruction",
+       "https://gijn.substack.com/p/how-they-did-it-investigating-the"
+      ]
+     ]
+    },
+    {
+     "when": "2023-06-14",
+     "who": "Rescue",
+     "what": "104 survivors rescued, 82 bodies recovered.",
+     "src": [
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ]
+     ]
+    },
+    {
+     "when": "2024-05-21",
+     "who": "Kalamata court",
+     "what": "Charges against nine Egyptian survivors accused of causing the wreck are dismissed: Greece lacked jurisdiction in international waters.",
+     "src": [
+      [
+       "Al Jazeera, 21 May 2024",
+       "https://www.aljazeera.com/news/2024/5/21/trial-under-way-in-greece-over-pylos-shipwreck-that-killed-more-than-500"
+      ]
+     ]
+    },
+    {
+     "when": "2025-02-03",
+     "who": "Greek Ombudsman",
+     "what": "Finds serious failures by eight senior Coast Guard officers that may amount to criminal offences.",
+     "src": [
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ],
+      [
+       "EUAA summary of the Ombudsman's report",
+       "https://dip.euaa.europa.eu/node/10160"
+      ]
+     ]
+    },
+    {
+     "when": "2025-05",
+     "who": "Piraeus Naval Court",
+     "what": "17 Coast Guard members are charged, including the patrol boat's captain and crew.",
+     "src": [
+      [
+       "Reuters, 23 May 2025",
+       "https://www.yahoo.com/news/greek-court-charges-17-coast-095100534.html"
+      ],
+      [
+       "InfoMigrants, May 2025",
+       "https://www.infomigrants.net/en/post/64801/greek-naval-court-charges-coast-guards-for-pylos-shipwreck"
+      ]
+     ]
+    }
+   ],
+   "facts": {
+    "departure_place": {
+     "status": "known",
+     "value": "Tobruk, Libya",
+     "src": [
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ]
+     ]
+    },
+    "departure_time": {
+     "status": "known",
+     "value": "Morning of 9 June 2023",
+     "src": [
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ]
+     ]
+    },
+    "time_at_sea": {
+     "status": "known",
+     "value": "About 5 days",
+     "src": [
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ]
+     ]
+    },
+    "boat": {
+     "status": "known",
+     "value": "Fishing trawler Adriana",
+     "src": [
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ],
+      [
+       "Frontex Serious Incident Report, Dec 2023",
+       "https://rsaegean.org/wp-content/uploads/2024/02/Pylos-Frontex-Incident-Report.pdf"
+      ]
+     ]
+    },
+    "people_on_board": {
+     "status": "known",
+     "value": "About 750",
+     "src": [
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ],
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ]
+     ]
+    },
+    "distress_call": {
+     "status": "known",
+     "value": "Yes: from the people on board to Alarm Phone and others; alert by the Italian Coast Guard at 11:00 on 13 June",
+     "src": [
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ],
+      [
+       "Human Rights Watch / Amnesty, Dec 2023",
+       "https://www.greekherald.com/news/274064267/greece-6-months-on-no-justice-for-pylos-shipwreck"
+      ]
+     ]
+    },
+    "alarm_phone": {
+     "status": "known",
+     "value": "Yes: email to the Greek authorities and Frontex at 17:53",
+     "src": [
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ]
+     ]
+    },
+    "alert_logged": {
+     "status": "known",
+     "value": "Yes: the Hellenic Coast Guard was alerted by Italy and Frontex",
+     "src": [
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ],
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ]
+     ]
+    },
+    "alert_forwarded": {
+     "status": "known",
+     "value": "Frontex relayed Alarm Phone's message to the Greek authorities",
+     "src": [
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ]
+     ]
+    },
+    "ships_seen": {
+     "status": "known",
+     "value": "Two tankers sent by JRCC Piraeus (Lucky Sailor, Faithful Warrior) supplied food and water",
+     "src": [
+      [
+       "Frontex Serious Incident Report, Dec 2023",
+       "https://rsaegean.org/wp-content/uploads/2024/02/Pylos-Frontex-Incident-Report.pdf"
+      ]
+     ]
+    },
+    "detected": {
+     "status": "known",
+     "value": "Yes: monitored for about 15 hours before it sank",
+     "src": [
+      [
+       "Reuters, 23 May 2025",
+       "https://www.yahoo.com/news/greek-court-charges-17-coast-095100534.html"
+      ]
+     ]
+    },
+    "surveillance": {
+     "status": "known",
+     "value": "Frontex aircraft; Hellenic Coast Guard helicopter and patrol boat",
+     "src": [
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ],
+      [
+       "Frontex Serious Incident Report, Dec 2023",
+       "https://rsaegean.org/wp-content/uploads/2024/02/Pylos-Frontex-Incident-Report.pdf"
+      ]
+     ]
+    },
+    "response_time": {
+     "status": "known",
+     "value": "No rescue for about 15 hours after the first alert",
+     "src": [
+      [
+       "Reuters, 23 May 2025",
+       "https://www.yahoo.com/news/greek-court-charges-17-coast-095100534.html"
+      ],
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ]
+     ]
+    },
+    "investigation": {
+     "status": "known",
+     "value": "Greek Ombudsman (report Feb 2025); Piraeus Naval Court (17 charged, May 2025)",
+     "src": [
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ],
+      [
+       "Reuters, 23 May 2025",
+       "https://www.yahoo.com/news/greek-court-charges-17-coast-095100534.html"
+      ]
+     ]
+    },
+    "testimony": {
+     "status": "known",
+     "value": "Survivors testified before the naval prosecutor; 53 filed a complaint",
+     "src": [
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ]
+     ]
+    },
+    "drivers_charged": {
+     "status": "known",
+     "value": "Nine Egyptian survivors charged; case dismissed in May 2024 for lack of jurisdiction",
+     "src": [
+      [
+       "Al Jazeera, 21 May 2024",
+       "https://www.aljazeera.com/news/2024/5/21/trial-under-way-in-greece-over-pylos-shipwreck-that-killed-more-than-500"
+      ]
+     ]
+    },
+    "imagery": {
+     "status": "known",
+     "value": "Satellite images appear to show the Lucky Sailor supplying the trawler",
+     "src": [
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ]
+     ]
+    },
+    "comms_records": {
+     "status": "known",
+     "value": "Greek media reported that key communications were not submitted to the naval court",
+     "src": [
+      [
+       "Mada Masr, 27 May 2025",
+       "https://www.madamasr.com/en/2025/05/27/news/u/greek-coast-guard-officials-face-criminal-investigation-2-years-after-deadly-shipwreck/"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "incident_id": "2023.MMP0097",
+   "title": "Steccato di Cutro, Calabria, 25–26 February 2023 (the Summer Love)",
+   "detected_before_landing": true,
+   "detected_note": "Sighted by a Frontex aircraft about four hours before it broke up near the beach.",
+   "alert_to_authorities": "yes",
+   "updated": "2026-12-19",
+   "steps": [
+    {
+     "when": "2023-02-25 23:03",
+     "who": "Frontex aircraft",
+     "what": "Reports the boat: possible people below deck, no visible life jackets, sea conditions noted.",
+     "src": [
+      [
+       "ANSA, 17 Feb 2026",
+       "https://www.ansa.it/calabria/notizie/2026/02/17/processo-sul-naufragio-di-cutro-gli-eventi-ricostruiti-minuto-per-minuto_ceaae860-320c-4f16-b466-3de47fa767e9.html"
+      ],
+      [
+       "CN24TV, Dec 2026",
+       "https://cn24tv.it/news/naufragio-di-cutro-ritardi-meteo-e-soccorsi-mancati-parlano-i-consulenti-delle-ong"
+      ]
+     ]
+    },
+    {
+     "when": "2023-02-25 23:20",
+     "who": "Guardia di Finanza operations centre",
+     "what": "Logs the caicco Summer Love as a 'boat with migrants'.",
+     "src": [
+      [
+       "Gazzetta del Sud, 24 Feb 2026",
+       "https://catanzaro.gazzettadelsud.it/articoli/cronaca/2026/02/24/so-migranti-processo-sul-naufragio-di-cutro-la-finanza-sapeva-che-era-un-barcone-2d5ea127-1389-42d7-80b3-cc6026f81b74/"
+      ]
+     ]
+    },
+    {
+     "when": "2023-02-25/26 (night)",
+     "who": "Guardia di Finanza patrol boats",
+     "what": "Try to intercept, then return to port because of the sea state; the case is handled as a police operation, not a rescue.",
+     "src": [
+      [
+       "Wikipedia: 2023 Calabria migrant boat disaster",
+       "https://en.wikipedia.org/wiki/2023_Calabria_migrant_boat_disaster"
+      ],
+      [
+       "CN24TV, Dec 2026",
+       "https://cn24tv.it/news/naufragio-di-cutro-ritardi-meteo-e-soccorsi-mancati-parlano-i-consulenti-delle-ong"
+      ]
+     ]
+    },
+    {
+     "when": "2023-02-26 (before dawn)",
+     "who": "",
+     "what": "The Summer Love breaks up a few metres from the beach at Steccato di Cutro. Sea force 4, wind force 6.",
+     "src": [
+      [
+       "ANSA, 17 Feb 2026",
+       "https://www.ansa.it/calabria/notizie/2026/02/17/processo-sul-naufragio-di-cutro-gli-eventi-ricostruiti-minuto-per-minuto_ceaae860-320c-4f16-b466-3de47fa767e9.html"
+      ],
+      [
+       "La Notizia, Feb 2026",
+       "https://www.lanotiziagiornale.it/cutro-il-processo-inizia-nel-silenzio-a-tre-anni-dalla-strage-laula-resta-al-buio/"
+      ]
+     ]
+    },
+    {
+     "when": "2026-01",
+     "who": "Crotone court",
+     "what": "Trial opens against six officers (four Guardia di Finanza, two Coast Guard) for negligent shipwreck and multiple manslaughter.",
+     "src": [
+      [
+       "Il Sole 24 Ore, Dec 2026",
+       "https://ilsole24ore.com/art/migranti-mediterraneo-12-anni-oltre-35mila-vittime-AJbH1XqC"
+      ],
+      [
+       "La Notizia, Feb 2026",
+       "https://www.lanotiziagiornale.it/cutro-il-processo-inizia-nel-silenzio-a-tre-anni-dalla-strage-laula-resta-al-buio/"
+      ]
+     ]
+    }
+   ],
+   "facts": {
+    "boat": {
+     "status": "known",
+     "value": "Caicco (wooden sailing boat) Summer Love",
+     "src": [
+      [
+       "ANSA, 17 Feb 2026",
+       "https://www.ansa.it/calabria/notizie/2026/02/17/processo-sul-naufragio-di-cutro-gli-eventi-ricostruiti-minuto-per-minuto_ceaae860-320c-4f16-b466-3de47fa767e9.html"
+      ]
+     ]
+    },
+    "sat_phone": {
+     "status": "known",
+     "value": "A satellite call to Türkiye was known to the authorities",
+     "src": [
+      [
+       "CN24TV, Dec 2026",
+       "https://cn24tv.it/news/naufragio-di-cutro-ritardi-meteo-e-soccorsi-mancati-parlano-i-consulenti-delle-ong"
+      ]
+     ]
+    },
+    "detected": {
+     "status": "known",
+     "value": "Yes: sighted by Frontex at 23:03 on 25 February",
+     "src": [
+      [
+       "ANSA, 17 Feb 2026",
+       "https://www.ansa.it/calabria/notizie/2026/02/17/processo-sul-naufragio-di-cutro-gli-eventi-ricostruiti-minuto-per-minuto_ceaae860-320c-4f16-b466-3de47fa767e9.html"
+      ]
+     ]
+    },
+    "surveillance": {
+     "status": "known",
+     "value": "Frontex aircraft; Guardia di Finanza radar and patrol boats",
+     "src": [
+      [
+       "ANSA, 17 Feb 2026",
+       "https://www.ansa.it/calabria/notizie/2026/02/17/processo-sul-naufragio-di-cutro-gli-eventi-ricostruiti-minuto-per-minuto_ceaae860-320c-4f16-b466-3de47fa767e9.html"
+      ],
+      [
+       "Il Crotonese, 18 Sep 2026",
+       "https://www.ilcrotonese.it/2026/09/18/naufragio-cutro-lequipaggio-il-radar-non-ha-battuto-nulla/1738030/"
+      ]
+     ]
+    },
+    "dispatch": {
+     "status": "known",
+     "value": "Guardia di Finanza patrol boats sent to intercept; no search and rescue operation launched before the wreck",
+     "src": [
+      [
+       "Wikipedia: 2023 Calabria migrant boat disaster",
+       "https://en.wikipedia.org/wiki/2023_Calabria_migrant_boat_disaster"
+      ],
+      [
+       "CN24TV, Dec 2026",
+       "https://cn24tv.it/news/naufragio-di-cutro-ritardi-meteo-e-soccorsi-mancati-parlano-i-consulenti-delle-ong"
+      ]
+     ]
+    },
+    "assets_on_duty": {
+     "status": "known",
+     "value": "Guardia di Finanza patrol boat V5006 (crew testified its radar detected nothing)",
+     "src": [
+      [
+       "Il Crotonese, 18 Sep 2026",
+       "https://www.ilcrotonese.it/2026/09/18/naufragio-cutro-lequipaggio-il-radar-non-ha-battuto-nulla/1738030/"
+      ]
+     ]
+    },
+    "sea": {
+     "status": "known",
+     "value": "Sea force 4, wind force 6",
+     "src": [
+      [
+       "ANSA, 17 Feb 2026",
+       "https://www.ansa.it/calabria/notizie/2026/02/17/processo-sul-naufragio-di-cutro-gli-eventi-ricostruiti-minuto-per-minuto_ceaae860-320c-4f16-b466-3de47fa767e9.html"
+      ]
+     ]
+    },
+    "investigation": {
+     "status": "known",
+     "value": "Crotone prosecutors; trial opened in January 2026",
+     "src": [
+      [
+       "Il Sole 24 Ore, Dec 2026",
+       "https://ilsole24ore.com/art/migranti-mediterraneo-12-anni-oltre-35mila-vittime-AJbH1XqC"
+      ]
+     ]
+    },
+    "testimony": {
+     "status": "known",
+     "value": "Officers and Frontex staff testifying at trial in 2026",
+     "src": [
+      [
+       "Pressenza, Dec 2026",
+       "https://www.pressenza.com/it/2026/12/processo-naufragio-cutro-i-non-ricordo-di-ligas-sulla-chat-di-frontex/"
+      ],
+      [
+       "Il Crotonese, 18 Sep 2026",
+       "https://www.ilcrotonese.it/2026/09/18/naufragio-cutro-lequipaggio-il-radar-non-ha-battuto-nulla/1738030/"
+      ]
+     ]
     }
    }
   }
