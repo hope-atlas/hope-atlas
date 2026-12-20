@@ -143,6 +143,44 @@
     return box;
   };
 
+  /* Incident record: the standard questions (data/dossier_fields.json) answered as known / unknown / not public.
+     Some answers come from data the site already holds (IOM record, nearby ships, image register). */
+  H.dossierFacts = (e, r, F, ctx) => {
+    const facts = Object.assign({}, (e && e.facts) || {});
+    const iom = [['IOM record ' + r.id, H.urls(r.url)[0] || 'https://missingmigrants.iom.int/']];
+    F.fields.forEach((f) => {
+      if (facts[f.id] || !f.auto) return;
+      if (f.auto === 'iom' && f.id === 'place' && r.location) facts.place = { status: 'known', value: r.location, src: iom };
+      if (f.auto === 'iom' && f.id === 'toll') facts.toll = { status: 'known', value: [r.dead != null && H.nf(r.dead) + ' ' + H.t('dead'), r.missing && H.nf(r.missing) + ' ' + H.t('missing'), r.survivors != null && H.nf(r.survivors) + ' ' + H.t('survivors')].filter(Boolean).join(', '), src: iom };
+      if (f.auto === 'iom' && f.id === 'cause' && r.cause) facts.cause = { status: 'known', value: r.cause, src: iom };
+      if (f.auto === 'nearby' && ctx.near) facts.ships_nearby_data = { status: 'known', value: H.t('near_sum', { n: H.nf(ctx.near.ais_vessels), r: H.nf(ctx.near.radar_detections), d: H.nf(ctx.near.radar_not_broadcasting) }), src: [['Global Fishing Watch', 'https://globalfishingwatch.org/map']] };
+      if (f.auto === 'imagery' && ctx.img && ctx.img.length) facts.imagery = { status: 'known', value: ctx.img.map((i) => i.provider).join(', '), src: [] };
+    });
+    return facts;
+  };
+  H.dossier = (e, r, F, ctx) => {
+    const box = document.createElement('details'); box.className = 'dos';
+    if (!F || !r) return box;
+    const facts = H.dossierFacts(e, r, F, ctx), pub = F.fields.filter((f) => f.public);
+    const known = pub.filter((f) => facts[f.id] && facts[f.id].status === 'known').length;
+    const sm = document.createElement('summary'); sm.textContent = H.t('dos_h', { k: known, n: pub.length }); box.append(sm);
+    Object.entries(F.groups).forEach(([g, gl]) => {
+      const fs = F.fields.filter((f) => f.group === g); if (!fs.length) return;
+      const h = document.createElement('div'); h.className = 'dos-g'; h.textContent = gl; box.append(h);
+      const ul = document.createElement('ul'); ul.className = 'dos-l';
+      fs.forEach((f) => { const li = document.createElement('li'), x = facts[f.id] || { status: 'unknown' };
+        if (!f.public) { li.className = 'priv'; li.append('🔒 ' + f.label + ': ' + H.t('dos_private')); ul.append(li); return; }
+        li.className = x.status; li.append((x.status === 'known' ? '✓ ' : x.status === 'not_public' ? '⊘ ' : '? ') + f.label + ': ');
+        const v = document.createElement('span'); v.textContent = x.status === 'known' ? x.value : H.t(x.status === 'not_public' ? 'dos_not_public' : 'tl_unknown') + (x.note ? ' · ' + x.note : ''); li.append(v);
+        (x.src || []).forEach(([lbl, u]) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = lbl; li.append(' · ', a); });
+        ul.append(li); });
+      box.append(ul);
+    });
+    const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t('dos_note'); box.append(n);
+    const a = document.createElement('a'); a.href = 'mailto:[contact e-mail]?subject=' + encodeURIComponent('Information on incident ' + r.id); a.textContent = H.t('dos_add'); box.append(a);
+    return box;
+  };
+
   /* [label](https://…) → link; everything else is text. Never uses innerHTML. */
   H.md = (el, text) => {
     el.replaceChildren();

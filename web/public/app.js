@@ -68,6 +68,7 @@
     tt.classList.remove('pin');
     if (pin) {
       tt.append(H.sourceLinks(r, D.links));
+      tt.append(H.dossier(D.tl && D.tl[r.id], r, D.dosF, { near: D.near && D.near[r.id], img: D.img && D.img[r.id] }));
       tt.append(H.timeline(D.tl && D.tl[r.id]));
       tt.append(H.nearby(D.near && D.near[r.id]));
       tt.append(H.satLinks(r));
@@ -448,6 +449,18 @@
     $('#law-note').textContent = L.note + ' Checked ' + H.date(L.checked) + '.';
   }
 
+  // ------------------------------------------------------------ what is known about each incident
+  function tableGaps() {
+    const F = D.dosF, tb = $('#tbl-gaps tbody'); if (!F || !tb || !D.inc) return; tb.replaceChildren();
+    const ents = (D.tl ? Object.values(D.tl) : []), byId = new Map(D.inc.map((r) => [r.id, r]));
+    const recs = ents.map((e) => H.dossierFacts(e, byId.get(e.incident_id) || {}, F, { near: D.near && D.near[e.incident_id], img: D.img && D.img[e.incident_id] }));
+    $('#gaps-n').textContent = H.t('gaps_n', { n: recs.length });
+    F.fields.filter((f) => f.public).forEach((f) => { const tr = document.createElement('tr');
+      const k = recs.filter((x) => x[f.id] && x[f.id].status === 'known').length;
+      [F.groups[f.group], f.label].forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); });
+      const td = document.createElement('td'); td.className = 'n'; td.textContent = recs.length ? `${k} / ${recs.length}` : '–'; tr.append(td); tb.append(tr); });
+  }
+
   // ------------------------------------------------------------ problems in the official records
   function tableIssues() {
     const tb = $('#tbl-issues tbody'); if (!tb) return; tb.replaceChildren();
@@ -489,7 +502,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [renderLaw, tableIssues, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [renderLaw, tableIssues, tableGaps, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -519,8 +532,9 @@
     H.loadJSON('data/weather_summary.json').then((x) => { D.wx = x; chartWeather(); }).catch(() => {});
     H.loadJSON('data/law_actors.json').then((l) => { D.law = l; renderLaw(); }).catch(() => {});
     H.loadJSON('data/imagery.json').then((x) => { D.img = {}; (x.entries || []).forEach((e) => { (D.img[e.incident_id] = D.img[e.incident_id] || []).push(e); }); }).catch(() => {});
-    H.loadJSON('data/timelines.json').then((x) => { D.tl = {}; (x.entries || []).forEach((e) => { D.tl[e.incident_id] = e; }); }).catch(() => {});
+    H.loadJSON('data/timelines.json').then((x) => { D.tl = {}; (x.entries || []).forEach((e) => { D.tl[e.incident_id] = e; }); tableGaps(); }).catch(() => {});
     H.loadJSON('data/nearby_ships.json').then((x) => { D.near = x.incidents || {}; }).catch(() => {});
+    H.loadJSON('data/dossier_fields.json').then((x) => { D.dosF = x; tableGaps(); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }

@@ -323,5 +323,17 @@
  "flag_other": "other flags",
  "near_few": "Fewer than 3 vessels: types and flags are not shown, so that no single ship is singled out.",
  "near_window": "From {a} to {b}, around the recorded position.",
- "near_note": "Source: Global Fishing Watch (AIS and Sentinel-1 radar). Radar finds most ships over 25–50 m, not small boats, and satellites do not pass every day. Being nearby does not mean a ship saw the boat or received a call for help. Names are not published here."
+ "near_note": "Source: Global Fishing Watch (AIS and Sentinel-1 radar). Radar finds most ships over 25–50 m, not small boats, and satellites do not pass every day. Being nearby does not mean a ship saw the boat or received a call for help. Names are not published here.",
+ "dos_h": "What is known: {k} of {n} questions",
+ "dos_private": "collected only for vetted investigators",
+ "dos_not_public": "exists but not public",
+ "dos_note": "The questions investigators ask after a shipwreck. ✓ known, with its source; ? unknown; ⊘ exists but not public (for example military records). Unknown does not mean it did not happen.",
+ "dos_add": "Do you have verified information on this incident? Tell us",
+ "gaps_tag": "Gaps",
+ "gaps_h": "What is known, and what is not",
+ "gaps_p": "For incidents with a detailed record, how often each question can be answered from public sources. The gaps are themselves a finding: they show what is never made public after a shipwreck.",
+ "gaps_n": "Detailed records so far: {n}. More are added as sources allow.",
+ "gaps_th1": "Stage",
+ "gaps_th2": "Question",
+ "gaps_th3": "Answered"
 }

@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "note": "Standard questions for each incident, drawn from what investigators ask after a shipwreck. 'public: false' fields are kept in the protected console only.",
+ "groups": {
+  "journey": "The journey",
+  "comms": "Calls for help",
+  "encounters": "Ships met at sea",
+  "response": "Surveillance and response",
+  "outcome": "What happened",
+  "accountability": "Investigation and accountability"
+ },
+ "fields": [
+  {
+   "group": "journey",
+   "id": "departure_place",
+   "label": "Where the boat left from",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "journey",
+   "id": "departure_time",
+   "label": "When it left",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "journey",
+   "id": "time_at_sea",
+   "label": "Time at sea",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "journey",
+   "id": "boat",
+   "label": "Boat type, length and engine",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "journey",
+   "id": "people_on_board",
+   "label": "People on board",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "journey",
+   "id": "nationalities",
+   "label": "Nationalities",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "journey",
+   "id": "price_paid",
+   "label": "Price paid, and whether the driver travelled cheaper",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "comms",
+   "id": "sat_phone",
+   "label": "Satellite or mobile phone on board",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "comms",
+   "id": "distress_call",
+   "label": "Distress call made, to whom and when",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "comms",
+   "id": "alarm_phone",
+   "label": "Alarm Phone contacted",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "comms",
+   "id": "alert_logged",
+   "label": "Alert recorded by a rescue centre",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "comms",
+   "id": "alert_forwarded",
+   "label": "Alert passed on to which authority, and when",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "encounters",
+   "id": "ships_seen",
+   "label": "Ships or fishing boats seen by survivors",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "encounters",
+   "id": "ships_described",
+   "label": "Their descriptions: flag, name, markings, hull colour",
+   "public": false,
+   "auto": null
+  },
+  {
+   "group": "encounters",
+   "id": "ships_nearby_data",
+   "label": "Ships nearby in tracking and radar data",
+   "public": true,
+   "auto": "nearby"
+  },
+  {
+   "group": "response",
+   "id": "detected",
+   "label": "Seen by the authorities before reaching shore or sinking",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "response",
+   "id": "surveillance",
+   "label": "Surveillance means in the area (radar, aircraft, Frontex, NGO planes)",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "response",
+   "id": "assets_on_duty",
+   "label": "Rescue boats on duty that night, and how many already engaged",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "response",
+   "id": "dispatch",
+   "label": "Who coordinated and who was sent (IMRCC Rome, MRSC Palermo, ...)",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "response",
+   "id": "response_time",
+   "label": "Time from first alert to help arriving",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "outcome",
+   "id": "place",
+   "label": "Where it sank, capsized or was rescued",
+   "public": true,
+   "auto": "iom"
+  },
+  {
+   "group": "outcome",
+   "id": "toll",
+   "label": "Dead, missing and survivors",
+   "public": true,
+   "auto": "iom"
+  },
+  {
+   "group": "outcome",
+   "id": "cause",
+   "label": "Cause of death",
+   "public": true,
+   "auto": "iom"
+  },
+  {
+   "group": "outcome",
+   "id": "sea",
+   "label": "Sea and weather",
+   "public": true,
+   "auto": "sea"
+  },
+  {
+   "group": "accountability",
+   "id": "investigation",
+   "label": "Investigation opened (office, charge)",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "accountability",
+   "id": "testimony",
+   "label": "Survivors heard, with interpreters in their languages",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "accountability",
+   "id": "drivers_charged",
+   "label": "People who steered the boat charged",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "accountability",
+   "id": "organisers",
+   "label": "Organisers identified on the departure side",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "accountability",
+   "id": "imagery",
+   "label": "Satellite or aerial images (open, commercial, military; secret?)",
+   "public": true,
+   "auto": "imagery"
+  },
+  {
+   "group": "accountability",
+   "id": "comms_records",
+   "label": "Rescue-centre call recordings acquired",
+   "public": true,
+   "auto": null
+  }
+ ]
+}

@@ -73,7 +73,103 @@
       ]
      ]
     }
-   ]
+   ],
+   "facts": {
+    "departure_place": {
+     "status": "known",
+     "value": "Zuwara, Libya",
+     "src": [
+      [
+       "Voce di Popolo, 18 Dec 2026",
+       "https://www.vocedipopolo.it/2026/12/18/lampedusa-il-naufragio-a-pochi-metri-dalla-salvezza-morti-otto-donne-e-sette-bambini/"
+      ],
+      [
+       "La Nazione Siciliana, 19 Dec 2026",
+       "https://lanazionesiciliana.eu/strage-a-lampedusa-17-vittime-tra-gli-scogli/"
+      ]
+     ]
+    },
+    "departure_time": {
+     "status": "known",
+     "value": "Wednesday 16 December, at dawn",
+     "src": [
+      [
+       "La Sicilia, 19 Dec 2026",
+       "https://www.lasicilia.it/news/cronaca/3099398/naufragio-di-cala-maluk-i-cinque-nodi-dell-inchiesta-cosa-vuole-chiarire-la-procura-di-agrigento.html"
+      ],
+      [
+       "Beloud, 19 Dec 2026",
+       "https://beloud.com/news/153257058"
+      ]
+     ]
+    },
+    "boat": {
+     "status": "known",
+     "value": "Black rubber boat, about 8 m",
+     "src": [
+      [
+       "Voce di Popolo, 18 Dec 2026",
+       "https://www.vocedipopolo.it/2026/12/18/lampedusa-il-naufragio-a-pochi-metri-dalla-salvezza-morti-otto-donne-e-sette-bambini/"
+      ],
+      [
+       "La Nazione Siciliana, 19 Dec 2026",
+       "https://lanazionesiciliana.eu/strage-a-lampedusa-17-vittime-tra-gli-scogli/"
+      ]
+     ]
+    },
+    "nationalities": {
+     "status": "known",
+     "value": "Survivors: Somali, Ethiopian and Sudanese adults",
+     "src": [
+      [
+       "La Sicilia, 19 Dec 2026",
+       "https://www.lasicilia.it/news/cronaca/3099398/naufragio-di-cala-maluk-i-cinque-nodi-dell-inchiesta-cosa-vuole-chiarire-la-procura-di-agrigento.html"
+      ]
+     ]
+    },
+    "detected": {
+     "status": "known",
+     "value": "No: not intercepted before it reached the rocks",
+     "src": [
+      [
+       "La Nazione Siciliana, 19 Dec 2026",
+       "https://lanazionesiciliana.eu/strage-a-lampedusa-17-vittime-tra-gli-scogli/"
+      ]
+     ]
+    },
+    "distress_call": {
+     "status": "unknown",
+     "note": "Under investigation: whether any alert reached Alarm Phone or a rescue centre."
+    },
+    "alert_logged": {
+     "status": "unknown",
+     "note": "Not yet public."
+    },
+    "ships_seen": {
+     "status": "unknown",
+     "note": "Not yet public."
+    },
+    "investigation": {
+     "status": "known",
+     "value": "Agrigento prosecutor's office: negligent shipwreck, against persons unknown",
+     "src": [
+      [
+       "Risoluto, 18 Dec 2026",
+       "https://risoluto.it/lampedusa/naufragio-di-lampedusa-la-procura-di-agrigento-apre-uninchiesta-per-naufragio-colposo"
+      ]
+     ]
+    },
+    "testimony": {
+     "status": "known",
+     "value": "Police began questioning the 32 survivors on Lampedusa",
+     "src": [
+      [
+       "Beloud, 19 Dec 2026",
+       "https://beloud.com/news/153257058"
+      ]
+     ]
+    }
+   }
   }
  ]
 }

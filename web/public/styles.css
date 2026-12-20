@@ -118,3 +118,12 @@ svg text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
 .tl-steps { margin: .3rem 0 .3rem 1.1rem; padding: 0; font-size: .85em; }
 .tl-steps li { margin: .2rem 0; }
 .tl-steps li.unk { opacity: .75; font-style: italic; }
+
+/* incident record */
+.dos { margin-top: .5rem; padding-top: .4rem; border-top: 1px solid var(--line, #ccc4); }
+.dos summary { cursor: pointer; font-weight: 600; font-size: .85em; }
+.dos-g { font-weight: 600; font-size: .8em; margin-top: .4rem; }
+.dos-l { list-style: none; margin: .1rem 0; padding: 0; font-size: .82em; }
+.dos-l li { margin: .12rem 0; }
+.dos-l li.unknown, .dos-l li.priv { opacity: .7; }
+.dos-l li.not_public { opacity: .85; font-style: italic; }

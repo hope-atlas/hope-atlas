@@ -3,6 +3,8 @@
 Entry: incident_id (in incidents.json), title, detected_before_landing (true/false/null),
 alert_to_authorities ("yes"/"no"/"unknown"), updated (YYYY-MM-DD), steps (list).
 Step: when (text, or "unknown"), who, what, src (list of [label, https url]).
+facts: {question id from dossier_fields.json: {status: known|unknown|not_public, value, src, note}}.
+A known fact needs a value and a source; console-only questions may not appear here.
 A step other than an "unknown" placeholder must have at least one source.
 """
 import json, os, re, sys
@@ -11,6 +13,8 @@ import json, os, re, sys
 def main(data_dir):
     tl = json.load(open(os.path.join(data_dir, "timelines.json")))
     ids = {r["id"] for r in json.load(open(os.path.join(data_dir, "incidents.json")))["rows"]}
+    F = json.load(open(os.path.join(data_dir, "dossier_fields.json")))
+    fields = {f["id"]: f for f in F["fields"]}
     err = []
     for i, e in enumerate(tl.get("entries", [])):
         tag = f"entry {i} ({e.get('incident_id')})"
@@ -30,6 +34,19 @@ def main(data_dir):
             for src in s.get("src", []):
                 if len(src) != 2 or not str(src[1]).startswith("https://"):
                     err.append(f"{tag} step {j}: source must be [label, https url]")
+        for k, fct in (e.get("facts") or {}).items():
+            if k not in fields:
+                err.append(f"{tag}: unknown question '{k}' (not in dossier_fields.json)")
+                continue
+            if not fields[k]["public"]:
+                err.append(f"{tag}: '{k}' is console-only and must not be in the public file")
+            if fct.get("status") not in ("known", "unknown", "not_public"):
+                err.append(f"{tag}: '{k}' status must be known, unknown or not_public")
+            if fct.get("status") == "known" and (not fct.get("value") or not fct.get("src")):
+                err.append(f"{tag}: '{k}' is known but has no value or no source")
+            for src in fct.get("src", []):
+                if len(src) != 2 or not str(src[1]).startswith("https://"):
+                    err.append(f"{tag}: '{k}' source must be [label, https url]")
     for m in err:
         print("ERROR", m)
     print(f"{len(tl.get('entries', []))} timelines, {len(err)} errors")
