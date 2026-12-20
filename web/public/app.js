@@ -1,10 +1,14 @@
 /* HOPE Atlas public site. Data: data/*.json produced by the open pipeline. */
 (function () {
   const VERSION = '1.0';
-  const S = { from: '2014-01-01', to: '2099-12-31', routes: new Set(H.ROUTES), min: 1, q: 'all', mode: 'dots', routesLayer: false, hot: 'all', links: false, focus: null, zoom: null };
+  const S = { from: '2014-01-01', to: '2099-12-31', routes: new Set(H.ROUTES), min: 1, q: 'all', mode: 'dots', routesLayer: false, hot: 'all', links: true, focus: null, zoom: null, corridor: null, max: 1e9, month: null };
   let D = null; // loaded data
   const qmax = (q) => Math.max(...String(q).split(',').map(Number).filter((n) => !isNaN(n)));
-  const filtered = () => D.inc.filter((r) => S.routes.has(r.route) && r.date >= S.from && r.date <= S.to && r.total >= S.min && (S.q === 'all' || (S.q === 'high' ? qmax(r.quality) >= 4 : qmax(r.quality) <= 3)));
+  const qOk = (r) => S.q === 'all' || (S.q === 'high' ? qmax(r.quality) >= 4 : S.q === 'low' ? qmax(r.quality) <= 3 : qmax(r.quality) === +S.q);
+  // filtered(skip): every filter except the one named, so each linked chart shows what clicking it would select
+  const filtered = (skip) => D.inc.filter((r) => (skip === 'route' || S.routes.has(r.route)) && (skip === 'corridor' || !S.corridor || r.corridor === S.corridor)
+    && (skip === 'time' || (r.date >= S.from && r.date <= S.to)) && (skip === 'size' || (r.total >= S.min && r.total <= S.max))
+    && (skip === 'month' || !S.month || r.month === S.month) && (skip === 'q' || qOk(r)));
   const $ = (s) => document.querySelector(s);
 
   // ------------------------------------------------------------ derived numbers (all from the data files)
@@ -33,13 +37,14 @@
     document.querySelectorAll('.chip[data-route]').forEach((b) => b.setAttribute('aria-pressed', S.routes.has(b.dataset.route)));
     document.querySelectorAll('.chip[data-mode]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
     $('#routesbtn').setAttribute('aria-pressed', S.routesLayer);
-    $('#fsize').value = String(S.min); $('#fq').value = S.q; $('#hotperiod').value = S.hot; $('#hotperiod').hidden = S.mode !== 'hotspots';
+    $('#hotperiod').value = S.hot; $('#hotperiod').hidden = S.mode !== 'hotspots';
     $('#yfrom').value = S.from.slice(0, 4); $('#yto').value = S.to.slice(0, 4);
   }
-  function redrawExplorer() { syncControls(); drawSelection(); drawMap(); drawTimeline(); }
+  function refilter() { S.zoom = null; S.focus = null; redrawExplorer(); }
+  function redrawExplorer() { syncControls(); drawSelection(); drawMap(); drawTimeline(); drawLinked(); drawActive(); }
   function applyView(v) {
     const last = d3.max(D.inc, (d) => d.date);
-    Object.assign(S, { from: '2014-01-01', to: last, routes: new Set(H.ROUTES), min: 1, q: 'all', mode: 'dots', routesLayer: false, focus: null }, v || {});
+    Object.assign(S, { from: '2014-01-01', to: last, routes: new Set(H.ROUTES), min: 1, max: 1e9, month: null, q: 'all', mode: 'dots', routesLayer: false, focus: null, corridor: null }, v || {});
     S.routes = new Set((v && v.routes) || H.ROUTES);
     redrawExplorer();
   }
@@ -63,41 +68,53 @@
     const u = H.safeUrl(r.url);
     tt.classList.remove('pin');
     if (u && S.links) {
-      if (pin) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t('open_source'); tt.append(a); tt.classList.add('pin'); }
+      if (pin) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t('open_source'); tt.append(a); }
       else H.line(tt, H.t('click_for_link'), 'm');
     }
+    if (pin) { const c = document.createElement('button'); c.type = 'button'; c.className = 'ttx'; c.textContent = '✕'; c.setAttribute('aria-label', H.t('close'));
+      c.addEventListener('click', (e) => { e.stopPropagation(); tt.classList.remove('pin'); tt.hidden = true; }); tt.prepend(c); tt.classList.add('pin'); }
     H.place(el, tt, x, y);
   }
 
   function drawMap() {
     const el = $('#map');
-    const m = H.mapBase(el, D.land, { label: H.t('map_aria') });
+    const m = H.mapBase(el, D.land, { label: H.t('map_aria'), bbox: H.SEA, ratio: Math.min(0.62, (innerHeight * 0.72) / Math.max(320, el.clientWidth)) });
+    const labels = H.placeLabels(m);
     const rows = filtered().filter((r) => !r.coord_flag && r.lat != null).sort((a, b) => b.total - a.total);
     const tt = H.tip(el), cg = m.zg.append('g');
     m.svg.on('click', () => { tt.hidden = true; tt.classList.remove('pin'); });
     let circles = null;
-    const maxT = d3.max(D.inc, (r) => r.total) || 1, rs = d3.scaleSqrt().domain([0, maxT]).range([1.3, Math.max(14, m.W / 34)]);
+    const maxT = d3.max(D.inc, (r) => r.total) || 1, rs = d3.scaleSqrt().domain([0, maxT]).range([1.2, Math.max(10, m.W / 60)]);
     if (S.mode === 'dots') {
       circles = cg.selectAll('circle').data(rows).join('circle').attr('cx', (r) => m.proj([r.lon, r.lat])[0]).attr('cy', (r) => m.proj([r.lon, r.lat])[1]).attr('r', (r) => rs(r.total))
-        .style('fill', (r) => H.col(r.route)).style('fill-opacity', 0.45).style('stroke', (r) => H.col(r.route)).style('stroke-width', 0.6).style('vector-effect', 'non-scaling-stroke').style('cursor', 'pointer')
-        .on('pointerenter pointermove', function (ev, r) { d3.select(this).style('fill-opacity', 0.9); showIncident(el, tt, ev, r, false); })
+        .style('fill', (r) => H.col(r.route)).style('fill-opacity', (r) => (r.total >= 50 ? 0.12 : 0.5)).style('stroke', (r) => H.col(r.route)).style('stroke-opacity', 0.85).style('stroke-width', (r) => (r.total >= 50 ? 1.1 : 0.4)).style('vector-effect', 'non-scaling-stroke').style('cursor', 'pointer')
+        .on('pointerenter pointermove', function (ev, r) { d3.select(this).style('fill-opacity', 0.9); if (!tt.classList.contains('pin')) showIncident(el, tt, ev, r, false); })
         .on('click', function (ev, r) { ev.stopPropagation(); showIncident(el, tt, ev, r, true); })
-        .on('pointerleave', function () { d3.select(this).style('fill-opacity', 0.45); if (!tt.classList.contains('pin')) tt.hidden = true; });
+        .on('pointerleave', function (ev, r) { d3.select(this).style('fill-opacity', r.total >= 50 ? 0.12 : 0.5); if (!tt.classList.contains('pin')) tt.hidden = true; });
+      const sl = m.svg.append('g').attr('class', 'sizeleg').attr('transform', `translate(12,${m.H - 12})`);
+      let sx = 0;
+      [10, 100, 500].forEach((v) => { const rr = rs(v); sl.append('circle').attr('cx', sx + rr).attr('cy', -rr).attr('r', rr).style('fill', 'none').style('stroke', 'var(--muted)'); sl.append('text').attr('x', sx + 2 * rr + 4).attr('y', -3).text(H.nf(v)); sx += 2 * rr + 34; });
+      sl.append('text').attr('x', sx + 4).attr('y', -3).text(H.t('dead_missing'));
     } else if (S.mode === 'density') {
-      const R = Math.max(7, m.W / 55), dx = R * Math.sqrt(3), dy = R * 1.5, bins = new Map();
+      const R = Math.max(8, m.W / 70), dx = R * Math.sqrt(3), dy = R * 1.5, bins = new Map();
       rows.forEach((r) => { const [px, py] = m.proj([r.lon, r.lat]); const row = Math.round(py / dy), col = Math.round((px - (row & 1 ? dx / 2 : 0)) / dx); const k = row + '_' + col;
         let b = bins.get(k); if (!b) { b = { cx: col * dx + (row & 1 ? dx / 2 : 0), cy: row * dy, v: 0, n: 0 }; bins.set(k, b); } b.v += r.total; b.n++; });
-      const bl = [...bins.values()], vmax = d3.max(bl, (b) => b.v) || 1;
+      const bl = [...bins.values()].sort((a, b) => a.v - b.v);
+      const breaks = [10, 50, 200, 1000], cls = d3.scaleThreshold().domain(breaks).range(['#dbe6ef', '#a9c4da', '#6d9cc0', '#33689a', '#123b63']);
       const hex = (cx, cy) => 'M' + d3.range(6).map((i) => { const a = (Math.PI / 180) * (60 * i - 30); return [cx + R * Math.cos(a), cy + R * Math.sin(a)].join(','); }).join('L') + 'Z';
-      cg.selectAll('path').data(bl).join('path').attr('d', (b) => hex(b.cx, b.cy)).style('fill', 'var(--accent)').style('fill-opacity', (b) => 0.12 + 0.83 * Math.sqrt(b.v / vmax)).style('stroke', 'var(--bg)').style('stroke-width', 0.5)
-        .on('pointerenter pointermove', (ev, b) => { const [x, y] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, H.nf(b.v) + ' ' + H.t('dead_missing')).style.fontWeight = '600'; H.line(tt, H.t('incidents_in_cell', { n: H.nf(b.n) }), 'm'); H.place(el, tt, x, y); })
+      cg.selectAll('path').data(bl).join('path').attr('d', (b) => hex(b.cx, b.cy)).style('fill', (b) => cls(b.v)).style('stroke', 'var(--bg)').style('stroke-width', 0.8)
+        .style('cursor', 'zoom-in').on('click', (ev, b) => { ev.stopPropagation(); tt.hidden = true; drill(b.cx, b.cy); })
+        .on('pointerenter pointermove', (ev, b) => { const [x, y] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, H.nf(b.v) + ' ' + H.t('dead_missing')).style.fontWeight = '600'; H.line(tt, H.t('incidents_in_cell', { n: H.nf(b.n) }), 'm'); H.line(tt, H.t('drill_hint'), 'm'); H.place(el, tt, x, y); })
         .on('pointerleave', () => { tt.hidden = true; });
-      m.svg.append('text').attr('x', 10).attr('y', m.H - 10).text(H.t('density_label'));
+      const dl = m.svg.append('g').attr('transform', `translate(12,${m.H - 34})`);
+      dl.append('text').attr('y', 0).text(H.t('density_label'));
+      ['1–9', '10–49', '50–199', '200–999', '1,000+'].forEach((t, i) => { dl.append('rect').attr('x', i * 62).attr('y', 7).attr('width', 16).attr('height', 12).style('fill', cls.range()[i]); dl.append('text').attr('x', i * 62 + 20).attr('y', 17).text(t); });
     } else if (S.mode === 'hotspots') {
       const cells = (D.hot && D.hot.periods[S.hot] && D.hot.periods[S.hot].cells) || [];
       const op = { 90: 0.35, 95: 0.6, 99: 0.9 };
       cg.selectAll('path').data(cells).join('path').attr('d', (c) => 'M' + c.hex.map((p) => m.proj(p).join(',')).join('L') + 'Z')
-        .style('fill', 'var(--bad)').style('fill-opacity', (c) => op[c.confidence]).style('stroke', 'var(--bg)').style('stroke-width', 0.4)
+        .style('fill', 'var(--bad)').style('fill-opacity', (c) => op[c.confidence]).style('stroke', 'var(--bg)').style('stroke-width', 0.4).style('cursor', 'zoom-in')
+        .on('click', (ev, c) => { ev.stopPropagation(); tt.hidden = true; const [px, py] = m.proj(d3.geoCentroid({ type: 'Polygon', coordinates: [c.hex.concat([c.hex[0]])] })); drill(px, py); })
         .on('pointerenter pointermove', (ev, c) => { const [x, y] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, H.t('hot_legend') + ': ' + c.confidence + '%').style.fontWeight = '600'; H.line(tt, 'Gi* z = ' + H.nf1(c.z)); H.line(tt, H.nf(c.victims) + ' ' + H.t('dead_missing'), 'm'); H.place(el, tt, x, y); })
         .on('pointerleave', () => { tt.hidden = true; });
       const lg = m.svg.append('g').attr('transform', `translate(10,${m.H - 52})`);
@@ -112,8 +129,22 @@
         .on('pointerleave', () => { tt.hidden = true; });
       if (!pts.length) m.svg.append('text').attr('x', 10).attr('y', 22).text(H.t('out_none'));
     }
-    if (S.routesLayer) H.drawCorridors(m, S.routes);
-    const z = H.zoomable(m, S, (k) => { if (circles) circles.attr('r', (r) => rs(r.total) / Math.sqrt(k)); });
+    if (S.routesLayer) { if (circles) circles.style('opacity', 0.35); H.drawCorridors(m, S.routes, filtered(), (c) => { S.corridor = S.corridor === c ? null : c; refilter(); }, S.corridor); }
+    const z = H.zoomable(m, S, (k) => { if (circles) circles.attr('r', (r) => rs(r.total) / Math.sqrt(k)); labels.scale(k); });
+    // fit the map to what the filters leave, unless the reader has zoomed
+    if (!S.zoom && !S.focus && rows.length && rows.length < D.inc.length * 0.7) {
+      const xs = rows.map((r) => m.proj([r.lon, r.lat])), qx = d3.quantile(xs.map((p) => p[0]).sort(d3.ascending), 0.03), Qx = d3.quantile(xs.map((p) => p[0]).sort(d3.ascending), 0.97),
+        qy = d3.quantile(xs.map((p) => p[1]).sort(d3.ascending), 0.03), Qy = d3.quantile(xs.map((p) => p[1]).sort(d3.ascending), 0.97);
+      const k = Math.max(1, Math.min(8, 0.8 / Math.max((Qx - qx + 40) / m.W, (Qy - qy + 40) / m.H)));
+      m.svg.transition().duration(500).call(z.transform, d3.zoomIdentity.translate(m.W / 2 - k * (qx + Qx) / 2, m.H / 2 - k * (qy + Qy) / 2).scale(k));
+    }
+    // drill down: zoom in on a place and show the individual incidents there
+    function drill(px, py) { const k = Math.max(4, (S.zoom ? S.zoom.k : 1) * 3); S.mode = 'dots'; S.zoom = { x: (m.W / 2 - px * k) / m.W, y: (m.H / 2 - py * k) / m.W, k }; redrawExplorer(); }
+    m.svg.on('click.unpin', () => { tt.classList.remove('pin'); tt.hidden = true; });
+    const zc = document.createElement('div'); zc.className = 'zoomctl';
+    [['+', H.t('zoom_in'), () => m.svg.transition().duration(300).call(z.scaleBy, 2)], ['−', H.t('zoom_out'), () => m.svg.transition().duration(300).call(z.scaleBy, 0.5)],
+      ['⤢', H.t('zoom_reset'), () => m.svg.transition().duration(300).call(z.transform, d3.zoomIdentity)]].forEach(([t, l, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.title = l; b.setAttribute('aria-label', l); b.addEventListener('click', f); zc.append(b); });
+    el.append(zc);
     if (S.focus && circles) {
       const r = D.inc.find((d) => d.id === S.focus);
       if (r && r.lat != null) { const [px, py] = m.proj([r.lon, r.lat]); m.svg.call(z.transform, d3.zoomIdentity.translate(m.W / 2 - px * 4, m.H / 2 - py * 4).scale(4));
@@ -141,11 +172,72 @@
     const brush = d3.brushX().extent([[mg.l, mg.t], [W - mg.r, Ht - mg.b]]).on('end', (ev) => {
       if (!ev.sourceEvent) return;
       if (!ev.selection) { S.from = '2014-01-01'; S.to = d3.max(D.inc, (d) => d.date); } else { const [a, b] = ev.selection.map(x.invert); S.from = d3.utcFormat('%Y-%m-01')(d3.utcMonth.floor(a)); S.to = d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(d3.utcMonth.ceil(b), -1)); }
-      S.focus = null; redrawExplorer();
+      refilter();
     });
     const bg = svg.append('g').call(brush);
     if (S.from > '2014-01-01' || S.to < d3.max(D.inc, (d) => d.date)) bg.call(brush.move, [x(new Date(S.from)), x(d3.utcDay.offset(new Date(S.to), 1))]);
     bg.selectAll('.selection').style('fill', 'var(--fg)').style('fill-opacity', 0.08).style('stroke', 'var(--muted)');
+  }
+
+  // ------------------------------------------------------------ linked charts beside the map
+  const SIZES = [['1', 1, 1], ['2–5', 2, 5], ['6–20', 6, 20], ['21–99', 21, 99], ['100+', 100, 1e9]];
+  const fullTime = () => S.from <= '2014-01-01' && S.to >= d3.max(D.inc, (d) => d.date);
+  function miniBars(el, items, onClick, vertical) {
+    el.replaceChildren();
+    const W = Math.max(220, el.clientWidth), tt = H.tip(el.parentNode), vmax = d3.max(items, (d) => d.v) || 1, any = items.some((d) => d.sel);
+    const fill = (d) => (any && !d.sel ? 'var(--muted-bar)' : d.color || 'var(--accent)');
+    const tip = (ev, d) => { const [x, y] = d3.pointer(ev, el.parentNode); tt.replaceChildren(); H.line(tt, d.label).style.fontWeight = '600'; H.line(tt, H.nf(d.v) + ' ' + H.t('dead_missing') + ' · ' + H.nf(d.n) + ' ' + H.t('sel_incidents')); H.line(tt, H.t(d.sel ? 'x_unclick' : 'x_click'), 'm'); H.place(el.parentNode, tt, x, y); };
+    if (vertical) {
+      const Hh = 96, svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('viewBox', `0 0 ${W} ${Hh}`);
+      const x = d3.scaleBand().domain(items.map((d) => d.key)).range([0, W]).padding(0.15), y = d3.scaleLinear().domain([0, vmax]).range([Hh - 16, 4]);
+      const g = svg.selectAll('g').data(items).join('g').attr('class', 'bar').on('click', (ev, d) => onClick(d)).on('pointerenter pointermove', tip).on('pointerleave', () => { tt.hidden = true; });
+      g.append('rect').attr('x', (d) => x(d.key)).attr('width', x.bandwidth()).attr('y', 0).attr('height', Hh - 14).style('fill', 'transparent');
+      g.append('rect').attr('x', (d) => x(d.key)).attr('width', x.bandwidth()).attr('y', (d) => y(d.v)).attr('height', (d) => Math.max(0.5, y(0) - y(d.v))).attr('rx', 1.5).style('fill', fill);
+      const step = Math.ceil(items.length / Math.max(1, Math.floor(W / 34)));
+      g.filter((d, i) => i % step === 0).append('text').attr('x', (d) => x(d.key) + x.bandwidth() / 2).attr('y', Hh - 3).attr('text-anchor', 'middle').style('font-size', '10.5px').text((d) => d.short || d.label);
+      return;
+    }
+    const rh = 22, Hh = items.length * rh, svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('viewBox', `0 0 ${W} ${Hh}`);
+    const L = Math.min(150, W * 0.48), x = d3.scaleLinear().domain([0, vmax]).range([0, W - L - 46]);
+    const g = svg.selectAll('g').data(items).join('g').attr('class', 'bar').attr('transform', (d, i) => `translate(0,${i * rh})`).on('click', (ev, d) => onClick(d)).on('pointerenter pointermove', tip).on('pointerleave', () => { tt.hidden = true; });
+    g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent');
+    g.append('text').attr('x', L - 6).attr('y', rh / 2 + 4).attr('text-anchor', 'end').style('font-size', '11.5px').style('fill', (d) => (any && !d.sel ? 'var(--muted)' : 'var(--fg)')).text((d) => (d.label.length > 24 ? d.label.slice(0, 22) + '…' : d.label));
+    g.append('rect').attr('x', L).attr('y', 4).attr('height', rh - 8).attr('width', (d) => Math.max(1, x(d.v))).attr('rx', 2).style('fill', fill);
+    g.append('text').attr('x', (d) => L + x(d.v) + 4).attr('y', rh / 2 + 4).style('font-size', '11px').text((d) => (d.v >= 10000 ? d3.format('.3~s')(d.v) : H.nf(d.v)));
+  }
+  const agg = (rows, key) => d3.rollup(rows, (v) => ({ v: d3.sum(v, (d) => d.total), n: v.length }), key);
+  function drawLinked() {
+    if (!$('#x-corr') || $('#tab-explore').hidden) return;
+    let a = agg(filtered('corridor'), (d) => d.corridor);
+    const corr = [...a].sort((p, q) => q[1].v - p[1].v).filter(([c]) => !/Unplaced/.test(c)).slice(0, 8)
+      .map(([c, o]) => ({ key: c, label: H.tc(c), ...o, sel: S.corridor === c, color: H.col((D.inc.find((d) => d.corridor === c) || {}).route) }));
+    if (S.corridor && !corr.some((d) => d.sel)) corr.push({ key: S.corridor, label: H.tc(S.corridor), v: 0, n: 0, sel: true });
+    miniBars($('#x-corr'), corr, (d) => { S.corridor = S.corridor === d.key ? null : d.key; refilter(); });
+    a = agg(filtered('time'), (d) => d.year);
+    const years = [...new Set(D.inc.map((d) => d.year))].sort();
+    const one = !fullTime() && S.from.slice(0, 4) === S.to.slice(0, 4);
+    miniBars($('#x-years'), years.map((y) => ({ key: y, label: String(y), short: "'" + String(y).slice(2), ...(a.get(y) || { v: 0, n: 0 }), sel: !fullTime() && String(y) >= S.from.slice(0, 4) && String(y) <= S.to.slice(0, 4) })),
+      (d) => { if (one && S.from.slice(0, 4) === String(d.key)) { S.from = '2014-01-01'; S.to = d3.max(D.inc, (r) => r.date); } else { S.from = d.key + '-01-01'; S.to = d.key + '-12-31'; } refilter(); }, true);
+    a = agg(filtered('month'), (d) => d.month);
+    miniBars($('#x-month'), d3.range(1, 13).map((m) => ({ key: m, label: H.month(m, 'long'), short: H.month(m, 'narrow'), ...(a.get(m) || { v: 0, n: 0 }), sel: S.month === m })),
+      (d) => { S.month = S.month === d.key ? null : d.key; refilter(); }, true);
+    const fs = filtered('size');
+    miniBars($('#x-size'), SIZES.map(([b, lo, hi]) => { const r = fs.filter((d) => d.total >= lo && d.total <= hi); return { key: b, label: b === '1' ? H.t('victim_1') : H.t('victims_n', { n: b }), v: d3.sum(r, (d) => d.total), n: r.length, sel: S.min === lo && S.max === hi, lo, hi }; }),
+      (d) => { if (S.min === d.lo && S.max === d.hi) { S.min = 1; S.max = 1e9; } else { S.min = d.lo; S.max = d.hi; } refilter(); });
+    const fq = filtered('q');
+    miniBars($('#x-quality'), [5, 4, 3, 2, 1].map((q) => { const r = fq.filter((d) => qmax(d.quality) === q); return { key: String(q), label: H.t('q' + q), v: d3.sum(r, (d) => d.total), n: r.length, sel: S.q === String(q) }; }),
+      (d) => { S.q = S.q === d.key ? 'all' : d.key; refilter(); });
+  }
+  function drawActive() {
+    const box = $('#active'); if (!box) return; box.replaceChildren();
+    const chip = (text, off) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = text + ' ✕'; b.addEventListener('click', () => { off(); refilter(); }); box.append(b); };
+    if (S.routes.size < H.ROUTES.length) chip([...S.routes].map((r) => H.t(r)).join(', '), () => { S.routes = new Set(H.ROUTES); });
+    if (!fullTime()) chip(S.from.slice(0, 4) === S.to.slice(0, 4) ? S.from.slice(0, 4) : S.from.slice(0, 4) + '–' + S.to.slice(0, 4), () => { S.from = '2014-01-01'; S.to = d3.max(D.inc, (d) => d.date); });
+    if (S.corridor) chip(H.tc(S.corridor), () => { S.corridor = null; });
+    if (S.month) chip(H.month(S.month, 'long'), () => { S.month = null; });
+    if (S.min > 1 || S.max < 1e9) chip(S.max < 1e9 ? H.t('victims_n', { n: S.min === S.max ? S.min : S.min + '–' + S.max }) : H.t('victims_n', { n: S.min + '+' }), () => { S.min = 1; S.max = 1e9; });
+    if (S.q !== 'all') chip(/^\d$/.test(S.q) ? H.t('q' + S.q) : H.t(S.q === 'high' ? 'f_q_high' : 'f_q_low'), () => { S.q = 'all'; });
+    if (box.children.length > 1) { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = H.t('clear_all'); b.addEventListener('click', () => (S.zoom = null, applyView({ mode: S.mode }))); box.append(b); }
   }
 
   // ------------------------------------------------------------ charts
@@ -193,13 +285,17 @@
     lineChart($('#chart-season'), series, d3.range(1, 13), (mo, W) => (W > 480 ? H.month(mo) : H.month(mo, 'narrow')), (v) => H.pct(v), H.t('ch6_h'), (tt, s, p) => { H.line(tt, `${H.t(s.route)}, ${H.month(p.x, 'long')}`).style.fontWeight = '600'; H.line(tt, H.t('share_of_route', { p: H.pct(p.v) })); });
   }
   function hbars(el, rows, label, val, fmt, color, aria) {
-    const Hh = Math.max(150, rows.length * 28 + 20), { svg, W } = frame(el, Hh), m = { t: 6, r: 64, b: 6, l: Math.min(200, W * 0.4) };
+    el.style.minHeight = '0';
+    const Hh = rows.length * 30 + 12, { svg, W } = frame(el, Hh), m = { t: 6, r: 12, b: 6, l: Math.min(200, W * 0.4) };
     svg.attr('role', 'img').attr('aria-label', aria);
+    const probe = svg.append('text').text(d3.max(rows, (d) => fmt(d)) || ''); const tw = Math.max(...rows.map((d) => (probe.text(fmt(d)), probe.node().getComputedTextLength()))) + 10; probe.remove();
     const y = d3.scaleBand().domain(rows.map(label)).range([m.t, Hh - m.b]).padding(0.25), x = d3.scaleLinear().domain([0, d3.max(rows, val) || 1]).range([m.l, W - m.r]);
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y)).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0).tickPadding(8)).call((g) => g.select('.domain').remove());
     const g = svg.append('g').selectAll('g').data(rows).join('g');
-    g.append('rect').attr('x', m.l).attr('y', (d) => y(label(d))).attr('height', y.bandwidth()).attr('width', (d) => Math.max(1, x(val(d)) - m.l)).style('fill', color);
-    g.append('text').attr('x', (d) => x(val(d)) + 4).attr('y', (d) => y(label(d)) + y.bandwidth() / 2 + 4).style('fill', 'var(--fg)').text((d) => fmt(d));
+    g.append('rect').attr('x', m.l).attr('y', (d) => y(label(d))).attr('height', y.bandwidth()).attr('width', (d) => Math.max(1, x(val(d)) - m.l)).attr('rx', 2).style('fill', color);
+    const inside = (d) => x(val(d)) + tw > W - m.r;   // label would overflow: put it inside the bar
+    g.append('text').attr('x', (d) => (inside(d) ? x(val(d)) - 6 : x(val(d)) + 6)).attr('y', (d) => y(label(d)) + y.bandwidth() / 2 + 4)
+      .attr('text-anchor', (d) => (inside(d) ? 'end' : 'start')).style('fill', (d) => (inside(d) ? '#fff' : 'var(--fg)')).text((d) => fmt(d));
   }
   function chartSize() {
     const V = d3.sum(D.inc, (d) => d.total), N = D.inc.length;
@@ -236,7 +332,7 @@
   function chartQuality() {
     const V = d3.sum(D.inc, (d) => d.total);
     const rows = [5, 4, 3, 2, 1].map((q) => ({ q, v: d3.sum(D.inc.filter((d) => qmax(d.quality) === q), (d) => d.total) / V, n: D.inc.filter((d) => qmax(d.quality) === q).length }));
-    hbars($('#chart-quality'), rows, (d) => H.t('q' + d.q), (d) => d.v, (d) => H.pct(d.v) + ' · ' + H.nf(d.n), 'var(--accent)', H.t('ch12_h'));
+    hbars($('#chart-quality'), rows, (d) => H.t('q' + d.q), (d) => d.v, (d) => H.pct(d.v), 'var(--accent)', H.t('ch12_h'));
   }
   function corridorOrder() { return d3.rollups(D.inc, (v) => d3.sum(v, (d) => d.total), (d) => d.corridor).sort((a, b) => b[1] - a[1]).map((d) => d[0]); }
   function chartCorridorYears() {
@@ -279,11 +375,24 @@
   function tableDeadliest() {
     const tb = $('#tbl-deadliest tbody'); tb.replaceChildren();
     D.inc.slice().sort((a, b) => b.total - a.total).slice(0, 25).forEach((r) => { const tr = document.createElement('tr'); tr.className = 'clk'; tr.tabIndex = 0;
-      const go = () => { Object.assign(S, { routes: new Set(H.ROUTES), min: 1, q: 'all', from: '2014-01-01', to: d3.max(D.inc, (d) => d.date), mode: 'dots', focus: r.id }); redrawExplorer(); if (innerWidth < 900) $('#map').scrollIntoView({ block: 'center' }); };
+      const go = () => { Object.assign(S, { routes: new Set(H.ROUTES), min: 1, q: 'all', from: '2014-01-01', to: d3.max(D.inc, (d) => d.date), mode: 'dots', focus: r.id, corridor: null, month: null, max: 1e9 }); showTab('explore', true); $('#map').scrollIntoView({ block: 'center' }); };
       tr.addEventListener('click', (ev) => { if (ev.target.tagName !== 'A') go(); }); tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
       td(tr, H.date(r.date)); td(tr, H.t(r.route)); td(tr, r.location || r.country || ''); td(tr, H.nf(r.total), 'n'); td(tr, r.survivors != null ? H.nf(r.survivors) : '–', 'n');
-      const c = td(tr, ''), u = H.safeUrl(r.url); if (u && S.links) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t('report'); c.append(a); } else c.textContent = u ? H.t('hidden') : '–';
+      const c = td(tr, ''), u = H.safeUrl(r.url); if (u && S.links) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t('report'); a.title = H.t('open_source'); c.append(a); } else c.textContent = u ? H.t('hidden') : '–';
       tb.append(tr); });
+  }
+
+  // ------------------------------------------------------------ tabs
+  function showTab(k, push) {
+    document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === k)));
+    document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== 'tab-' + k; });
+    if (push && location.hash !== '#' + k) history.replaceState(null, '', '#' + k);
+    renderAll();
+  }
+  function openHash() {
+    const h = location.hash.slice(1); if (!h) return;
+    const tab = document.getElementById('tab-' + h), sec = !tab && document.getElementById(h), p = sec && sec.closest('.panel');
+    if (tab) showTab(h); else if (p) { showTab(p.id.slice(4)); sec.scrollIntoView(); }
   }
 
   // ------------------------------------------------------------ wiring
@@ -297,24 +406,19 @@
   }
 
   function wire() {
-    document.querySelectorAll('.chip[data-route]').forEach((b) => b.addEventListener('click', () => { const r = b.dataset.route; S.routes.has(r) ? S.routes.delete(r) : S.routes.add(r); redrawExplorer(); }));
+    document.querySelectorAll('.chip[data-route]').forEach((b) => b.addEventListener('click', () => { const r = b.dataset.route; S.routes.has(r) ? S.routes.delete(r) : S.routes.add(r); refilter(); }));
     document.querySelectorAll('.chip[data-mode]').forEach((b) => b.addEventListener('click', () => { S.mode = b.dataset.mode; redrawExplorer(); }));
     $('#routesbtn').addEventListener('click', () => { S.routesLayer = !S.routesLayer; redrawExplorer(); });
     $('#hotperiod').addEventListener('change', (e) => { S.hot = e.target.value; drawMap(); });
-    $('#fsize').addEventListener('change', (e) => { S.min = +e.target.value; redrawExplorer(); });
-    $('#fq').addEventListener('change', (e) => { S.q = e.target.value; redrawExplorer(); });
-    $('#yfrom').addEventListener('change', (e) => { S.from = e.target.value + '-01-01'; if (S.to < S.from) S.to = e.target.value + '-12-31'; redrawExplorer(); });
-    $('#yto').addEventListener('change', (e) => { S.to = e.target.value + '-12-31'; if (S.from > S.to) S.from = e.target.value + '-01-01'; redrawExplorer(); });
+    $('#yfrom').addEventListener('change', (e) => { S.from = e.target.value + '-01-01'; if (S.to < S.from) S.to = e.target.value + '-12-31'; refilter(); });
+    $('#yto').addEventListener('change', (e) => { S.to = e.target.value + '-12-31'; if (S.from > S.to) S.from = e.target.value + '-01-01'; refilter(); });
     $('#freset').addEventListener('click', () => { S.zoom = null; applyView({}); });
-    $('#showlinks').addEventListener('change', (e) => { S.links = e.target.checked; tableDeadliest(); drawMap(); });
     $('#lang').addEventListener('change', async (e) => { await H.setLang(e.target.value); renderAll(); });
-    const steps = [...document.querySelectorAll('.step')]; let current = null;
-    if (typeof IntersectionObserver === 'function') {
-      const io = new IntersectionObserver((ents) => { const vis = ents.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (!vis.length || vis[0].target === current) return; current = vis[0].target; steps.forEach((s) => s.classList.toggle('active', s === current));
-        let v = {}; try { v = JSON.parse(current.dataset.view || '{}'); } catch (e) { /* */ } applyView(v); history.replaceState(null, '', '#' + current.id); }, { rootMargin: '-35% 0px -55% 0px' });
-      steps.forEach((s) => io.observe(s));
-    }
+    document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab, true)));
+    $('#tabs').addEventListener('keydown', (e) => { const bs = [...document.querySelectorAll('#tabs button')], i = bs.indexOf(document.activeElement); if (i < 0) return;
+      const j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (j < 0 || j >= bs.length) return; bs[j].focus(); showTab(bs[j].dataset.tab, true); });
+    document.querySelectorAll('.showmap').forEach((b) => b.addEventListener('click', () => { const sec = b.closest('section'); let v = {}; try { v = JSON.parse(sec.dataset.view || '{}'); } catch (e) { /* */ } showTab('explore', true); applyView(v); scrollTo({ top: $('#tabs').offsetTop, behavior: 'smooth' }); }));
+    addEventListener('hashchange', () => openHash());
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderAll, 200); });
   }
 
@@ -324,8 +428,7 @@
       H.loadJSON('data/incidents.json'), H.loadJSON('data/crossings.json'), H.loadJSON('data/estimates.json'), H.loadJSON('data/land.json'),
       H.loadJSON('data/hotspots.json').catch(() => null), H.loadJSON('data/outlook.json').catch(() => null)]);
     D = { inc: inc.rows, cross: cross.rows, est: est.rows, land, hot, out };
-    renderAll(); wire();
-    if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+    renderAll(); wire(); openHash();
   }
   main().catch((e) => { console.error(e); const p = document.createElement('p'); p.className = 'warn'; p.textContent = 'The data could not be loaded: ' + e.message; document.body.prepend(p); });
 })();

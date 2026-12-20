@@ -74,6 +74,22 @@
   H.legend = (el) => el.replaceChildren(...H.ROUTES.map((r) => { const s = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = H.col(r); s.append(i, H.t(r) + ' ' + H.t('route_suffix')); return s; }));
 
   H.BBOX = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[-6.5, 30], [-6.5, 46], [37, 46], [37, 30], [-6.5, 30]]] } };
+  H.SEA = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[-6.5, 30.2], [-6.5, 41.8], [36.5, 41.8], [36.5, 30.2], [-6.5, 30.2]]] } };
+  H.PLACES = [
+    ['Spain', -3.6, 38.6, 1], ['Morocco', -5.2, 33.6, 1], ['Algeria', 2.8, 34.2, 1], ['Tunisia', 9.3, 33.7, 1], ['Libya', 17.5, 30.9, 1], ['Egypt', 29.2, 30.6, 1],
+    ['Italy', 15.6, 40.6, 1], ['Greece', 22.0, 39.6, 1], ['Türkiye', 31.5, 38.7, 1], ['Malta', 14.4, 35.65, 2], ['Lampedusa', 12.6, 35.62, 2], ['Crete', 24.9, 35.05, 2],
+    ['Lesbos', 26.3, 39.3, 2], ['Sicily', 14.0, 37.45, 2], ['Sardinia', 9.0, 40.0, 2], ['Cyprus', 33.1, 35.0, 2], ['Tripoli', 13.2, 32.75, 3], ['Zuwara', 12.1, 32.75, 3],
+    ['Sfax', 10.7, 34.6, 3], ['Benghazi', 20.1, 32.0, 3], ['Tobruk', 24.0, 31.95, 3], ['Almería', -2.45, 36.75, 3], ['Ceuta', -5.3, 35.95, 3], ['Izmir', 27.1, 38.35, 3]];
+  /* Place names that appear as you zoom: countries first, then islands, then ports. */
+  H.placeLabels = (m) => {
+    const g = m.zg.append('g').attr('class', 'places').style('pointer-events', 'none');
+    const t = g.selectAll('text').data(H.PLACES).join('text').attr('x', (d) => m.proj([d[1], d[2]])[0]).attr('y', (d) => m.proj([d[1], d[2]])[1]).attr('text-anchor', 'middle')
+      .text((d) => d[0]).style('fill', (d) => (d[3] === 1 ? 'var(--muted)' : 'var(--fg)')).style('font-weight', (d) => (d[3] === 1 ? 600 : 400)).style('letter-spacing', (d) => (d[3] === 1 ? '.06em' : 0))
+      .style('paint-order', 'stroke').style('stroke', 'var(--bg)').style('stroke-width', 3).style('stroke-linejoin', 'round');
+    const scale = (k) => t.style('font-size', (d) => (d[3] === 1 ? 12 : 11) / k + 'px').style('stroke-width', 3 / k).style('display', (d) => (d[3] === 1 || (d[3] === 2 && k >= 1.8) || k >= 3.5 ? null : 'none'));
+    scale(1);
+    return { scale };
+  };
   /* Base map: land outline, zoom and pan. Returns the projection and a group to draw into. */
   H.mapBase = (el, land, opts) => {
     const o = Object.assign({ ratio: 0.6, bbox: H.BBOX, label: '' }, opts || {});
@@ -82,7 +98,7 @@
     const proj = d3.geoMercator().fitExtent([[4, 4], [W - 4, Hh - 4]], o.bbox);
     const path = d3.geoPath(proj);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('viewBox', `0 0 ${W} ${Hh}`).style('display', 'block').attr('role', 'img').attr('aria-label', o.label);
-    svg.append('rect').attr('width', W).attr('height', Hh).style('fill', 'var(--bg)');
+    svg.append('rect').attr('width', W).attr('height', Hh).style('fill', 'var(--sea)');
     const zg = svg.append('g');
     if (land) zg.append('path').datum(land).attr('d', path).style('fill', 'var(--panel)').style('stroke', 'var(--axis)').style('stroke-width', 0.5).style('vector-effect', 'non-scaling-stroke');
     return { svg, proj, path, zg, W, H: Hh };
@@ -113,16 +129,77 @@
     { c: 'Algeria–Spain', r: 'Western', pts: [[-0.6, 35.75], [-1.9, 36.8]] },
     { c: 'Algeria–Balearics, Sardinia', r: 'Western', pts: [[3.0, 36.8], [2.65, 39.45]] },
   ];
-  H.drawCorridors = (m, routes) => {
-    const id = 'arr' + Math.random().toString(36).slice(2, 8);
-    const defs = m.svg.append('defs');
-    H.ROUTES.forEach((r) => defs.append('marker').attr('id', id + r).attr('viewBox', '0 0 10 10').attr('refX', 8).attr('refY', 5).attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto-start-reverse')
-      .append('path').attr('d', 'M0 0L10 5L0 10z').style('fill', H.col(r)));
-    const g = m.zg.append('g');
-    H.CORRIDOR_LINES.filter((l) => !routes || routes.has(l.r)).forEach((l) => {
-      const p = l.pts.map((q) => m.proj(q));
-      g.append('path').attr('d', d3.line().curve(d3.curveBundle.beta(0.6))(p)).style('fill', 'none').style('stroke', H.col(l.r)).style('stroke-width', 2.2)
-        .style('stroke-dasharray', '6 4').style('vector-effect', 'non-scaling-stroke').attr('marker-end', `url(#${id + l.r})`).append('title').text(H.tc(l.c));
+  /* Evidence-based routes. Each corridor line runs from a main departure area to a main landing area;
+     its path bends through the weighted median position of the incidents recorded along it, so it follows
+     where people actually died. Width = dead and missing in view. A badge sits where deaths concentrate;
+     hover for figures, click to show only that corridor's incidents. */
+  H.routePaths = (rows) => {
+    const KM = 111.32, out = [];
+    const proj = (o, p) => { const c = Math.cos(((o[1] + p[1]) / 2) * Math.PI / 180); return [(p[0] - o[0]) * KM * c, (p[1] - o[1]) * KM]; };
+    const branches = H.CORRIDOR_LINES.map((l, i) => { const a = l.pts[0], b = l.pts[l.pts.length - 1], v = proj(a, b), L = Math.hypot(v[0], v[1]); return { i, l, a, b, ux: v[0] / L, uy: v[1] / L, L, hits: [] }; });
+    rows.forEach((r) => {
+      let best = null;
+      branches.filter((br) => br.l.c === r.corridor).forEach((br) => {
+        const q = proj(br.a, [r.lon, r.lat]), t = (q[0] * br.ux + q[1] * br.uy) / br.L, off = -q[0] * br.uy + q[1] * br.ux;
+        const tt = Math.max(0, Math.min(1, t)), d = Math.hypot(off, (t - tt) * br.L);
+        if (!best || d < best.d) best = { br, t: tt, off, d };
+      });
+      if (best && best.d < 220) best.br.hits.push({ t: best.t, off: best.off, w: r.total, r });
+    });
+    branches.forEach((br) => {
+      if (!br.hits.length) return;
+      const nb = br.L > 400 ? 6 : br.L > 150 ? 4 : 2, bins = d3.range(nb).map((k) => {
+        const inBin = br.hits.filter((h) => h.t >= k / nb && (h.t < (k + 1) / nb || (k === nb - 1 && h.t <= 1))), w = d3.sum(inBin, (h) => h.w);
+        let off = 0;
+        if (inBin.length) { const srt = inBin.slice().sort((x, y) => x.off - y.off); let acc = 0; for (const h of srt) { acc += h.w; if (acc >= w / 2) { off = h.off; break; } } }
+        const lim = 0.22 * br.L;  // a route may bend, not zigzag
+        return { t: (k + 0.5) / nb, w, off: Math.max(-lim, Math.min(lim, off * Math.min(1, w / 30))) };
+      });
+      const sm = bins.map((b, k) => ({ ...b, off: 0.25 * (bins[k - 1] ? bins[k - 1].off : 0) + 0.5 * b.off + 0.25 * (bins[k + 1] ? bins[k + 1].off : 0) }));
+      const c = Math.cos(br.a[1] * Math.PI / 180), at = (t, off) => [br.a[0] + (br.ux * t * br.L - br.uy * off) / (KM * c), br.a[1] + (br.uy * t * br.L + br.ux * off) / KM];
+      const pts = [br.a, ...sm.map((b) => at(b.t, b.off)), br.b];
+      const pk = sm.reduce((p, b) => (b.w > p.w ? b : p), sm[0]);
+      out.push({ c: br.l.c, r: br.l.r, pts, peak: at(pk.t, pk.off), rows: br.hits.map((h) => h.r) });
+    });
+    return out;
+  };
+  H.drawCorridors = (m, routes, rows, onPick, picked) => {
+    const g = m.zg.append('g').attr('class', 'routes');
+    const paths = H.routePaths(rows.filter((r) => !r.coord_flag && r.lat != null && (!routes || routes.has(r.route))));
+    const byC = d3.group(paths, (p) => p.c);
+    const tot = (c) => d3.sum([...new Set(byC.get(c).flatMap((p) => p.rows))], (r) => r.total);
+    const vmax = d3.max([...byC.keys()].map(tot)) || 1;
+    const w = d3.scaleSqrt().domain([0, vmax]).range([1.2, Math.max(8, m.W / 90)]);
+    const line = d3.line().curve(d3.curveBasis);
+    const el = m.svg.node().parentNode, tt = H.tip(el);
+    const info = (ev, c) => {
+      const rs = [...new Set(byC.get(c).flatMap((p) => p.rows))], v = d3.sum(rs, (r) => r.total), miss = d3.sum(rs, (r) => r.missing || 0);
+      const yrs = d3.rollups(rs, (x) => d3.sum(x, (r) => r.total), (r) => r.year).sort((a, b) => b[1] - a[1]);
+      const [x, y] = d3.pointer(ev, el); tt.replaceChildren();
+      H.line(tt, H.tc(c)).style.fontWeight = '600';
+      H.line(tt, H.nf(v) + ' ' + H.t('dead_missing') + ' · ' + H.nf(rs.length) + ' ' + H.t('sel_incidents'));
+      H.line(tt, H.pct(miss / v) + ' ' + H.t('sel_missing') + (yrs.length ? ' · ' + H.t('route_peak', { y: yrs[0][0] }) : ''), 'm');
+      H.line(tt, H.t('route_click'), 'm');
+      H.place(el, tt, x, y);
+    };
+    const hide = () => { tt.hidden = true; };
+    byC.forEach((ps, c) => {
+      const col = H.col(ps[0].r), on = !picked || picked === c, sw = w(tot(c));
+      ps.forEach((p) => {
+        const d = line(p.pts.map((q) => m.proj(q)));
+        g.append('path').attr('d', d).style('fill', 'none').style('stroke', 'var(--bg)').style('stroke-width', sw + 3).style('stroke-linecap', 'round').style('stroke-opacity', on ? 0.9 : 0.3).style('vector-effect', 'non-scaling-stroke');
+        g.append('path').attr('d', d).style('fill', 'none').style('stroke', col).style('stroke-width', sw).style('stroke-linecap', 'round').style('stroke-opacity', on ? 0.85 : 0.2).style('vector-effect', 'non-scaling-stroke').style('cursor', 'pointer')
+          .on('pointerenter pointermove', (ev) => info(ev, c)).on('pointerleave', hide).on('click', (ev) => { ev.stopPropagation(); onPick && onPick(c); });
+        const [sx, sy] = m.proj(p.pts[0]);
+        g.append('circle').attr('cx', sx).attr('cy', sy).attr('r', 3).style('fill', 'var(--bg)').style('stroke', col).style('stroke-width', 1.5).style('opacity', on ? 1 : 0.3).style('vector-effect', 'non-scaling-stroke');
+      });
+      const best = ps.slice().sort((a, b) => b.rows.length - a.rows.length)[0], [bx, by] = m.proj(best.peak), v = tot(c);
+      const br = 7 + 9 * Math.sqrt(v / vmax);
+      const badge = g.append('g').attr('class', 'badge').attr('transform', `translate(${bx},${by})`).style('cursor', 'pointer').style('opacity', on ? 1 : 0.35)
+        .on('pointerenter pointermove', (ev) => info(ev, c)).on('pointerleave', hide).on('click', (ev) => { ev.stopPropagation(); onPick && onPick(c); });
+      badge.append('circle').attr('r', br).style('fill', col).style('stroke', 'var(--bg)').style('stroke-width', 1.5);
+      badge.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').style('fill', '#fff').style('font-size', br > 11 ? '10.5px' : '9px').style('font-weight', 600)
+        .text(v >= 1000 ? d3.format('.2~s')(v).replace('k', 'k') : v);
     });
     return g;
   };
