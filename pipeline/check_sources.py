@@ -10,7 +10,7 @@ import datetime as dt, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_links import check  # same HEAD-then-GET logic and User-Agent
 
-FILES = ["law_actors.json", "timelines.json", "countries.json", "imagery.json"]
+FILES = ["law_actors.json", "timelines.json", "countries.json", "imagery.json", "response.json"]
 URL = re.compile(r"https?://[^\s\"'<>]+")
 
 
