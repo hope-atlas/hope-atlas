@@ -200,3 +200,35 @@ form.form input,form.form select,form.form textarea{font:inherit;padding:8px;bor
 h2.grp{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.6rem 0 .2rem;padding-top:.4rem;border-top:1px solid var(--line)}
 ul.plan-nav{list-style:none;padding:0;display:flex;gap:14px;flex-wrap:wrap}
 .tbl td.grp{font-weight:600;color:var(--muted);padding-top:10px}
+/* ---- shared filter bar, under the tabs, for Overview, Where and when, Why so deadly */
+.tabs .tablink{margin-inline-start:auto;align-self:center;font-size:13.5px;padding:8px 10px;white-space:nowrap}
+.fbar{position:sticky;top:45px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.fbar .filters{margin:0}
+.fbar .active{margin:0;flex-basis:100%}
+.fbar .active:empty{display:none}
+/* ---- guide cards on the overview */
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:22px 0 6px}
+.gcard{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);text-decoration:none}
+.gcard b{color:var(--accent)} .gcard span{font-size:13.5px;color:var(--muted)}
+.gcard:hover,.gcard:focus-visible{border-color:var(--accent)}
+/* ---- question cards: title is the question, the next line the answer from the data */
+.sec.q h2{margin-bottom:4px}
+.sec.q .ans{font-size:17px;font-weight:600;margin:2px 0 10px;max-width:68ch}
+.sec.q .desc{color:var(--muted);font-size:14px;max-width:80ch;margin:8px 0 10px}
+.sec.q .chips{display:flex;flex-wrap:wrap;gap:6px}
+.sec.q .more{font-size:13.5px;margin:10px 0 0}
+#w-map .mapfig, #w-map > div:not(.minigrid){min-height:120px}
+/* ---- corridor bars */
+.cbars{display:flex;flex-direction:column;gap:4px}
+.cbar{display:grid;grid-template-columns:minmax(120px,240px) 1fr auto;gap:10px;align-items:center;font:inherit;font-size:13.5px;text-align:start;background:none;border:1px solid transparent;border-radius:6px;padding:4px 6px;cursor:pointer;color:var(--fg)}
+.cbar:hover{background:var(--panel)} .cbar[aria-pressed="true"]{border-color:var(--fg);background:var(--panel)}
+.cbar .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbar .ct{height:14px;background:var(--grid);border-radius:3px;overflow:hidden}
+.cbar .cf{display:block;height:100%;position:relative;opacity:.55}
+.cbar .cm{position:absolute;inset-block:0;inset-inline-start:0}
+.cbar .cv{color:var(--muted);font-size:12.5px;white-space:nowrap}
+@media (max-width:640px){.cbar{grid-template-columns:1fr;gap:2px}.cbar .cv{order:3}.fbar{top:42px}}
+#tab-where .flow{max-width:none}
+#w-map .minigrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){#w-map .minigrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cbar .cf{opacity:1}

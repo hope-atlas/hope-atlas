@@ -41,7 +41,7 @@
     $('#yfrom').value = S.from.slice(0, 4); $('#yto').value = S.to.slice(0, 4);
   }
   function refilter() { S.zoom = null; S.focus = null; redrawExplorer(); }
-  function redrawExplorer() { syncControls(); drawSelection(); drawMap(); drawTimeline(); drawLinked(); drawActive(); }
+  function redrawExplorer() { syncControls(); drawActive(); if (!$('#tab-overview').hidden) { drawSelection(); drawMap(); drawTimeline(); drawLinked(); } if (window.HW && !$('#tab-where').hidden) HW.render(); }
   function applyView(v) {
     const last = d3.max(D.inc, (d) => d.date);
     Object.assign(S, { from: '2014-01-01', to: last, routes: new Set(H.ROUTES), min: 1, max: 1e9, month: null, q: 'all', mode: 'dots', routesLayer: false, focus: null, corridor: null }, v || {});
@@ -235,7 +235,7 @@
   }
   const agg = (rows, key) => d3.rollup(rows, (v) => ({ v: d3.sum(v, (d) => d.total), n: v.length }), key);
   function drawLinked() {
-    if (!$('#x-corr') || $('#tab-explore').hidden) return;
+    if (!$('#x-corr') || $('#tab-overview').hidden) return;
     let a = agg(filtered('corridor'), (d) => d.corridor);
     const corr = [...a].sort((p, q) => q[1].v - p[1].v).filter(([c]) => !/Unplaced/.test(c)).slice(0, 8)
       .map(([c, o]) => ({ key: c, label: H.tc(c), ...o, sel: S.corridor === c, color: H.col((D.inc.find((d) => d.corridor === c) || {}).route) }));
@@ -430,7 +430,7 @@
   function tableDeadliest() {
     const tb = $('#tbl-deadliest tbody'); tb.replaceChildren();
     D.inc.slice().sort((a, b) => b.total - a.total).slice(0, 25).forEach((r) => { const tr = document.createElement('tr'); tr.className = 'clk'; tr.tabIndex = 0;
-      const go = () => { Object.assign(S, { routes: new Set(H.ROUTES), min: 1, q: 'all', from: '2014-01-01', to: d3.max(D.inc, (d) => d.date), mode: 'dots', focus: r.id, corridor: null, month: null, max: 1e9 }); showTab('explore', true); $('#map').scrollIntoView({ block: 'center' }); };
+      const go = () => { Object.assign(S, { routes: new Set(H.ROUTES), min: 1, q: 'all', from: '2014-01-01', to: d3.max(D.inc, (d) => d.date), mode: 'dots', focus: r.id, corridor: null, month: null, max: 1e9 }); showTab('overview', true); $('#map').scrollIntoView({ block: 'center' }); };
       tr.addEventListener('click', (ev) => { if (ev.target.tagName !== 'A') go(); }); tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
       { const c = td(tr, ''), a = document.createElement('a'); a.href = 'incident.html?id=' + encodeURIComponent(r.id); a.textContent = H.date(r.date); c.append(a); } td(tr, H.t(r.route)); td(tr, r.location || r.country || ''); td(tr, H.nf(r.total), 'n'); td(tr, r.survivors != null ? H.nf(r.survivors) : '–', 'n');
       td(tr, '').append(H.sourceLinks(r, D.links));
@@ -554,7 +554,10 @@
   }
 
   // ------------------------------------------------------------ tabs
+  const ALIAS = { explore: 'overview', analysis: 'why', routes: 'where', rescue: 'after', help: 'after', responders: 'planning' };
   function showTab(k, push) {
+    k = ALIAS[k] || k;
+    const fb = $('#fbar'); if (fb) fb.hidden = !['overview', 'where', 'why'].includes(k);
     document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === k)));
     document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== 'tab-' + k; });
     if (push && location.hash !== '#' + k) history.replaceState(null, '', '#' + k);
@@ -562,7 +565,7 @@
   }
   function openHash() {
     const h = location.hash.slice(1); if (!h) return;
-    const tab = document.getElementById('tab-' + h), sec = !tab && document.getElementById(h), p = sec && sec.closest('.panel');
+    const tab = document.getElementById('tab-' + (ALIAS[h] || h)), sec = !tab && document.getElementById(h), p = sec && sec.closest('.panel');
     if (tab) showTab(h); else if (p) { showTab(p.id.slice(4)); sec.scrollIntoView(); }
   }
 
@@ -573,7 +576,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer, () => window.HM && HM.render(D, (document.querySelector('#tabs [aria-selected=true]') || {}).dataset?.tab)].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartRisk, chartSize, chartInvisible, chartOrigin, chartQuality, chartCalendar, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer, () => window.HW && HW.render(), () => window.HM && HM.render(D, (document.querySelector('#tabs [aria-selected=true]') || {}).dataset?.tab)].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -588,7 +591,7 @@
     document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab, true)));
     $('#tabs').addEventListener('keydown', (e) => { const bs = [...document.querySelectorAll('#tabs button')], i = bs.indexOf(document.activeElement); if (i < 0) return;
       const j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (j < 0 || j >= bs.length) return; bs[j].focus(); showTab(bs[j].dataset.tab, true); });
-    document.querySelectorAll('.showmap').forEach((b) => b.addEventListener('click', () => { const sec = b.closest('section'); let v = {}; try { v = JSON.parse(sec.dataset.view || '{}'); } catch (e) { /* */ } showTab('explore', true); applyView(v); scrollTo({ top: $('#tabs').offsetTop, behavior: 'smooth' }); }));
+    document.querySelectorAll('.showmap').forEach((b) => b.addEventListener('click', () => { const sec = b.closest('section'); let v = {}; try { v = JSON.parse(sec.dataset.view || '{}'); } catch (e) { /* */ } showTab('overview', true); applyView(v); scrollTo({ top: $('#tabs').offsetTop, behavior: 'smooth' }); }));
     addEventListener('hashchange', () => openHash());
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderAll, 200); });
   }
@@ -609,13 +612,14 @@
     H.loadJSON('data/timelines.json').then((x) => { D.tl = {}; (x.entries || []).forEach((e) => { D.tl[e.incident_id] = e; }); tableGaps(); }).catch(() => {});
     H.loadJSON('data/nearby_ships.json').then((x) => { D.near = x.incidents || {}; }).catch(() => {});
     H.loadJSON('data/dossier_fields.json').then((x) => { D.dosF = x; tableGaps(); }).catch(() => {});
-    H.loadJSON('data/departures.json').then((x) => { D.dep = x.incidents || {}; window.HM && HM.render(D, 'routes'); }).catch(() => {});
+    H.loadJSON('data/departures.json').then((x) => { D.dep = x.incidents || {}; window.HW && HW.render(); }).catch(() => {});
     H.loadJSON('data/countries.json').then((x) => { D.countries = x; renderPeople(); }).catch(() => {});
     H.loadJSON('data/source_status.json').then((x) => { D.srcSt = x; H.markDown(document.body, x); }).catch(() => {});
     H.loadJSON('data/response.json').then((x) => { D.resp = x; renderRescue(); }).catch(() => {});
-    H.loadJSON('data/patterns.json').then((x) => { D.pat = x; window.HM && HM.render(D, 'responders'); }).catch(() => {});
-    H.loadJSON('data/context.json').then((x) => { D.ctx = x; window.HM && HM.render(D, 'responders'); }).catch(() => {});
+    H.loadJSON('data/patterns.json').then((x) => { D.pat = x; window.HM && HM.render(D, 'planning'); window.HW && HW.render(); }).catch(() => {});
+    H.loadJSON('data/context.json').then((x) => { D.ctx = x; window.HM && HM.render(D, 'planning'); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
+    window.HA = { S, D, filtered, refilter, qmax };
     renderAll(); wire(); openHash();
   }
   main().catch((e) => { console.error(e); const p = document.createElement('p'); p.className = 'warn'; p.textContent = 'The data could not be loaded: ' + e.message; document.body.prepend(p); });

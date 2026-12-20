@@ -22,8 +22,8 @@
   }
 
   // ---------------------------------------------------------------- 1. year by year
-  function years(D) {
-    const box = $('#map-years'); if (!box) return;
+  function years(D, box) {
+    box = box || $('#map-years'); if (!box) return;
     const rows = mapped(D), ys = [...new Set(rows.map((d) => d.year))].sort();
     const r = rScale(d3.max(rows, (d) => d.total), 16);
     box.replaceChildren();
@@ -46,8 +46,8 @@
 
   // ---------------------------------------------------------------- 2. seasons
   const SEASONS = [['mp_s_win', [12, 1, 2]], ['mp_s_spr', [3, 4, 5]], ['mp_s_sum', [6, 7, 8]], ['mp_s_aut', [9, 10, 11]]];
-  function seasons(D) {
-    const box = $('#map-seasons'); if (!box) return;
+  function seasons(D, box) {
+    box = box || $('#map-seasons'); if (!box) return;
     const rows = mapped(D).filter((d) => d.year <= 2025);   // whole years only, so seasons compare fairly
     // 1° cells, total dead and missing per season
     const key = (d) => Math.floor(d.lat) + ',' + Math.floor(d.lon);
@@ -69,8 +69,8 @@
   }
 
   // ---------------------------------------------------------------- 3. never found
-  function neverFound(D) {
-    const box = $('#map-missing'); if (!box) return;
+  function neverFound(D, box) {
+    box = box || $('#map-missing'); if (!box) return;
     const rows = mapped(D), key = (d) => Math.floor(d.lat) + ',' + Math.floor(d.lon);
     const cells = d3.rollups(rows, (v) => ({ dead: d3.sum(v, (d) => d.dead || 0), miss: d3.sum(v, (d) => d.missing || 0), n: v.length }), key)
       .map(([c, o]) => { const [a, b] = c.split(',').map(Number); return { lat: a, lon: b, ...o, tot: o.dead + o.miss, share: o.miss / Math.max(1, o.dead + o.miss) }; })
@@ -87,8 +87,8 @@
 
   // ---------------------------------------------------------------- 4. source quality by place
   const qmax = (q) => Math.max(...String(q).split(',').map(Number).filter((n) => !isNaN(n)));
-  function quality(D) {
-    const box = $('#map-quality'); if (!box) return;
+  function quality(D, box) {
+    box = box || $('#map-quality'); if (!box) return;
     const rows = mapped(D), key = (d) => Math.floor(d.lat) + ',' + Math.floor(d.lon);
     const cells = d3.rollups(rows, (v) => ({ low: d3.sum(v.filter((d) => qmax(d.quality) <= 2), (d) => d.total), tot: d3.sum(v, (d) => d.total), n: v.length }), key)
       .map(([c, o]) => { const [a, b] = c.split(',').map(Number); return { lat: a, lon: b, ...o, share: o.low / Math.max(1, o.tot) }; }).filter((c) => c.tot >= 20);
@@ -103,8 +103,8 @@
   }
 
   // ---------------------------------------------------------------- 5. departure to wreck
-  function flows(D) {
-    const box = $('#map-flows'); if (!box || !D.dep) return;
+  function flows(D, box) {
+    box = box || $('#map-flows'); if (!box || !D.dep) return;
     const byId = new Map(D.inc.map((d) => [d.id, d]));
     const links = Object.entries(D.dep).map(([id, p]) => ({ p, r: byId.get(id) })).filter((o) => o.r && o.r.lat != null && !o.r.coord_flag && o.p.lat != null);
     const m = mini(box, D, H.t('mp_flows_h'), 0.58);
@@ -124,8 +124,8 @@
   }
 
   // ---------------------------------------------------------------- 6. how the centre of danger moved
-  function drift(D) {
-    const box = $('#map-drift'); if (!box) return;
+  function drift(D, box) {
+    box = box || $('#map-drift'); if (!box) return;
     const rows = mapped(D), corrs = d3.rollups(rows, (v) => d3.sum(v, (d) => d.total), (d) => d.corridor).sort((a, b) => b[1] - a[1]).slice(0, 6).map((d) => d[0]);
     const series = corrs.map((c) => {
       const s = rows.filter((d) => d.corridor === c);
@@ -183,22 +183,22 @@
     H.dataTable(box, H.t('pt_h'), [H.t('mp_cell'), H.t('pt_same'), H.t('pt_last12'), H.t('pt_prev'), H.t('rp_port')],
       top.map((c) => [`${c.lat}°N ${c.lon}°E`, H.nf(c.same_month), H.nf(c.last12), H.nf1(c.prev_avg12), `${c.port}, ${H.nf(c.port_km)} km`]));
   }
-  function events(D) {
-    const el = $('#ev-chart'), R = D.pat; if (!el || !R) return; el.replaceChildren();
+  function events(D, el, list, routes) {
+    el = el || $('#ev-chart'); const R = D.pat; if (!el || !R) return; el.replaceChildren();
     const ms = d3.timeMonths(new Date(Date.UTC(2014, 0, 1)), new Date(d3.max(D.inc, (x) => x.date) + 'T00:00:00Z'));
     const key = (dt) => dt.toISOString().slice(0, 7);
     const by = d3.rollup(D.inc, (v) => d3.sum(v, (x) => x.total), (x) => x.route, (x) => x.date.slice(0, 7));
     const W = Math.max(300, el.clientWidth - 2), Hh = 260, mg = { t: 24, r: 10, b: 26, l: 44 };
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('role', 'img').attr('aria-label', H.t('ev_h'));
     const x = d3.scaleUtc().domain(d3.extent(ms)).range([mg.l, W - mg.r]);
-    const ser = H.ROUTES.map((r) => ({ r, pts: ms.map((t) => ({ t, v: (by.get(r) && by.get(r).get(key(t))) || 0 })) }));
+    const ser = H.ROUTES.filter((r) => D.inc.some((q) => q.route === r)).map((r) => ({ r, pts: ms.map((t) => ({ t, v: (by.get(r) && by.get(r).get(key(t))) || 0 })) }));
     // three-month moving average, so the line shows the trend rather than single wrecks
     ser.forEach((s) => { s.sm = s.pts.map((p, i) => ({ t: p.t, v: d3.mean(s.pts.slice(Math.max(0, i - 2), i + 1), (q) => q.v) })); });
     const y = d3.scaleLinear().domain([0, d3.max(ser.flatMap((s) => s.sm), (p) => p.v)]).nice().range([Hh - mg.b, mg.t]);
     svg.append('g').attr('class', 'axis').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => H.nf(v)));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - mg.b})`).call(d3.axisBottom(x).ticks(W > 600 ? d3.utcYear.every(1) : d3.utcYear.every(2)).tickFormat(d3.utcFormat('%Y')));
     ser.forEach((s) => svg.append('path').datum(s.sm).attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v))).style('fill', 'none').style('stroke', H.col(s.r)).style('stroke-width', 1.8));
-    const list = $('#ev-list'); list.replaceChildren();
+    list = list || $('#ev-list'); list.replaceChildren();
     R.events.forEach((e, i) => {
       const t = new Date(e.date + 'T00:00:00Z'), xx = x(t);
       svg.append('line').attr('x1', xx).attr('x2', xx).attr('y1', mg.t - 6).attr('y2', Hh - mg.b).style('stroke', e.route === 'all' ? 'var(--fg)' : H.col(e.route)).style('stroke-dasharray', '3 3');
@@ -274,11 +274,13 @@
   }
 
   window.HM = {
+    maps: { years, seasons, neverFound, quality, flows, drift },
+    events: (D, el, list) => events(D, el, list),
     render(D, tab) {
       if (!D || !D.inc || !D.land) return;
       if (tab === 'analysis') { years(D); seasons(D); neverFound(D); quality(D); }
       if (tab === 'routes') { flows(D); drift(D); }
-      if (tab === 'responders') { patternMap(D); changeTable(D); arrivals(D); events(D); conflictTable(D); patternPorts(D); }
+      if (tab === 'planning') { patternMap(D); changeTable(D); arrivals(D); events(D); conflictTable(D); patternPorts(D); }
     },
   };
 })();

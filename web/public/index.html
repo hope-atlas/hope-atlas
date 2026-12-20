@@ -31,28 +31,31 @@
 <p class="lede" data-t="lede"></p>
 
 <nav class="tabs" role="tablist" id="tabs">
-  <button role="tab" type="button" data-tab="explore" aria-selected="true" data-i18n="tab_explore"></button>
-  <button role="tab" type="button" data-tab="analysis" aria-selected="false" data-i18n="tab_analysis"></button>
-  <button role="tab" type="button" data-tab="routes" aria-selected="false" data-i18n="tab_routes"></button>
-  <button role="tab" type="button" data-tab="rescue" aria-selected="false" data-i18n="tab_rescue"></button>
-  <button role="tab" type="button" data-tab="help" aria-selected="false" data-i18n="tab_help"></button>
-  <button role="tab" type="button" data-tab="data" aria-selected="false" data-i18n="tab_data"></button>
-  <button role="tab" type="button" data-tab="responders" aria-selected="false" data-i18n="tab_responders"></button>
+  <button role="tab" type="button" data-tab="overview" aria-selected="true" data-i18n="tab_overview"></button>
+  <button role="tab" type="button" data-tab="where" aria-selected="false" data-i18n="tab_where"></button>
+  <button role="tab" type="button" data-tab="why" aria-selected="false" data-i18n="tab_why"></button>
+  <button role="tab" type="button" data-tab="after" aria-selected="false" data-i18n="tab_after"></button>
+  <button role="tab" type="button" data-tab="planning" aria-selected="false" data-i18n="tab_responders"></button>
+  <a class="tablink" href="#data" data-i18n="tab_trust"></a>
 </nav>
-<section class="panel" id="tab-explore" role="tabpanel">
-  <div class="xgrid">
-    <div class="xmap" id="explorer">
-    <div class="filters">
+<div class="fbar" id="fbar">
+  <div class="filters">
         <span class="lbl" data-i18n="f_route"></span>
         <button class="chip" type="button" data-route="Central" aria-pressed="true"><i class="sw"></i><span data-i18n="Central"></span></button>
         <button class="chip" type="button" data-route="Eastern" aria-pressed="true"><i class="sw"></i><span data-i18n="Eastern"></span></button>
         <button class="chip" type="button" data-route="Western" aria-pressed="true"><i class="sw"></i><span data-i18n="Western"></span></button>
       </div>
-      <div class="filters">
+    <div class="filters">
         <span class="lbl" data-i18n="f_from"></span><select id="yfrom"></select>
         <span class="lbl" data-i18n="f_to"></span><select id="yto"></select>
         <button class="chip" id="freset" type="button" data-i18n="f_reset"></button>
       </div>
+  <div class="active" id="active" aria-live="polite"></div>
+</div>
+
+<section class="panel" id="tab-overview" role="tabpanel">
+  <div class="xgrid">
+    <div class="xmap" id="explorer">
       <div class="filters">
         <span class="lbl" data-i18n="f_layers"></span>
         <button class="chip" type="button" data-mode="dots" aria-pressed="true" data-i18n="l_incidents"></button>
@@ -68,7 +71,6 @@
         <div><div class="v" id="sel-m">—</div><div class="l" data-i18n="sel_missing"></div></div>
         <div><div class="v" id="sel-max">—</div><div class="l" data-i18n="sel_largest"></div></div>
       </div>
-      <div class="active" id="active" aria-live="polite"></div>
       <div class="mapbox" id="map"></div>
       <p class="note" id="unplaced"></p>
       <div class="tl" id="timeline"></div>
@@ -83,41 +85,49 @@
       <div class="mini card"><h3 data-i18n="x_quality"></h3><div id="x-quality"></div></div>
     </aside>
   </div>
+  <div class="guide">
+    <a class="gcard" href="#where"><b data-i18n="tab_where"></b><span data-i18n="g_where"></span></a>
+    <a class="gcard" href="#why"><b data-i18n="tab_why"></b><span data-i18n="g_why"></span></a>
+    <a class="gcard" href="#after"><b data-i18n="tab_after"></b><span data-i18n="g_after"></span></a>
+    <a class="gcard" href="#planning"><b data-i18n="tab_responders"></b><span data-i18n="g_planning"></span></a>
+  </div>
 </section>
-<section class="panel" id="tab-analysis" role="tabpanel" hidden>
-  <div class="cards">
-    <section class="sec card" id="ch-years" data-view='{"mode":"dots"}'>
-      <span class="tag" data-i18n="ch2_tag"></span><h2 data-i18n="ch2_h"></h2>
-      <p data-i18n="ch2_p"></p>
-      <div class="legend" data-legend></div>
-      <div class="chart card" id="chart-years"></div>
-      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
+<section class="panel" id="tab-where" role="tabpanel" hidden>
+  <div class="flow">
+    <section class="sec card q" id="w-place">
+      <h2 data-i18n="wq_place"></h2>
+      <p class="ans" id="w-place-ans"></p>
+      <div class="chips" id="w-views" role="group"></div>
+      <p class="desc" id="w-desc"></p>
+      <div id="w-map"></div>
+      <p class="more"><a href="#ch-confidence" data-i18n="rel_link"></a></p>
     </section>
-    <section class="sec card" id="ch-mapyears">
-      <span class="tag" data-i18n="mp_tag"></span><h2 data-i18n="mp_years_h"></h2>
-      <p data-i18n="mp_years_p"></p>
-      <div id="map-years" class="minigrid"></div>
-      <div class="legend" data-legend></div>
+    <section class="sec card q" id="w-time">
+      <h2 data-i18n="wq_time"></h2>
+      <p class="ans" id="w-time-ans"></p>
+      <div class="chips" id="w-tviews" role="group"></div>
+      <p class="desc" id="w-tdesc"></p>
+      <div id="w-chart" class="chart"></div>
+      <ol class="evlist" id="w-evlist"></ol>
+      <p class="more"><a href="#ch-confidence" data-i18n="rel_link"></a></p>
     </section>
-    <section class="sec card" id="ch-mapseasons">
-      <h2 data-i18n="mp_seasons_h"></h2>
-      <p data-i18n="mp_seasons_p"></p>
-      <div id="map-seasons" class="minigrid four"></div>
+    <section class="sec card q" id="w-corr">
+      <h2 data-i18n="wq_corr"></h2>
+      <p class="ans" id="w-corr-ans"></p>
+      <p class="desc" data-i18n="wc_desc"></p>
+      <div id="w-corrbars"></div>
+      <p class="more"><a href="#ch-confidence" data-i18n="rel_link"></a></p>
     </section>
+  </div>
+</section>
+<section class="panel" id="tab-why" role="tabpanel" hidden>
+  <div class="flow">
     <section class="sec card" id="ch-risk" data-view='{"mode":"dots","from":"2019-01-01","to":"2019-12-31","routes":["Central"]}'>
       <span class="tag" data-i18n="ch5_tag"></span><h2 data-i18n="ch5_h"></h2>
       <p data-t="ch5_p"></p>
       <div class="legend" data-legend></div>
       <div class="chart card" id="chart-risk"></div>
       <p class="note" data-i18n="ch5_note"></p>
-      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
-    </section>
-    <section class="sec card" id="ch-season" data-view='{"mode":"dots","routes":["Central"]}'>
-      <span class="tag" data-i18n="ch6_tag"></span><h2 data-i18n="ch6_h"></h2>
-      <p data-i18n="ch6_p"></p>
-      <div class="legend" data-legend></div>
-      <div class="chart card" id="chart-season"></div>
-      <p class="note" data-i18n="ch6_note"></p>
       <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
     </section>
     <section class="sec card" id="ch-mass" data-view='{"mode":"dots","min":100}'>
@@ -134,61 +144,16 @@
       <p data-t="wx_p2"></p>
       <p class="note" data-md="wx_note"></p>
     </section>
-
     <section class="sec card" id="ch-invisible" data-view='{"mode":"dots"}'>
       <span class="tag" data-i18n="ch8_tag"></span><h2 data-i18n="ch8_h"></h2>
       <p data-i18n="ch8_p"></p>
       <div class="chart card" id="chart-invisible"></div>
-    </section>
-    <section class="sec card" id="ch-mapmissing">
-      <h2 data-i18n="mp_missing_h"></h2>
-      <p data-i18n="mp_missing_p"></p>
-      <div id="map-missing" class="mapfig"></div>
-    </section>
-    <section class="sec card" id="ch-mapquality">
-      <h2 data-i18n="mp_quality_h"></h2>
-      <p data-i18n="mp_quality_p"></p>
-      <div id="map-quality" class="mapfig"></div>
     </section>
     <section class="sec card" id="ch-who" data-view='{"mode":"dots"}'>
       <span class="tag" data-i18n="ch9_tag"></span><h2 data-i18n="ch9_h"></h2>
       <p data-t="ch9_p"></p>
       <div class="chart card" id="chart-origin"></div>
       <p class="note" data-i18n="ch9_note"></p>
-    </section>
-  </div>
-</section>
-<section class="panel" id="tab-routes" role="tabpanel" hidden>
-  <div class="flow">
-    <section class="sec card" id="ch-corridors" data-view='{"mode":"density","routesLayer":true}'>
-      <span class="tag" data-i18n="ch3_tag"></span><h2 data-i18n="ch3_h"></h2>
-      <p data-t="ch3_p1"></p>
-      <div class="tblwrap card"><table class="tbl" id="tbl-corridors"><thead><tr>
-        <th data-i18n="th_corridor"></th><th class="n" data-i18n="th_incidents"></th><th class="n" data-i18n="th_victims"></th>
-        <th class="n" data-i18n="th_missing"></th><th class="n" data-i18n="th_per"></th><th class="n" data-i18n="th_largest"></th></tr></thead><tbody></tbody></table></div>
-      <p data-i18n="ch3_p2"></p>
-      <div class="chart card" id="chart-corridor-years"></div>
-      <p class="note" data-i18n="ch3_note"></p>
-      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
-    </section>
-    <section class="sec card" id="ch-mapflows">
-      <span class="tag" data-i18n="mp_tag"></span><h2 data-i18n="mp_flows_h"></h2>
-      <p data-i18n="mp_flows_p"></p>
-      <div id="map-flows" class="mapfig"></div>
-      <div class="legend" data-legend></div>
-      <p class="m" id="map-flows-n"></p>
-    </section>
-    <section class="sec card" id="ch-mapdrift">
-      <h2 data-i18n="mp_drift_h"></h2>
-      <p data-i18n="mp_drift_p"></p>
-      <div id="map-drift" class="mapfig"></div>
-      <div class="legend" data-legend></div>
-    </section>
-    <section class="sec card" id="ch-hotspots" data-view='{"mode":"hotspots"}'>
-      <span class="tag" data-i18n="ch4_tag"></span><h2 data-i18n="ch4_h"></h2>
-      <p data-i18n="ch4_p"></p>
-      <p class="note" data-i18n="ch4_note"></p>
-      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
     </section>
     <section class="sec card" id="ch-people">
       <span class="tag" data-i18n="pp_tag"></span><h2 data-i18n="pp_h"></h2>
@@ -199,11 +164,11 @@
       <div id="pp-card"></div>
       <p class="m" data-i18n="pp_note"></p>
     </section>
-
   </div>
 </section>
-<section class="panel" id="tab-rescue" role="tabpanel" hidden>
+<section class="panel" id="tab-after" role="tabpanel" hidden>
   <p class="review" data-i18n="rv_note"></p>
+  <div class="flow">
     <section class="sec card" id="ch-outcomes">
       <span class="tag" data-i18n="rs_tag"></span><h2 data-i18n="rs_out_h"></h2>
       <p data-i18n="rs_out_p"></p>
@@ -228,11 +193,6 @@
       <div id="rs-rec" class="chart"></div>
       <p class="m" id="rs-rec-note"></p>
     </section>
-    <p class="m" data-i18n="rs_note"></p>
-</section>
-
-<section class="panel" id="tab-help" role="tabpanel" hidden>
-  <div class="flow">
     <section class="sec card" id="ch-emergency" data-view='{"mode":"dots","min":21}'>
       <span class="tag" data-i18n="ch10_tag"></span><h2 data-i18n="ch10_h"></h2>
       <div class="card emergency"><ul>
@@ -309,7 +269,7 @@
     </section>
   </div>
 </section>
-<section class="panel" id="tab-responders" role="tabpanel" hidden>
+<section class="panel" id="tab-planning" role="tabpanel" hidden>
   <p class="review" data-i18n="rv_note"></p>
   <div class="flow">
     <section class="sec card" id="ch-plan">
@@ -392,6 +352,7 @@
 <script src="site.js"></script>
 <script src="common.js"></script>
 <script src="maps.js"></script>
+<script src="where.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
