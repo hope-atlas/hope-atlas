@@ -277,5 +277,17 @@
  "rep_h": "Found a mistake?",
  "rep_p": "Write to the IOM Missing Migrants Project at MissingMigrants@iom.int or through its [contact page](https://missingmigrants.iom.int/contact-us), with the record's date, place and ID, what is wrong and a source. Tell us too, so the atlas can flag it until it is fixed. Every incident on the map shows its ID.",
  "rec_id": "IOM record {id}",
- "report_err": "Report a problem with this record"
+ "report_err": "Report a problem with this record",
+ "wx_tag": "Weather and sea",
+ "wx_h": "Most people died in ordinary seas",
+ "wx_p1": "We looked up the weather on the day of every at-sea incident, at the place it was recorded, and compared it with {wx_nc} ordinary days at the same places. On incident days the median wave height was {wx_inc_wave} m, against {wx_ctl_wave} m on ordinary days; wind and gusts were the same. {wx_inc_calm} of incident days fell below our 'Severe' threshold.",
+ "wx_p2": "Rough seas do sink boats, but in these records bad weather does not explain most of the deaths. The likely reasons are that people tend to set out when the sea looks calm, and that overloaded rubber and metal boats fail in seas a seaworthy vessel would cross safely. That is why the sea-state outlook has no 'safe' level.",
+ "wx_note": "Source: [Open-Meteo](https://open-meteo.com) historical weather (ERA5) and marine data (ERA5-Ocean), for the 0.5° cell and date of each incident ({wx_ni} cell-days) and {wx_nc} randomly chosen days at the same cells. Reanalysis smooths local conditions, and some records are dated when bodies were found rather than when the boat sank, so this compares typical conditions, not the exact moment of each wreck.",
+ "wx_wave_lbl": "Share of days by maximum wave height (m)",
+ "wx_incident": "Incident days",
+ "wx_ordinary": "Ordinary days",
+ "wx_s_wave": "median waves, incident days",
+ "wx_s_calm": "below 'Severe'",
+ "wx_s_ext": "'Extreme' (waves ≥ 2.5 m or gusts ≥ 62 km/h)",
+ "wx_s_cold": "nights at 12 °C or colder"
 }

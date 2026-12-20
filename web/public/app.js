@@ -333,6 +333,27 @@
     g.append('text').attr('x', (d) => x(d.i) + 4).attr('y', (d) => y(d.b) + bh - 3).text((d) => H.pct(d.i));
     g.append('text').attr('x', (d) => x(d.v) + 4).attr('y', (d) => y(d.b) + 2 * bh - 3).style('fill', 'var(--fg)').text((d) => H.pct(d.v));
   }
+  function chartWeather() {
+    const W_ = D.wx, el = $('#chart-weather'); if (!W_ || !el) return;
+    const inc = W_.inc, ctl = W_.ctrl, lab = W_.wave_bins.labels;
+    Object.assign(H.vars, { wx_nc: H.nf(ctl.n), wx_ni: H.nf(inc.n), wx_inc_wave: H.nf1(inc.wave.median), wx_ctl_wave: H.nf1(ctl.wave.median), wx_inc_calm: H.pct(inc.hazard.Hazardous) });
+    H.applyI18n();
+    const st = $('#wx-stats'); st.replaceChildren();
+    [[H.nf1(inc.wave.median) + ' m', 'wx_s_wave'], [H.pct(inc.hazard.Hazardous), 'wx_s_calm'], [H.pct(inc.hazard.Extreme), 'wx_s_ext'], [H.pct(inc.cold), 'wx_s_cold']].forEach(([v, k]) => {
+      const d = document.createElement('div'), a = document.createElement('div'), b = document.createElement('div'); a.className = 'v'; a.textContent = v; b.className = 'l'; b.textContent = H.t(k); d.append(a, b); st.append(d); });
+    const Hh = 230, { svg, W } = frame(el, Hh), m = { t: 26, r: 10, b: 30, l: 40 };
+    svg.attr('role', 'img').attr('aria-label', H.t('wx_wave_lbl'));
+    const x0 = d3.scaleBand().domain(lab).range([m.l, W - m.r]).padding(0.2), x1 = d3.scaleBand().domain(['inc', 'ctrl']).range([0, x0.bandwidth()]).padding(0.08);
+    const y = d3.scaleLinear().domain([0, d3.max([...W_.wave_bins.inc, ...W_.wave_bins.ctrl])]).nice().range([Hh - m.b, m.t]);
+    axL(svg, y, m.l, W - m.r, (v) => H.pct(v));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x0).tickSizeOuter(0));
+    const col = { inc: 'var(--accent)', ctrl: 'var(--muted-bar)' }, tt = H.tip(el);
+    ['inc', 'ctrl'].forEach((k) => svg.append('g').selectAll('rect').data(lab.map((l, i) => ({ l, v: W_.wave_bins[k][i] }))).join('rect')
+      .attr('x', (d) => x0(d.l) + x1(k)).attr('width', x1.bandwidth()).attr('y', (d) => y(d.v)).attr('height', (d) => y(0) - y(d.v)).style('fill', col[k])
+      .on('pointerenter pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, H.t(k === 'inc' ? 'wx_incident' : 'wx_ordinary') + ' · ' + d.l + ' m').style.fontWeight = '600'; H.line(tt, H.pct(d.v)); H.place(el, tt, px, py); })
+      .on('pointerleave', () => { tt.hidden = true; }));
+    [['inc', 'wx_incident'], ['ctrl', 'wx_ordinary']].forEach(([k, t], i) => { svg.append('rect').attr('x', m.l + i * 140).attr('y', 6).attr('width', 12).attr('height', 12).style('fill', col[k]); svg.append('text').attr('x', m.l + 18 + i * 140).attr('y', 16).text(H.t(t)); });
+  }
   function chartInvisible() {
     const rows = H.ROUTES.map((r) => { const s = D.inc.filter((d) => d.route === r), dd = d3.sum(s, (d) => d.dead || 0), mm = d3.sum(s, (d) => d.missing || 0); return { r, share: mm / (dd + mm) }; });
     const el = $('#chart-invisible'), Hh = 170, { svg, W } = frame(el, Hh), m = { t: 26, r: 16, b: 6, l: 90 };
@@ -464,7 +485,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [renderLaw, tableIssues, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [renderLaw, tableIssues, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -491,6 +512,7 @@
       H.loadJSON('data/hotspots.json').catch(() => null), H.loadJSON('data/outlook.json').catch(() => null)]);
     D = { inc: inc.rows, cross: cross.rows, est: est.rows, land, hot, out, links: null };
     H.loadJSON('data/link_status.json').then((l) => { D.links = l; tableDeadliest(); tableIssues(); }).catch(() => {});
+    H.loadJSON('data/weather_summary.json').then((x) => { D.wx = x; chartWeather(); }).catch(() => {});
     H.loadJSON('data/law_actors.json').then((l) => { D.law = l; renderLaw(); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
