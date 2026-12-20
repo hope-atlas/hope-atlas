@@ -1,0 +1,38 @@
+name: Sea history at 1/24 degree (manual)
+
+# Run by hand from the Actions tab. Redoes the weather chapter's wave comparison
+# with the Copernicus Mediterranean wave reanalysis and commits the summary.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy scipy copernicusmarine xarray
+      - name: Check login and dataset ids
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python pipeline/copernicus_sea.py check
+      - name: Wave history for every incident and control day
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python pipeline/copernicus_sea.py history pipeline/data/weather_days.csv web/public/data
+      - name: Commit
+        run: |
+          rm -f web/public/data/.cmems_wave_cache.jsonl
+          git config user.name "hope-atlas-bot"
+          git config user.email "hope-atlas-bot@users.noreply.github.com"
+          git add web/public/data/weather_summary_cmems.json web/public/data/weather_days_cmems.csv
+          git diff --cached --quiet || git commit -m "Wave history from Copernicus Med reanalysis"
+          git push

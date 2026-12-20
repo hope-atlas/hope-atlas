@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas numpy
+      - run: pip install pandas numpy copernicusmarine xarray
       - name: Weekly IOM update (stops if the change looks wrong)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/weekly_update.py web/public/data
@@ -25,8 +25,15 @@ jobs:
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/check_links.py web/public/data
       - name: Daily sea-state outlook (public file only; the hourly grid stays on the console server)
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: |
-          python pipeline/forecast.py "$RUNNER_TEMP/private" web/public/data
+          if [ -n "$COPERNICUSMARINE_SERVICE_USERNAME" ]; then
+            python pipeline/copernicus_sea.py forecast "$RUNNER_TEMP/private" web/public/data
+          else
+            python pipeline/forecast.py "$RUNNER_TEMP/private" web/public/data
+          fi
           rm -rf "$RUNNER_TEMP/private"
       - name: Commit
         run: |
