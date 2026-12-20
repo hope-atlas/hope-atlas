@@ -185,6 +185,27 @@
     return box;
   };
 
+  /* Country card (data/countries.json): situation, why people leave, how crossings are organised; each line with its sources. */
+  H.srcRefs = (S, ids) => { const sp = document.createElement('span'); sp.className = 'refs';
+    (ids || []).forEach((k) => { const v = S[k]; if (!v) return; sp.append(' · '); const a = document.createElement('a'); a.href = v[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = v[0]; sp.append(a); }); return sp; };
+  H.countryCard = (c, Cn) => {
+    const box = document.createElement('div'); box.className = 'ccard';
+    if (!c) return box;
+    const h = document.createElement('h3'); h.textContent = c.name; box.append(h);
+    const tags = document.createElement('div'); tags.className = 'm';
+    tags.textContent = c.roles.map((r) => H.t('role_' + r)).join(' · '); box.append(tags);
+    const p = document.createElement('p'); p.textContent = c.summary; box.append(p);
+    [['situation', 'cc_situation'], ['why', 'cc_why'], ['crossing', 'cc_crossing']].forEach(([k, lbl]) => {
+      if (!c[k] || !c[k].length) return;
+      const hh = document.createElement('h4'); hh.textContent = H.t(lbl); box.append(hh);
+      const ul = document.createElement('ul');
+      c[k].forEach(([t, ids]) => { const li = document.createElement('li'); li.append(t, H.srcRefs(Cn.sources, ids)); ul.append(li); });
+      box.append(ul);
+    });
+    const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t('cc_note', { d: H.date(Cn.checked) }); box.append(n);
+    return box;
+  };
+
   /* [label](https://…) → link; everything else is text. Never uses innerHTML. */
   H.md = (el, text) => {
     el.replaceChildren();

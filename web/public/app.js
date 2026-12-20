@@ -450,6 +450,19 @@
     $('#law-note').textContent = L.note + ' Checked ' + H.date(L.checked) + '.';
   }
 
+  // ------------------------------------------------------------ people and places: country cards
+  let ppSel = 'LY';
+  function renderPeople() {
+    const Cn = D.countries; if (!Cn || !$('#pp-card')) return;
+    const g = $('#pp-general'); g.replaceChildren(); Cn.general.forEach(([t, ids]) => { const li = document.createElement('li'); li.append(t, H.srcRefs(Cn.sources, ids)); g.append(li); });
+    const chips = (el, lbl, list) => { el.replaceChildren(); const b0 = document.createElement('span'); b0.className = 'm'; b0.textContent = H.t(lbl) + ': '; el.append(b0);
+      list.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.name; b.setAttribute('aria-pressed', String(c.id === ppSel));
+        b.addEventListener('click', () => { ppSel = c.id; renderPeople(); }); el.append(b); }); };
+    chips($('#pp-dep'), 'pp_dep', Cn.countries.filter((c) => c.roles.includes('departure')));
+    chips($('#pp-orig'), 'pp_orig', Cn.countries.filter((c) => !c.roles.includes('departure')));
+    $('#pp-card').replaceChildren(H.countryCard(Cn.countries.find((c) => c.id === ppSel), Cn));
+  }
+
   // ------------------------------------------------------------ what is known about each incident
   function tableGaps() {
     const F = D.dosF, tb = $('#tbl-gaps tbody'); if (!F || !tb || !D.inc) return; tb.replaceChildren();
@@ -503,7 +516,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [renderLaw, tableIssues, tableGaps, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [renderLaw, renderPeople, tableIssues, tableGaps, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -537,6 +550,7 @@
     H.loadJSON('data/nearby_ships.json').then((x) => { D.near = x.incidents || {}; }).catch(() => {});
     H.loadJSON('data/dossier_fields.json').then((x) => { D.dosF = x; tableGaps(); }).catch(() => {});
     H.loadJSON('data/departures.json').then((x) => { D.dep = x.incidents || {}; }).catch(() => {});
+    H.loadJSON('data/countries.json').then((x) => { D.countries = x; renderPeople(); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }

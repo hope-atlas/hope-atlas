@@ -384,5 +384,21 @@
  "inc_place_sum": "{n} other incidents, with {v} dead and missing, were recorded within {km} km of this position since 2014.",
  "inc_src_h": "Sources",
  "inc_notfound": "No incident with this record number.",
- "dep_possibly": "possibly"
+ "dep_possibly": "possibly",
+ "pp_tag": "People and places",
+ "pp_h": "Where people come from, and where boats leave from",
+ "pp_p": "For each country: the political, social and economic situation, why people leave, and how crossings are organised. Short summaries of public research and reporting, each with its sources.",
+ "pp_how_h": "How crossings are organised",
+ "pp_dep": "Departure countries",
+ "pp_orig": "Countries of origin",
+ "pp_note": "These cards describe conditions and patterns, not individual people: every person on these boats has their own story. Not asylum or legal advice. Figures change quickly; the date of the last check is on each card.",
+ "role_departure": "departure country",
+ "role_transit": "transit country",
+ "role_origin": "country of origin",
+ "cc_situation": "Situation",
+ "cc_why": "Why people leave",
+ "cc_crossing": "How crossings are organised",
+ "cc_note": "Checked {d}. Summaries of the cited sources; follow the links for the full picture.",
+ "inc_people_h": "Where they came from",
+ "inc_people_p": "The country the boat left from and, where the record names them, the countries the people came from."
 }

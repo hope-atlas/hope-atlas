@@ -133,3 +133,13 @@ svg text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
 .inc-head h1{font-family:var(--serif);font-size:26px;margin:.2rem 0}
 #inc-story{font-size:16px;line-height:1.6}
 #inc-map.mapbox{min-height:0}
+
+/* country cards */
+.ccard h3{font-family:var(--serif);margin:.4rem 0 .1rem}
+.ccard h4{margin:.8rem 0 .2rem;font-size:.95em}
+.ccard ul{margin:.2rem 0 .4rem 1.1rem;padding:0}
+.ccard li{margin:.25rem 0;line-height:1.45}
+.ccard .refs a{font-size:.85em}
+#pp-dep,#pp-orig{margin:.5rem 0}
+.ccwrap{border-top:1px solid var(--line);padding:.4rem 0}
+.ccwrap summary{cursor:pointer;font-weight:600}
