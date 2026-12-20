@@ -215,6 +215,59 @@
     const tb = t.createTBody(); rows.forEach(([p, o]) => { const tr = tb.insertRow(); [p, String(o.n), H.nf(o.v), `${H.nf(o.near)}–${H.nf(o.far)} km`].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i) c.className = 'n'; }); });
   }
 
+  // ---------------------------------------------------------------- planning: change by area, arrivals, conflict
+  function th(t, cols) { const hr = t.createTHead().insertRow(); cols.forEach((s) => { const c = document.createElement('th'); c.textContent = s; hr.append(c); }); return t.createTBody(); }
+  function changeTable(D) {
+    const t = $('#ch-table'), R = D.pat; if (!t || !R) return; t.replaceChildren();
+    const d = R.cell_deg || 1, rows = R.cells.filter((c) => c.last12 >= 5 || c.prev_avg12 >= 5).map((c) => ({ ...c, diff: c.last12 - c.prev_avg12 }));
+    const up = rows.filter((c) => c.diff > 0).sort((a, b) => b.diff - a.diff).slice(0, 6), down = rows.filter((c) => c.diff < 0).sort((a, b) => a.diff - b.diff).slice(0, 6);
+    const tb = th(t, [H.t('ch_area'), H.t('th_route'), H.t('pt_last12'), H.t('pt_prev'), H.t('ch_diff'), H.t('rp_port')]);
+    const grp = (label, list) => { if (!list.length) return; const r = tb.insertRow(), c = r.insertCell(); c.colSpan = 6; c.className = 'grp'; c.textContent = label;
+      list.forEach((x) => { const tr = tb.insertRow(); [`${x.lat}–${x.lat + d}°N, ${x.lon}–${x.lon + d}°E`, H.t(x.route), H.nf(x.last12), H.nf1(x.prev_avg12), (x.diff > 0 ? '+' : '−') + H.nf1(Math.abs(x.diff)), `${x.port}, ${H.nf(x.port_km)} km`]
+        .forEach((v, i) => { const c2 = tr.insertCell(); c2.textContent = v; if (i >= 2 && i <= 4) c2.className = 'n'; }); }); };
+    grp(H.t('ch_up'), up); grp(H.t('ch_down'), down);
+  }
+  // monthly lines for a few series; values already per month
+  function monthLines(el, ser, label, fmt) {
+    el.replaceChildren(); const all = ser.flatMap((s) => s.pts); if (!all.length) return;
+    const W = Math.max(300, el.clientWidth - 2), Hh = 220, mg = { t: 22, r: 10, b: 26, l: 50 };
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('role', 'img').attr('aria-label', label);
+    const x = d3.scaleUtc().domain(d3.extent(all, (p) => p.t)).range([mg.l, W - mg.r]), y = d3.scaleLinear().domain([0, d3.max(all, (p) => p.v)]).nice().range([Hh - mg.b, mg.t]);
+    svg.append('text').attr('x', mg.l).attr('y', 12).style('font-size', '11.5px').style('fill', 'var(--muted)').text(label);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(fmt));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - mg.b})`).call(d3.axisBottom(x).ticks(W > 600 ? d3.utcYear.every(1) : d3.utcYear.every(2)).tickFormat(d3.utcFormat('%Y')));
+    ser.forEach((s) => svg.append('path').datum(s.pts.filter((p) => p.v != null)).attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v))).style('fill', 'none').style('stroke', H.col(s.r)).style('stroke-width', 1.8));
+  }
+  function arrivals(D) {
+    const el = $('#ar-chart'), C = D.ctx; if (!el || !C) return;
+    const t = (ym) => new Date(ym + '-01T00:00:00Z'), routes = ['Central', 'Eastern', 'Western'];
+    const arr = routes.map((r) => { const m = new Map(); Object.values(C.arrivals).filter((a) => a.route === r).forEach((a) => a.months.forEach(([ym, n]) => m.set(ym, (m.get(ym) || 0) + n)));
+      const ks = [...m.keys()].sort(); return { r, pts: ks.map((k, i) => ({ t: t(k), k, v: d3.mean(ks.slice(Math.max(0, i - 2), i + 1), (q) => m.get(q)) })) }; });
+    monthLines(el, arr, H.t('ar_lbl'), (v) => H.nf(v));
+    // dead and missing per 1,000 recorded arrivals, over the 12 months up to each month
+    const rate = routes.map((r) => { const rows = C.per_1000[r] || []; return { r, pts: rows.map((x, i) => { if (i < 11) return { t: t(x[0]), v: null }; const w = rows.slice(i - 11, i + 1), a = d3.sum(w, (q) => q[2]);
+      return { t: t(x[0]), k: x[0], v: a >= 500 ? (1000 * d3.sum(w, (q) => q[1])) / a : null }; }) }; });
+    monthLines($('#ar-rate'), rate, H.t('ar_rate'), (v) => H.nf1(v));
+    let lg = $('#ar-leg'); if (!lg) { lg = document.createElement('div'); lg.id = 'ar-leg'; lg.className = 'legend'; $('#ar-rate').after(lg); }
+    lg.replaceChildren(...routes.map((r) => { const s = document.createElement('span'), i = document.createElement('i'); i.className = 'sw'; i.style.background = H.col(r); s.append(i, ' ' + H.t(r) + ' (' + Object.keys(C.arrivals).filter((k) => C.arrivals[k].route === r).map((k) => H.placeName(k)).join(', ') + ')'); return s; }));
+    const src = $('#ar-src'); src.replaceChildren(H.t('ar_src', { d: C.made.slice(0, 10) }) + ' ');
+    const a = document.createElement('a'); a.href = C.arrivals_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'UNHCR'; src.append(a);
+    const last = (r) => rate.find((s) => s.r === r).pts.filter((p) => p.v != null).slice(-1)[0];
+    H.dataTable(el, H.t('ar_h'), [H.t('th_route'), H.t('ar_12'), H.t('ar_rate_short')], routes.map((r) => { const s = arr.find((q) => q.r === r), m = C.per_1000[r] || [], w = m.slice(-12), l = last(r);
+      return [H.t(r), H.nf(d3.sum(w, (q) => q[2])), l ? `${H.nf1(l.v)} (${l.k})` : '–']; }));
+  }
+  function conflictTable(D) {
+    const t = $('#cf-table'), C = D.ctx; if (!t || !C) return; t.replaceChildren();
+    const end = C.conflict_meta.prelim_to || C.conflict_meta.final_to, e = new Date(end.slice(0, 7) + '-01T00:00:00Z');
+    const ym = (k) => { const d = new Date(e); d.setUTCMonth(d.getUTCMonth() - k); return d.toISOString().slice(0, 7); };
+    const last = new Set(d3.range(0, 12).map(ym)), prev = new Set(d3.range(12, 24).map(ym));
+    const rows = Object.entries(C.conflict).map(([k, v]) => ({ k, a: d3.sum(v.months.filter((m) => last.has(m[0])), (m) => m[1]), b: d3.sum(v.months.filter((m) => prev.has(m[0])), (m) => m[1]) })).sort((p, q) => q.a - p.a);
+    const tb = th(t, [H.t('cf_country'), H.t('cf_last', { a: ym(11), b: ym(0) }), H.t('cf_prev'), H.t('ch_diff')]);
+    rows.forEach((r) => { const tr = tb.insertRow(); [H.placeName ? H.placeName(r.k) : r.k, H.nf(r.a), H.nf(r.b), r.a === r.b ? '=' : (r.a > r.b ? '+' : '−') + H.nf(Math.abs(r.a - r.b))].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i) c.className = 'n'; }); });
+    const src = $('#cf-src'); src.replaceChildren(H.t('cf_src', { f: C.conflict_meta.final_to, p: C.conflict_meta.prelim_to || '–' }) + ' ');
+    const a = document.createElement('a'); a.href = C.conflict_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'UCDP'; src.append(a);
+  }
+
   // a small colour key drawn in the corner of a map
   function legendRamp(m, col, ticks, fmt, label) {
     const w = 120, x0 = m.W - 134, y0 = 30, g = m.svg.append('g').attr('class', 'ramp');
@@ -231,7 +284,7 @@
       if (!D || !D.inc || !D.land) return;
       if (tab === 'analysis') { years(D); seasons(D); neverFound(D); quality(D); }
       if (tab === 'routes') { flows(D); drift(D); }
-      if (tab === 'responders') { patternMap(D); events(D); patternPorts(D); }
+      if (tab === 'responders') { patternMap(D); changeTable(D); arrivals(D); events(D); conflictTable(D); patternPorts(D); }
     },
   };
 })();

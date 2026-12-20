@@ -58,6 +58,8 @@ jobs:
           rm -rf "$RUNNER_TEMP/private"
       - name: Historical patterns for this calendar month (public 1° cells; the 0.5° grid is built on the console server)
         run: python pipeline/patterns.py
+      - name: Context for planning - sea arrivals (UNHCR) and deaths in organised violence (UCDP)
+        run: python pipeline/context.py --cache "$RUNNER_TEMP/ucdp"
       - name: Free satellite crops for new detailed and deadliest incidents (weekly)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/sat_crops.py --top 30 --max 40

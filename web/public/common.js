@@ -377,7 +377,7 @@
     ['Lesbos', 26.3, 39.3, 2], ['Sicily', 14.0, 37.45, 2], ['Sardinia', 9.0, 40.0, 2], ['Cyprus', 33.1, 35.0, 2], ['Tripoli', 13.2, 32.75, 3], ['Zuwara', 12.1, 32.75, 3],
     ['Sfax', 10.7, 34.6, 3], ['Benghazi', 20.1, 32.0, 3], ['Tobruk', 24.0, 31.95, 3], ['Almería', -2.45, 36.75, 3], ['Ceuta', -5.3, 35.95, 3], ['Izmir', 27.1, 38.35, 3]];
   /* Country names in the reader's language (from the browser's own data); islands and ports from the dictionary, else as written. */
-  H.ISO = { Spain: 'ES', Morocco: 'MA', Algeria: 'DZ', Tunisia: 'TN', Libya: 'LY', Egypt: 'EG', Italy: 'IT', Greece: 'GR', 'Türkiye': 'TR', Malta: 'MT', Cyprus: 'CY' };
+  H.ISO = { Spain: 'ES', Morocco: 'MA', Algeria: 'DZ', Tunisia: 'TN', Libya: 'LY', Egypt: 'EG', Italy: 'IT', Greece: 'GR', 'Türkiye': 'TR', Malta: 'MT', Cyprus: 'CY', Syria: 'SY', Sudan: 'SD', Eritrea: 'ER', Ethiopia: 'ET', Somalia: 'SO', Mali: 'ML', Guinea: 'GN', "Côte d'Ivoire": 'CI', Afghanistan: 'AF', Pakistan: 'PK', Iran: 'IR', Bangladesh: 'BD' };
   H.placeName = (n) => {
     if (H.ISO[n] && H.lang !== 'en') { try { return new Intl.DisplayNames([H.lang], { type: 'region' }).of(H.ISO[n]); } catch (e) { /* older browser */ } }
     const k = 'pl_' + n.toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); return H.dict[k] || n;

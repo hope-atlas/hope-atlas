@@ -196,3 +196,7 @@ form.form input,form.form select,form.form textarea{font:inherit;padding:8px;bor
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 /* sections still being reviewed */
 .review{border-inline-start:4px solid var(--c-eastern);background:var(--panel);padding:8px 12px;border-radius:4px;font-size:14px}
+/* planning tab: group headings and quick links */
+h2.grp{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.6rem 0 .2rem;padding-top:.4rem;border-top:1px solid var(--line)}
+ul.plan-nav{list-style:none;padding:0;display:flex;gap:14px;flex-wrap:wrap}
+.tbl td.grp{font-weight:600;color:var(--muted);padding-top:10px}

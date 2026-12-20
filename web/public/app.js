@@ -614,6 +614,7 @@
     H.loadJSON('data/source_status.json').then((x) => { D.srcSt = x; H.markDown(document.body, x); }).catch(() => {});
     H.loadJSON('data/response.json').then((x) => { D.resp = x; renderRescue(); }).catch(() => {});
     H.loadJSON('data/patterns.json').then((x) => { D.pat = x; window.HM && HM.render(D, 'responders'); }).catch(() => {});
+    H.loadJSON('data/context.json').then((x) => { D.ctx = x; window.HM && HM.render(D, 'responders'); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }

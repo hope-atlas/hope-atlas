@@ -18,7 +18,7 @@
 <nav class="tabs" role="tablist" id="tabs">
   <button role="tab" data-tab="sea" aria-selected="true">Sea state</button>
   <button role="tab" data-tab="drift" aria-selected="false">Drift forecast</button>
-  <button role="tab" data-tab="risk" aria-selected="false">Hotspots and risk</button>
+  <button role="tab" data-tab="risk" aria-selected="false">Planning: trends and hotspots</button>
   <button role="tab" data-tab="cases" aria-selected="false" data-min="responder">Case log</button>
   <button role="tab" data-tab="admin" aria-selected="false" data-min="admin">Access and audit</button>
 </nav>
@@ -54,7 +54,7 @@
 </section>
 
 <section class="pane" id="pane-risk" role="tabpanel">
-  <h2>Hotspots, risk calendar and past incidents near a place</h2>
+  <h2>Planning: hotspots, month-by-month record and past incidents near a place</h2>
   <div class="filters"><span class="lbl">Hotspot period</span><select id="r-period"><option value="all">All years</option><option value="recent">Last 3 years</option></select>
     <label class="lbl"><input type="checkbox" id="r-model" checked> This month in earlier years</label>
     <span class="lbl">Radius</span><select id="r-radius"><option value="25">25 km</option><option value="50" selected>50 km</option><option value="100">100 km</option></select>
@@ -63,7 +63,7 @@
     <div><div class="mapbox" id="risk-map"></div><div class="legend" id="risk-legend"></div></div>
     <div id="near" class="card"><p class="small">No point selected.</p></div>
   </div>
-  <h3>Risk calendar: dead and missing by corridor and month, 2014–2025</h3>
+  <h3>Month by month: dead and missing by corridor, 2014–2025</h3>
   <div class="chart" id="risk-cal"></div>
 </section>
 

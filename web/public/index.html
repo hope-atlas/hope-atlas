@@ -200,14 +200,6 @@
       <p class="m" data-i18n="pp_note"></p>
     </section>
 
-    <section class="sec card" id="ch-outlook" data-view='{"mode":"seastate"}'>
-      <span class="tag" data-i18n="out_tag"></span><h2 data-i18n="out_h"></h2>
-      <p data-i18n="out_p"></p>
-      <div class="tblwrap card"><table class="tbl" id="tbl-outlook"><thead></thead><tbody></tbody></table></div>
-      <p class="note" id="out-issued"></p>
-      <p class="note" data-i18n="hz_rule"></p>
-      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
-    </section>
   </div>
 </section>
 <section class="panel" id="tab-rescue" role="tabpanel" hidden>
@@ -304,7 +296,8 @@
       <h2 data-i18n="src_h"></h2>
       <ul class="sources">
         <li><a href="https://missingmigrants.iom.int/downloads" rel="noopener noreferrer" target="_blank">IOM Missing Migrants Project — data</a> · <a href="https://missingmigrants.iom.int/methodology" rel="noopener noreferrer" target="_blank">methodology</a> · <a href="https://missingmigrants.iom.int/mediterranean-data/xls" rel="noopener noreferrer" target="_blank">attempted crossings</a></li>
-        <li><a href="https://data.unhcr.org/en/situations/mediterranean?id=105" rel="noopener noreferrer" target="_blank">UNHCR Operational Data Portal</a></li>
+        <li><a href="https://data.unhcr.org/en/situations/europe-sea-arrivals" rel="noopener noreferrer" target="_blank">UNHCR Operational Data Portal — Europe sea arrivals</a></li>
+        <li><a href="https://ucdp.uu.se/downloads/" rel="noopener noreferrer" target="_blank">Uppsala Conflict Data Program (UCDP) — Georeferenced and Candidate Events Datasets</a></li>
         <li><a href="https://alarmphone.org/?p=173577" rel="noopener noreferrer" target="_blank">Alarm Phone reports</a> · <a href="https://civilmrcc.eu/sarchive/" rel="noopener noreferrer" target="_blank">Civil MRCC SARchive</a></li>
         <li><a href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Open-Meteo</a> forecasts and historical weather (ERA5, ERA5-Ocean reanalysis) · <a href="https://github.com/topojson/world-atlas" rel="noopener noreferrer" target="_blank">Natural Earth via world-atlas</a></li>
       </ul>
@@ -319,6 +312,26 @@
 <section class="panel" id="tab-responders" role="tabpanel" hidden>
   <p class="review" data-i18n="rv_note"></p>
   <div class="flow">
+    <section class="sec card" id="ch-plan">
+      <span class="tag" data-i18n="pl_tag"></span><h2 data-i18n="pl_h"></h2>
+      <p data-i18n="pl_p"></p>
+      <ul class="plan-nav"><li><a href="#pl-now" data-i18n="pl_now"></a></li><li><a href="#pl-trends" data-i18n="pl_trends"></a></li><li><a href="#pl-context" data-i18n="pl_context"></a></li></ul>
+      <p class="note" data-i18n="pl_warn"></p>
+    </section>
+    <h2 class="grp" id="pl-now" data-i18n="pl_now"></h2>
+    <section class="sec card" id="ch-outlook" data-view='{"mode":"seastate"}'>
+      <span class="tag" data-i18n="out_tag"></span><h2 data-i18n="out_h"></h2>
+      <p data-i18n="out_p"></p>
+      <div class="tblwrap card"><table class="tbl" id="tbl-outlook"><thead></thead><tbody></tbody></table></div>
+      <p class="note" id="out-issued"></p>
+      <p class="note" data-i18n="hz_rule"></p>
+      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
+    </section>
+    <section class="sec card" id="ch-traffic">
+      <h2 data-i18n="tr_h"></h2>
+      <ul><li data-i18n="lv_ships"></li><li data-i18n="lv_sat"></li></ul>
+    </section>
+    <h2 class="grp" id="pl-trends" data-i18n="pl_trends"></h2>
     <section class="sec card" id="ch-riskmap">
       <span class="tag" data-i18n="pt_tag"></span><h2 data-i18n="pt_h"></h2>
       <p data-i18n="pt_p"></p>
@@ -332,6 +345,19 @@
       <p class="m" id="rk-issued"></p>
       <p class="note" data-i18n="pt_warn"></p>
     </section>
+    <section class="sec card" id="ch-change">
+      <h2 data-i18n="ch_h"></h2>
+      <p data-i18n="ch_p"></p>
+      <div class="tblwrap"><table class="tbl" id="ch-table"></table></div>
+    </section>
+    <section class="sec card" id="ch-arrivals">
+      <h2 data-i18n="ar_h"></h2>
+      <p data-i18n="ar_p"></p>
+      <div id="ar-chart" class="chart"></div>
+      <div id="ar-rate" class="chart"></div>
+      <p class="m" id="ar-src"></p>
+    </section>
+    <h2 class="grp" id="pl-context" data-i18n="pl_context"></h2>
     <section class="sec card" id="ch-events">
       <h2 data-i18n="ev_h"></h2>
       <p data-i18n="ev_p"></p>
@@ -339,14 +365,16 @@
       <div class="legend" data-legend></div>
       <ol class="evlist" id="ev-list"></ol>
     </section>
+    <section class="sec card" id="ch-conflict">
+      <h2 data-i18n="cf_h"></h2>
+      <p data-i18n="cf_p"></p>
+      <div class="tblwrap"><table class="tbl" id="cf-table"></table></div>
+      <p class="m" id="cf-src"></p>
+    </section>
     <section class="sec card" id="ch-riskports">
       <h2 data-i18n="rp_h"></h2>
       <p data-i18n="rp_p"></p>
       <div class="tblwrap"><table class="tbl" id="rp-table"></table></div>
-    </section>
-    <section class="sec card" id="ch-live">
-      <h2 data-i18n="lv_h"></h2>
-      <ul><li data-i18n="lv_sea"></li><li data-i18n="lv_sat"></li><li data-i18n="lv_ships"></li><li data-i18n="lv_hot"></li></ul>
     </section>
     <section class="sec card" id="ch-responders" data-view='{"mode":"hotspots"}'>
       <span class="tag" data-i18n="ch14_tag"></span><h2 data-i18n="ch14_h"></h2>

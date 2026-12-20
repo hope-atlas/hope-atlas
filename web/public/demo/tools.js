@@ -1,4 +1,4 @@
-/* HOPE Atlas responder console: sea state, drift forecast, hotspots and risk, case log, access and audit.
+/* HOPE Atlas responder console: sea state, drift forecast, hotspots and historical patterns, case log, access and audit.
    One script for both the live console (body data-mode="live", data from the server's protected API)
    and the public demo (data-mode="demo", invented data held in memory). Never uses innerHTML. */
 (function () {
