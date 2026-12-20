@@ -285,6 +285,7 @@
     st.forEach((s) => svg.append('g').selectAll('rect').data(s).join('rect').attr('x', (d) => x(d.data.year)).attr('width', x.bandwidth()).attr('y', (d) => y(d[1])).attr('height', (d) => y(d[0]) - y(d[1])).style('fill', H.col(s.key))
       .on('pointerenter pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, String(d.data.year)).style.fontWeight = '600'; H.ROUTES.forEach((r) => H.line(tt, `${H.t(r)}: ${H.nf(d.data[r])}`)); H.line(tt, H.t('total') + ' ' + H.nf(H.ROUTES.reduce((a, r) => a + d.data[r], 0)), 'm'); H.place(el, tt, px, py); })
       .on('pointerleave', () => { tt.hidden = true; }));
+    H.dataTable(el, H.t('ch2_h'), ['', ...H.ROUTES.map((r) => H.t(r)), H.t('total')], wide.map((o) => [String(o.year), ...H.ROUTES.map((r) => H.nf(o[r])), H.nf(H.ROUTES.reduce((s, r) => s + o[r], 0))]));
   }
 
   function lineChart(el, series, xs, xfmt, yfmt, aria, tip) {
@@ -300,6 +301,7 @@
         .on('pointerenter pointermove', (ev, p) => { const [px, py] = d3.pointer(ev, el); tt.replaceChildren(); tip(tt, s, p); H.place(el, tt, px, py); }).on('pointerleave', () => { tt.hidden = true; });
       const l = s.pts[s.pts.length - 1]; svg.append('text').attr('x', x(l.x) + 8).attr('y', y(l.v) + 4).style('fill', H.col(s.route)).style('font-weight', 600).text(H.t(s.route));
     });
+    H.dataTable(el, aria, ['', ...series.map((s) => H.t(s.route))], xs.map((xv) => [xfmt(xv, 999), ...series.map((s) => { const p = s.pts.find((q) => q.x === xv); return p ? yfmt(p.v) : '–'; })]));
   }
   function chartRisk() {
     const yrs = [...new Set(D.cross.map((c) => c.year))].sort();
@@ -323,6 +325,7 @@
     const inside = (d) => x(val(d)) + tw > W - m.r;   // label would overflow: put it inside the bar
     g.append('text').attr('x', (d) => (inside(d) ? x(val(d)) - 6 : x(val(d)) + 6)).attr('y', (d) => y(label(d)) + y.bandwidth() / 2 + 4)
       .attr('text-anchor', (d) => (inside(d) ? 'end' : 'start')).style('fill', (d) => (inside(d) ? '#fff' : 'var(--fg)')).text((d) => fmt(d));
+    H.dataTable(el, aria, ['', ''], rows.map((d) => [String(label(d)), fmt(d)]));
   }
   function chartSize() {
     const V = d3.sum(D.inc, (d) => d.total), N = D.inc.length;
@@ -338,6 +341,7 @@
     g.append('rect').attr('x', m.l).attr('y', (d) => y(d.b) + bh).attr('height', bh - 1).attr('width', (d) => x(d.v) - m.l).style('fill', 'var(--accent)');
     g.append('text').attr('x', (d) => x(d.i) + 4).attr('y', (d) => y(d.b) + bh - 3).text((d) => H.pct(d.i));
     g.append('text').attr('x', (d) => x(d.v) + 4).attr('y', (d) => y(d.b) + 2 * bh - 3).style('fill', 'var(--fg)').text((d) => H.pct(d.v));
+    H.dataTable(el, H.t('ch7_h'), ['', H.t('share_incidents'), H.t('share_victims')], bands.map((d) => [d.b === '1' ? H.t('victim_1') : H.t('victims_n', { n: d.b }), H.pct(d.i), H.pct(d.v)]));
   }
   function chartWeather() {
     const W_ = D.wx, el = $('#chart-weather'); if (!W_ || !el) return;
@@ -359,6 +363,7 @@
       .on('pointerenter pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, H.t(k === 'inc' ? 'wx_incident' : 'wx_ordinary') + ' · ' + d.l + ' m').style.fontWeight = '600'; H.line(tt, H.pct(d.v)); H.place(el, tt, px, py); })
       .on('pointerleave', () => { tt.hidden = true; }));
     [['inc', 'wx_incident'], ['ctrl', 'wx_ordinary']].forEach(([k, t], i) => { svg.append('rect').attr('x', m.l + i * 140).attr('y', 6).attr('width', 12).attr('height', 12).style('fill', col[k]); svg.append('text').attr('x', m.l + 18 + i * 140).attr('y', 16).text(H.t(t)); });
+    H.dataTable(el, H.t('wx_wave_lbl'), ['m', H.t('wx_incident'), H.t('wx_ordinary')], lab.map((l, i) => [l, H.pct(W_.wave_bins.inc[i]), H.pct(W_.wave_bins.ctrl[i])]));
   }
   function chartInvisible() {
     const rows = H.ROUTES.map((r) => { const s = D.inc.filter((d) => d.route === r), dd = d3.sum(s, (d) => d.dead || 0), mm = d3.sum(s, (d) => d.missing || 0); return { r, share: mm / (dd + mm) }; });
@@ -372,6 +377,7 @@
     g.append('rect').attr('x', m.l).attr('y', (d) => y(d.r)).attr('height', y.bandwidth()).attr('width', (d) => x(1 - d.share) - m.l).style('fill', 'var(--muted-bar)');
     g.append('rect').attr('x', (d) => x(1 - d.share)).attr('y', (d) => y(d.r)).attr('height', y.bandwidth()).attr('width', (d) => x(1) - x(1 - d.share)).style('fill', 'var(--accent)');
     g.append('text').attr('x', W - m.r - 6).attr('y', (d) => y(d.r) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').style('fill', '#fff').style('font-weight', 600).text((d) => H.pct(d.share) + ' ' + H.t('missing'));
+    H.dataTable(el, H.t('ch8_h'), ['', H.t('missing')], rows.map((d) => [H.t(d.r), H.pct(d.share)]));
   }
   function chartOrigin() {
     const rows = d3.rollups(D.inc, (v) => v.length, (d) => (String(d.origin || 'Unknown').includes(',') ? 'Mixed' : d.origin || 'Unknown')).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
@@ -457,21 +463,31 @@
     const refs = (ids) => H.srcRefs(R.sources, ids);
     // outcomes per year on the Central Mediterranean
     const O = R.outcomes, dead = O.years.map((y) => d3.sum(D.inc.filter((r) => r.year === y && r.route === 'Central'), (r) => r.total));
-    const series = [['rs_arrived', O.italy_arrivals, 'var(--accent)'], ['rs_returned', O.libya_returns, 'var(--c-eastern)'], ['rs_dead', dead, 'var(--fg)']];
+    const series = [['rs_arrived', O.italy_arrivals, 'var(--accent)'], ['rs_returned', O.libya_returns, 'var(--c-ret-ly)'],
+      ['rs_returned_tn', O.tunisia_returns || [], 'var(--c-ret-tn)'], ['rs_dead', dead, 'var(--fg)']];
     const el = $('#rs-out'), Hh = 240, { svg, W } = frame(el, Hh), m = { t: 18, r: 8, b: 26, l: 52 };
     svg.attr('role', 'img').attr('aria-label', H.t('rs_out_h'));
     const x0 = d3.scaleBand().domain(O.years).range([m.l, W - m.r]).padding(0.25), x1 = d3.scaleBand().domain(series.map((d) => d[0])).range([0, x0.bandwidth()]).padding(0.08);
-    const y = d3.scaleLinear().domain([0, d3.max(series.flatMap((d) => d[1]))]).nice().range([Hh - m.b, m.t]);
+    const y = d3.scaleLinear().domain([0, d3.max(series.flatMap((d) => d[1]).filter((v) => v != null))]).nice().range([Hh - m.b, m.t]);
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x0).tickFormat(String));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => H.nf(v)));
-    series.forEach(([k, vals, c]) => { vals.forEach((v, i) => { const yy = O.years[i];
+    series.forEach(([k, vals, c]) => { O.years.forEach((yy, i) => { const v = vals[i];
+      const plus = k === 'rs_returned_tn' && (O.tunisia_more_than || [])[i] ? '+' : '';
+      if (v == null) {   // no published figure: say so instead of drawing a zero
+        svg.append('text').attr('x', x0(yy) + x1(k) + x1.bandwidth() / 2).attr('y', y(0) - 4).attr('text-anchor', 'middle').style('font-size', '9px').style('fill', 'var(--muted)').text('n/a');
+        return; }
       svg.append('rect').attr('x', x0(yy) + x1(k)).attr('y', y(v)).attr('width', x1.bandwidth()).attr('height', Math.max(1, y(0) - y(v))).style('fill', c).attr('rx', 2)
-        .append('title').text(`${yy} · ${H.t(k)}: ${H.nf(v)}`);
+        .append('title').text(`${yy} · ${H.t(k)}: ${plus ? H.t('rs_morethan') + ' ' : ''}${H.nf(v)}`);
       const narrow = x1.bandwidth() < 34;   // phone: compact labels, placed above each bar without colliding
       svg.append('text').attr('x', x0(yy) + x1(k) + x1.bandwidth() / 2).attr('y', y(v) - 4).attr('text-anchor', 'middle').style('font-size', narrow ? '9px' : '10px').style('fill', 'var(--fg)')
-        .text(narrow && v >= 10000 ? H.nf(Math.round(v / 1000)) + 'k' : H.nf(v)); }); });
+        .text((narrow && v >= 10000 ? H.nf(Math.round(v / 1000)) + 'k' : H.nf(v)) + plus); }); });
     const leg = $('#rs-out-leg'); leg.replaceChildren(...series.map(([k, , c]) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = c; sp.append(i, H.t(k)); return sp; }));
-    const n = $('#rs-out-note'); n.replaceChildren(H.t('rs_out_note'), refs([...O.italy_arrivals_src, ...O.libya_returns_src]));
+    // one short line per caveat, each with its own sources
+    const n = $('#rs-out-note'), ln = (txt, ids) => { const p = document.createElement('div'); p.append(txt, refs(ids || [])); return p; };
+    n.replaceChildren(ln(H.t('rs_out_note'), [...O.italy_arrivals_src, ...O.libya_returns_src, ...(O.tunisia_returns_src || [])]),
+      ln(H.t('rs_tn_gap'), O.tunisia_gap_src), ln(H.t('rs_ly_conflict'), O.libya_conflict_src), ln(H.t('rs_dead_check'), O.dead_check_src));
+    // the same numbers as a table, for screen readers and copying
+    H.dataTable($('#rs-out-leg'), H.t('rs_out_h'), ['', ...O.years], series.map(([k, vals]) => [H.t(k), ...O.years.map((yy, i) => vals[i] == null ? 'n/a' : ((k === 'rs_returned_tn' && (O.tunisia_more_than || [])[i] ? '> ' : '') + H.nf(vals[i])))]));
     // actors along the journey
     const box = $('#rs-actors'); box.replaceChildren();
     R.stages.forEach((st) => { const col = document.createElement('div'); col.className = 'rs-col';
@@ -582,6 +598,9 @@
       H.loadJSON('data/incidents.json'), H.loadJSON('data/crossings.json'), H.loadJSON('data/estimates.json'), H.loadJSON('data/land.json'),
       H.loadJSON('data/hotspots.json').catch(() => null), H.loadJSON('data/outlook.json').catch(() => null)]);
     D = { inc: inc.rows, cross: cross.rows, est: est.rows, land, hot, out, links: null };
+    // the sea-state layer only works with a recent forecast: grey the button out otherwise
+    const fresh = out && out.rows && out.rows.length && (Date.now() - Date.parse(out.issued)) < 3 * 864e5;
+    if (!fresh) { D.out = null; const b = $('[data-mode="seastate"]'); if (b) { b.disabled = true; b.title = H.t('out_none'); b.setAttribute('aria-disabled', 'true'); } }
     H.loadJSON('data/link_status.json').then((l) => { D.links = l; tableDeadliest(); tableIssues(); }).catch(() => {});
     H.loadJSON('data/weather_summary.json').then((x) => { D.wx = x; chartWeather(); }).catch(() => {});
     H.loadJSON('data/law_actors.json').then((l) => { D.law = l; renderLaw(); }).catch(() => {});

@@ -1,11 +1,11 @@
 :root{--sea:#eef4f8;
   --bg:#ffffff; --panel:#f6f5f2; --fg:#1d1d1b; --muted:#5e5d59; --line:#dedcd5; --grid:#ebe9e3; --axis:#b9b6ac;
-  --c-central:#2f6f9f; --c-eastern:#c0762b; --c-western:#6b8e4e; --accent:#2f6f9f; --muted-bar:#c9c6bd;
+  --c-central:#2f6f9f; --c-eastern:#c0762b; --c-western:#6b8e4e; --accent:#2f6f9f; --muted-bar:#c9c6bd; --c-ret-ly:#8a5a9e; --c-ret-tn:#b0607a;
   --warn:#b7791f; --bad:#b4372f; --ok:#3d7a4f;
   --hz-extreme:#8e2a22; --hz-severe:#c76b2a; --hz-hazardous:#d9b44a;
   --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",Tahoma,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{--sea:#0f1b25;--bg:#161615;--panel:#1f1f1d;--fg:#ecebe6;--muted:#a9a79f;--line:#3a3935;--grid:#2c2b28;--axis:#5e5c55;--muted-bar:#4b4944;
+@media (prefers-color-scheme:dark){:root{--sea:#0f1b25;--bg:#161615;--panel:#1f1f1d;--fg:#ecebe6;--muted:#a9a79f;--line:#3a3935;--grid:#2c2b28;--axis:#5e5c55;--muted-bar:#4b4944;--c-ret-ly:#b48ac6;--c-ret-tn:#d48ca3;
   --c-central:#6fa8d6;--c-eastern:#e0a060;--c-western:#9cbf7f;--accent:#6fa8d6}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.55;padding:20px clamp(12px,3vw,40px)}
@@ -158,3 +158,14 @@ svg text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
 /* charts and maps keep a left-to-right layout in Arabic; each label still reads in its own direction */
 [dir="rtl"] svg{direction:ltr}
 [dir="rtl"] svg text{unicode-bidi:plaintext}
+
+/* "Show the numbers" tables under charts */
+details.numbers{margin:.3rem 0 .6rem;font-size:13px}
+details.numbers summary{cursor:pointer;color:var(--muted)}
+details.numbers table{border-collapse:collapse;margin-top:.4rem;min-width:50%}
+details.numbers caption{text-align:start;color:var(--muted);padding-bottom:.2rem}
+details.numbers th,details.numbers td{padding:3px 8px;border-bottom:1px solid var(--line);text-align:start}
+details.numbers td.n{text-align:end;font-variant-numeric:tabular-nums}
+
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.rs-notes>div{margin:.25rem 0}

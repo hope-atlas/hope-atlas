@@ -219,6 +219,19 @@
     });
   };
 
+  /* The numbers behind a chart, as a collapsed table right after it: for screen readers, copying and checking. */
+  H.dataTable = (el, caption, head, rows) => {
+    if (!el) return;
+    let d = el.nextElementSibling;
+    if (!(d && d.classList.contains('numbers'))) { d = document.createElement('details'); d.className = 'numbers'; el.after(d); }
+    const s = document.createElement('summary'); s.textContent = H.t('tbl_show');
+    const wrap = document.createElement('div'); wrap.className = 'tblwrap';
+    const t = document.createElement('table'), cap = document.createElement('caption'); cap.textContent = caption; t.append(cap);
+    const th = t.createTHead().insertRow(); head.forEach((h, i) => { const c = document.createElement('th'); c.textContent = h; if (i === 0) c.scope = 'col'; th.append(c); });
+    const tb = t.createTBody(); rows.forEach((r) => { const tr = tb.insertRow(); r.forEach((v, i) => { const c = document.createElement(i === 0 ? 'th' : 'td'); if (i === 0) c.scope = 'row'; else c.className = 'n'; c.textContent = v; tr.append(c); }); });
+    wrap.append(t); d.replaceChildren(s, wrap);
+  };
+
   /* Arrival-country card: procedures and dated policies; with a date, marks which policies were in force then. */
   H.arrivalCard = (c, R, date) => {
     const box = document.createElement('div'); box.className = 'ccard'; if (!c) return box;
@@ -445,6 +458,8 @@
       .style('font-size', '10.5px').style('fill', (d) => (d.v / vmax > 0.3 ? '#fff' : 'var(--fg)')).text((d) => (d.v >= 1000 ? d3.format('.2s')(d.v) : d.v));
     g.on('pointerenter pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, H.tc(d.r)).style.fontWeight = '600'; H.line(tt, colLabel(d.c, 99) + ': ' + H.nf(d.v) + ' ' + H.t('dead_missing')); H.place(el, tt, px, py); })
       .on('pointerleave', () => { tt.hidden = true; });
+    const cv = new Map(cells.map((d) => [d.row + '|' + d.col, d.v]));
+    H.dataTable(el, aria, ['', ...cols.map((cl) => colLabel(cl, 99))], rowsOrder.map((r) => [H.tc ? H.tc(r) : r, ...cols.map((cl) => H.nf(cv.get(r + '|' + cl) || 0))]));
   };
 
   H.hazardColor = (h) => H.cssVar('--hz-' + String(h).toLowerCase());

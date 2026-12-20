@@ -182,9 +182,29 @@
    "The Olive Press, Sept 2025",
    "https://www.theolivepress.es/spain-news/2025/09/07/people-smuggling-algeria-spain/"
   ],
-  "wk_ma": [
-   "Wikipedia: 2025 Moroccan Gen Z protests",
-   "https://en.wikipedia.org/wiki/2025_Moroccan_Gen_Z_protests"
+  "hrw_ma": [
+   "Human Rights Watch, Oct 2025: Morocco protests",
+   "https://www.hrw.org/news/2025/10/15/morocco-protests-met-with-repression-violence"
+  ],
+  "unav_ma": [
+   "University of Navarra, Global Affairs, Feb 2026",
+   "https://www.unav.edu/en/web/global-affairs/social-unrest-in-morocco-mohammed-vi-and-gen-z-212"
+  ],
+  "mwn_ma": [
+   "Morocco World News (Interior Ministry figures), Apr 2026",
+   "https://www.moroccoworldnews.com/2026/04/285719/morocco-thwarted-73640-irregular-migration-attempts-in-2025/"
+  ],
+  "an_ma": [
+   "Arab News, Apr 2026",
+   "https://www.arabnews.pk/node/2638657"
+  ],
+  "nova_ma": [
+   "Agenzia Nova, 2026",
+   "https://www.agenzianova.com/en/news/Morocco%3A-58-irregular-migration-attempts-intercepted-in-eight-months%3B-148-networks-dismantled/"
+  ],
+  "mmc_q3": [
+   "MMC, North Africa update Q3 2025",
+   "https://mixedmigration.org/wp-content/uploads/2025/10/QMMU-2025-Q3-North-Africa.pdf"
   ],
   "bs_tr": [
    "Brussels Signal, Aug 2026",
@@ -532,9 +552,10 @@
    "summary": "A departure and origin country for Spain, by sea and through Ceuta.",
    "situation": [
     [
-     "Youth-led protests in 2025 took place against high youth unemployment, officially 37.7%, and failing public services.",
+     "Youth-led 'GenZ 212' protests began on 27 September 2025 in at least 11 cities, demanding better public health care and education and an end to corruption; the trigger was the death of eight women after childbirth at a public hospital in Agadir.",
      [
-      "wk_ma"
+      "hrw_ma",
+      "unav_ma"
      ]
     ]
    ],
@@ -548,7 +569,22 @@
      ]
     ]
    ],
-   "crossing": []
+   "crossing": [
+    [
+     "Moroccan authorities report stopping 73,640 irregular migration attempts in 2025 (another report of the same figures gives 73,740) and rescuing 13,595 people at sea. These are government figures and cannot be checked independently.",
+     [
+      "mwn_ma",
+      "an_ma",
+      "nova_ma"
+     ]
+    ],
+    [
+     "By late September 2025 the Western Mediterranean route had overtaken the Canary Islands route as the main way into Spain for the first time since 2020; Spain and Morocco stepped up joint patrols and round-the-clock surveillance.",
+     [
+      "mmc_q3"
+     ]
+    ]
+   ]
   },
   {
    "id": "TR",

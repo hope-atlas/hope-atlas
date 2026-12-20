@@ -125,6 +125,42 @@
    "IOM and UNHCR: Libya cannot be considered a safe place for disembarkation",
    "https://www.unhcr.org/uk/node/20609"
   ],
+  "iom_unhcr25": [
+   "IOM and UNHCR, Central Mediterranean sea movements: joint annual overview 2025",
+   "https://data.unhcr.org/en/documents/download/124566"
+  ],
+  "ap_data": [
+   "AP via Arab News, Mar 2026: authorities withholding information",
+   "https://www.arabnews.com/node/2636650/world"
+  ],
+  "mh_obs": [
+   "Mediterranean Hope, Migration Observatory",
+   "https://mediterraneanhope.com/en/migration-observatory"
+  ],
+  "ilpost_molo": [
+   "Il Post, Jan 2023: the Lampedusa pier",
+   "https://www.ilpost.it/2023/01/24/molo-lampedusa/"
+  ],
+  "epd_mh": [
+   "evangelisch.de (epd), Jul 2025",
+   "https://www.evangelisch.de/inhalte/245717/21-07-2025/das-menschliche-gesicht-europas-kirche-hilft-lampedusa-bootsfluechtlingen"
+  ],
+  "euaa_agia": [
+   "EUAA, visit to the Agia first reception centre, Crete",
+   "https://dip.euaa.europa.eu/node/13503"
+  ],
+  "unhcr_crete": [
+   "UNHCR Greece, 3 Dec 2026",
+   "https://www.unhcr.org/gr/en/node/1333"
+  ],
+  "gdp_crete": [
+   "Global Detention Project, 2025",
+   "https://www.globaldetentionproject.org/suspensions-to-asylum-applications-and-extending-detention-greeces-increasingly-hardline-approach-to-migration"
+  ],
+  "mit1530": [
+   "Italian Ministry of Infrastructure and Transport: 1530",
+   "https://www.mit.gov.it/index.php/come-fare-per/sicurezza/sicurezza-mare/1530-emergenza-mare"
+  ],
   "irc_it": [
    "IRC Italy protection monitoring, Apr–Jun 2025",
    "https://www.rescue.org/sites/default/files/2025-08/IRC%20Italy%20Protection%20Monitoring%20Report%20(April-June%202025).pdf"
@@ -165,7 +201,7 @@
    "actors": [
     {
      "name": "Italian Coast Guard and Guardia di Finanza",
-     "what": "Rescued most of the people who reached Italy by sea: 65% and 52% of arrivals in the months covered by borderline-europe's July and August 2026 reports.",
+     "what": "Emergency number at sea in Italy: 1530 (free, 24 hours). Rescued most of the people who reached Italy by sea: 65% and 52% of arrivals in the months covered by borderline-europe's July and August 2026 reports.",
      "src": [
       "bl_jun26",
       "bl_aug26"
@@ -230,6 +266,24 @@
      "src": [
       "ec_pact",
       "euaa_gr_pact"
+     ]
+    },
+    {
+     "name": "Mediterranean Hope and Forum Lampedusa Solidale (Lampedusa)",
+     "what": "Church and citizen volunteers who give the first welcome at the landing pier (a hot drink, food, a thermal blanket). Mediterranean Hope is the only group outside the authorities and international organisations allowed at landings; its observatory counted about 42,000 people landing at the pier in 2024, less than half the year before.",
+     "src": [
+      "mh_obs",
+      "ilpost_molo",
+      "epd_mh"
+     ]
+    },
+    {
+     "name": "Agia first reception site (Chania, Crete)",
+     "what": "A temporary site for registration and identification, meant to move people quickly to the mainland. Crete has no permanent reception centre; in December 2026 UNHCR called for more funding, staff and facilities as arrivals rose.",
+     "src": [
+      "euaa_agia",
+      "gdp_crete",
+      "unhcr_crete"
      ]
     },
     {
@@ -300,7 +354,31 @@
    "iom_ly24",
    "iom_ly25"
   ],
-  "note": "Dead and missing are computed by the atlas from IOM records on the Central Mediterranean route. Interceptions by Tunisia are not included."
+  "tunisia_returns": [
+   null,
+   37015,
+   12000
+  ],
+  "tunisia_more_than": [
+   false,
+   false,
+   true
+  ],
+  "tunisia_returns_src": [
+   "iom_unhcr25"
+  ],
+  "tunisia_gap_src": [
+   "ap_data",
+   "iom_unhcr25"
+  ],
+  "libya_conflict": "For 2025, the IOM–UNHCR joint overview gives 23,450 people disembarked in western Libya, against 27,116 in IOM's Libya updates.",
+  "libya_conflict_src": [
+   "iom_unhcr25",
+   "iom_ly25"
+  ],
+  "dead_check_src": [
+   "iom_unhcr25"
+  ]
  },
  "arrival": [
   {
@@ -364,6 +442,12 @@
      "Under the EU Pact from 12 June 2026, screening takes up to 7 days at the border and 3 days inland.",
      [
       "euaa_gr_pact"
+     ]
+    ],
+    [
+     "19,775 people reached Greece from Libya in 2025, against 4,895 in 2024.",
+     [
+      "iom_unhcr25"
      ]
     ]
    ],

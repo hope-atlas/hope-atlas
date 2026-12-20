@@ -35,6 +35,15 @@ S = {
  "ec_rr26": ["European Commission news, June 2026 (EUAA data for March 2026)","https://home-affairs.ec.europa.eu/news/euaa-publishes-latest-asylum-trends-eu-countries-2026-06-03_en"],
  "dl1": ["Italy, Decree-Law 1/2023 (consolidated text)","https://www.normattiva.it/eli/id/2023/01/02/23G00001/CONSOLIDATED/20230303"],
  "unhcr_libya": ["IOM and UNHCR: Libya cannot be considered a safe place for disembarkation","https://www.unhcr.org/uk/node/20609"],
+ "iom_unhcr25": ["IOM and UNHCR, Central Mediterranean sea movements: joint annual overview 2025","https://data.unhcr.org/en/documents/download/124566"],
+ "ap_data": ["AP via Arab News, Mar 2026: authorities withholding information","https://www.arabnews.com/node/2636650/world"],
+ "mh_obs": ["Mediterranean Hope, Migration Observatory","https://mediterraneanhope.com/en/migration-observatory"],
+ "ilpost_molo": ["Il Post, Jan 2023: the Lampedusa pier","https://www.ilpost.it/2023/01/24/molo-lampedusa/"],
+ "epd_mh": ["evangelisch.de (epd), Jul 2025","https://www.evangelisch.de/inhalte/245717/21-07-2025/das-menschliche-gesicht-europas-kirche-hilft-lampedusa-bootsfluechtlingen"],
+ "euaa_agia": ["EUAA, visit to the Agia first reception centre, Crete","https://dip.euaa.europa.eu/node/13503"],
+ "unhcr_crete": ["UNHCR Greece, 3 Dec 2026","https://www.unhcr.org/gr/en/node/1333"],
+ "gdp_crete": ["Global Detention Project, 2025","https://www.globaldetentionproject.org/suspensions-to-asylum-applications-and-extending-detention-greeces-increasingly-hardline-approach-to-migration"],
+ "mit1530": ["Italian Ministry of Infrastructure and Transport: 1530","https://www.mit.gov.it/index.php/come-fare-per/sicurezza/sicurezza-mare/1530-emergenza-mare"],
  "irc_it": ["IRC Italy protection monitoring, Apr–Jun 2025","https://www.rescue.org/sites/default/files/2025-08/IRC%20Italy%20Protection%20Monitoring%20Report%20(April-June%202025).pdf"],
 }
 A = lambda name, what, *src: {"name": name, "what": what, "src": list(src)}
@@ -45,7 +54,7 @@ stages = [
    A("NGOs in countries of origin", "Youth-employment and information projects, for example the BARA+ project in Côte d'Ivoire, funded by the Italian Interior Ministry.", "avsi"),
  ]},
  {"id": "sea", "name": "At sea", "actors": [
-   A("Italian Coast Guard and Guardia di Finanza", "Rescued most of the people who reached Italy by sea: 65% and 52% of arrivals in the months covered by borderline-europe's July and August 2026 reports.", "bl_jun26", "bl_aug26"),
+   A("Italian Coast Guard and Guardia di Finanza", "Emergency number at sea in Italy: 1530 (free, 24 hours). Rescued most of the people who reached Italy by sea: 65% and 52% of arrivals in the months covered by borderline-europe's July and August 2026 reports.", "bl_jun26", "bl_aug26"),
    A("NGO rescue ships, aircraft and hotlines", "Brought in about 11% of the people who disembarked in Italy in 2025. Under Italian rules since 2023, ships have been detained 36 times (around ten vessels, more than 800 days ashore in total); across the EU, 105 administrative or criminal proceedings have targeted civil rescue since 2017.", "aida_it_sea", "fra26"),
    A("Frontex (EU border agency)", "Aerial surveillance and some rescues: involved in rescuing 8% and 3% of arrivals in Italy in the same two months.", "bl_jun26", "bl_aug26"),
    A("Merchant ships", "Rescue when sent by a rescue centre or when passing, for example 97 people rescued by the Port Fukuoka in late 2025 (3 died).", "sw_fs"),
@@ -55,6 +64,8 @@ stages = [
  {"id": "arrival", "name": "At arrival", "actors": [
    A("Hotspots and first reception", "Italy runs 13 hotspots. The Lampedusa hotspot, managed by the Italian Red Cross since May 2023, has an official capacity of 389 places and is often over capacity.", "aida_it_upd", "aida_it_cond"),
    A("Screening under the EU Pact", "Since 12 June 2026 everyone arriving irregularly is registered and screened at the border; people unlikely to receive protection go through a border procedure.", "ec_pact", "euaa_gr_pact"),
+   A("Mediterranean Hope and Forum Lampedusa Solidale (Lampedusa)", "Church and citizen volunteers who give the first welcome at the landing pier (a hot drink, food, a thermal blanket). Mediterranean Hope is the only group outside the authorities and international organisations allowed at landings; its observatory counted about 42,000 people landing at the pier in 2024, less than half the year before.", "mh_obs", "ilpost_molo", "epd_mh"),
+   A("Agia first reception site (Chania, Crete)", "A temporary site for registration and identification, meant to move people quickly to the mainland. Crete has no permanent reception centre; in December 2026 UNHCR called for more funding, staff and facilities as arrivals rose.", "euaa_agia", "gdp_crete", "unhcr_crete"),
    A("UNHCR at landing", "Present at disembarkations to monitor registration, for example at every disembarkation in Malta in 2025.", "aida_mt"),
  ]},
  {"id": "after", "name": "After arrival: protection, reception, return", "actors": [
@@ -67,7 +78,11 @@ stages = [
 outcomes = {"years": [2023, 2024, 2025],
   "italy_arrivals": [157651, 66617, 66296], "italy_arrivals_src": ["aida_it_sea"],
   "libya_returns": [17190, 21762, 27116], "libya_returns_src": ["iom_ly24", "iom_ly25"],
-  "note": "Dead and missing are computed by the atlas from IOM records on the Central Mediterranean route. Interceptions by Tunisia are not included."}
+  "tunisia_returns": [None, 37015, 12000], "tunisia_more_than": [False, False, True], "tunisia_returns_src": ["iom_unhcr25"],
+  "tunisia_gap_src": ["ap_data", "iom_unhcr25"],
+  "libya_conflict": "For 2025, the IOM–UNHCR joint overview gives 23,450 people disembarked in western Libya, against 27,116 in IOM's Libya updates.",
+  "libya_conflict_src": ["iom_unhcr25", "iom_ly25"],
+  "dead_check_src": ["iom_unhcr25"]}
 P = lambda label, start, end, *src: {"label": label, "from": start, "to": end, "src": list(src)}
 arrival = [
  {"id": "IT", "name": "Italy", "procedures": [
@@ -79,7 +94,8 @@ arrival = [
    P("EU Pact on Migration and Asylum (Decree-Law 100/2026)", "2026-06-12", None, "loc_it")]},
  {"id": "GR", "name": "Greece", "procedures": [
    ["Arrivals on the islands go to reception and identification centres; on Crete there were no organised reception facilities in 2025 and people were placed in makeshift accommodation.", ["gcr"]],
-   ["Under the EU Pact from 12 June 2026, screening takes up to 7 days at the border and 3 days inland.", ["euaa_gr_pact"]]],
+   ["Under the EU Pact from 12 June 2026, screening takes up to 7 days at the border and 3 days inland.", ["euaa_gr_pact"]],
+   ["19,775 people reached Greece from Libya in 2025, against 4,895 in 2024.", ["iom_unhcr25"]]],
   "policies": [
    P("Asylum applications suspended for three months, as adopted, for people arriving by sea from North Africa (Law 5218/2025, art. 79); the Ombudsman questioned its legality", "2025-07-11", "2025-10-11", "euaa_gr_susp", "euaa_gr_omb"),
    P("EU Pact on Migration and Asylum", "2026-06-12", None, "euaa_gr_pact")]},

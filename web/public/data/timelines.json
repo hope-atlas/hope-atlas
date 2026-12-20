@@ -854,8 +854,12 @@
      "what": "Try to intercept, then return to port because of the sea state; the case is handled as a police operation, not a rescue.",
      "src": [
       [
-       "Wikipedia: 2023 Calabria migrant boat disaster",
-       "https://en.wikipedia.org/wiki/2023_Calabria_migrant_boat_disaster"
+       "Il Foglio, 2 Mar 2023",
+       "https://www.ilfoglio.it/cronaca/2023/03/02/news/la-strage-di-cutro-e-solo-lultimo-caso-in-cui-al-salvataggio-si-preferisce-lintervento-di-polizia--162346"
+      ],
+      [
+       "Il Post, 30 Jan 2026",
+       "https://www.ilpost.it/2026/01/30/inizia-processo-naufragio-cutro/"
       ],
       [
        "CN24TV, Dec 2026",
@@ -879,10 +883,25 @@
      ]
     },
     {
-     "when": "2026-01",
+     "when": "2024-12-10",
+     "who": "Crotone court",
+     "what": "Three people accused of steering or managing the boat are sentenced to 11 to 16 years; a fourth had received 20 years in February 2024.",
+     "src": [
+      [
+       "ANSA, 10 Dec 2024",
+       "https://ansa.it/english/news/general_news/2024/12/10/three-alleged-smugglers-convicted-over-cutro-shipwreck_2ff9fdcf-d02f-4f3e-a61f-4fc4778f33fd.html"
+      ]
+     ]
+    },
+    {
+     "when": "2026-01-30",
      "who": "Crotone court",
      "what": "Trial opens against six officers (four Guardia di Finanza, two Coast Guard) for negligent shipwreck and multiple manslaughter.",
      "src": [
+      [
+       "Al Jazeera, 30 Jan 2026",
+       "https://www.aljazeera.com/news/2026/1/30/italian-court-opens-trial-over-deadly-migrant-shipwreck"
+      ],
       [
        "Il Sole 24 Ore, Dec 2026",
        "https://ilsole24ore.com/art/migranti-mediterraneo-12-anni-oltre-35mila-vittime-AJbH1XqC"
@@ -944,8 +963,12 @@
      "value": "Guardia di Finanza patrol boats sent to intercept; no search and rescue operation launched before the wreck",
      "src": [
       [
-       "Wikipedia: 2023 Calabria migrant boat disaster",
-       "https://en.wikipedia.org/wiki/2023_Calabria_migrant_boat_disaster"
+       "Il Foglio, 2 Mar 2023",
+       "https://www.ilfoglio.it/cronaca/2023/03/02/news/la-strage-di-cutro-e-solo-lultimo-caso-in-cui-al-salvataggio-si-preferisce-lintervento-di-polizia--162346"
+      ],
+      [
+       "Il Post, 30 Jan 2026",
+       "https://www.ilpost.it/2026/01/30/inizia-processo-naufragio-cutro/"
       ],
       [
        "CN24TV, Dec 2026",
