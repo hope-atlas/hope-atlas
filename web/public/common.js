@@ -106,6 +106,43 @@
     return box;
   };
 
+  /* Ships near an incident (data/nearby_ships.json, from Global Fishing Watch): counts only.
+     Being nearby does not mean a ship saw the boat or received a call for help. */
+  H.TYPE_LBL = { fishing: 'ship_fishing', cargo: 'ship_cargo', tanker: 'ship_tanker', passenger: 'ship_passenger', other: 'ship_other' };
+  H.nearby = (n) => {
+    const box = document.createElement('details'); box.className = 'near';
+    if (!n) return box;
+    const sm = document.createElement('summary');
+    sm.textContent = H.t('near_h', { km: n.radius_km }) + ': ' + H.t('near_sum', { n: H.nf(n.ais_vessels), r: H.nf(n.radar_detections), d: H.nf(n.radar_not_broadcasting) });
+    box.append(sm);
+    const add = (txt) => { const d = document.createElement('div'); d.className = 'm'; d.textContent = txt; box.append(d); };
+    const list = (o, lbl) => Object.entries(o).map(([k, v]) => (lbl ? H.t(lbl[k] || 'ship_other') : (k === 'other' ? H.t('flag_other') : k)) + ' ' + H.nf(v)).join(', ');
+    if (Object.keys(n.by_type || {}).length) add(H.t('near_types') + ': ' + list(n.by_type, H.TYPE_LBL));
+    if (Object.keys(n.by_flag || {}).length) add(H.t('near_flags') + ': ' + list(n.by_flag));
+    if (n.ais_vessels && n.ais_vessels < 3) add(H.t('near_few'));
+    add(H.t('near_window', { a: H.date(n.window[0]), b: H.date(new Date(Date.parse(n.window[1]) - 864e5).toISOString().slice(0, 10)) }));
+    add(H.t('near_note'));
+    return box;
+  };
+  /* Alert and response timeline (data/timelines.json): every step with its source; gaps stay "unknown". */
+  H.timeline = (t) => {
+    const box = document.createElement('details'); box.className = 'tl';
+    if (!t) return box;
+    const sm = document.createElement('summary'); sm.textContent = H.t('tl_h'); box.append(sm);
+    const flag = (k, v, note) => { const d = document.createElement('div'); d.className = 'm';
+      d.textContent = H.t(k) + ': ' + H.t(v === true || v === 'yes' ? 'tl_yes' : v === false || v === 'no' ? 'tl_no' : 'tl_unknown') + (note ? ' · ' + note : ''); box.append(d); };
+    flag('tl_detected', t.detected_before_landing, t.detected_note);
+    flag('tl_alert', t.alert_to_authorities, t.alert_note);
+    const ol = document.createElement('ol'); ol.className = 'tl-steps';
+    (t.steps || []).forEach((s) => { const li = document.createElement('li'); if (s.when === 'unknown') li.className = 'unk';
+      const w = document.createElement('b'); w.textContent = s.when === 'unknown' ? H.t('tl_unknown') : s.when; li.append(w, ' ', (s.who && s.who !== 'unknown' ? s.who + ': ' : '') + s.what);
+      (s.src || []).forEach(([lbl, u]) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = lbl; li.append(' · ', a); });
+      ol.append(li); });
+    box.append(ol);
+    const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t('tl_note', { d: H.date(t.updated) }); box.append(n);
+    return box;
+  };
+
   /* [label](https://…) → link; everything else is text. Never uses innerHTML. */
   H.md = (el, text) => {
     el.replaceChildren();

@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "about": "Alert and response timelines for incidents, built only from public sources. Every step names its source; anything not established is 'unknown'. Checked by pipeline/check_timelines.py.",
+ "entries": [
+  {
+   "incident_id": "2026.MMP1564",
+   "title": "Cala Maluk, Lampedusa, 17–18 December 2026",
+   "detected_before_landing": false,
+   "detected_note": "Reported as not intercepted before it hit the rocks; the Agrigento prosecutor's inquiry is examining how.",
+   "alert_to_authorities": "unknown",
+   "alert_note": "Whether any distress call reached Alarm Phone or a rescue centre is part of the investigation.",
+   "updated": "2026-12-19",
+   "steps": [
+    {
+     "when": "2026-12-16 (dawn)",
+     "who": "People on board",
+     "what": "An eight-metre black rubber boat leaves Zuwara, Libya.",
+     "src": [
+      [
+       "La Sicilia, 19 Dec 2026",
+       "https://www.lasicilia.it/news/cronaca/3099398/naufragio-di-cala-maluk-i-cinque-nodi-dell-inchiesta-cosa-vuole-chiarire-la-procura-di-agrigento.html"
+      ],
+      [
+       "Voce di Popolo, 18 Dec 2026",
+       "https://www.vocedipopolo.it/2026/12/18/lampedusa-il-naufragio-a-pochi-metri-dalla-salvezza-morti-otto-donne-e-sette-bambini/"
+      ]
+     ]
+    },
+    {
+     "when": "unknown",
+     "who": "unknown",
+     "what": "Any sighting at sea, distress call or alert to a rescue centre: not established.",
+     "src": []
+    },
+    {
+     "when": "2026-12-17/18 (night)",
+     "who": "",
+     "what": "The boat hits the rocks at Cala Maluk, a few metres from shore, without having been intercepted. 32 adults survive.",
+     "src": [
+      [
+       "Sbircia la Notizia, 18 Dec 2026",
+       "https://www.sbircialanotizia.it/articoli/2026/12/18/naufragio-lampedusa-cala-maluk-15-morti-b9r4t/"
+      ],
+      [
+       "La Nazione Siciliana, 19 Dec 2026",
+       "https://lanazionesiciliana.eu/strage-a-lampedusa-17-vittime-tra-gli-scogli/"
+      ]
+     ]
+    },
+    {
+     "when": "2026-12-18",
+     "who": "Coast Guard, Guardia di Finanza, fire brigade",
+     "what": "Search and recovery around Cala Maluk and Cala Francese. Death toll reported as 15, later 17 to 18; reports differ.",
+     "src": [
+      [
+       "Tgcom24, 18 Dec 2026",
+       "https://www.tgcom24.mediaset.it/cronaca/naufragio-lampedusa-migranti_120255571-202602k.shtml"
+      ],
+      [
+       "La Milano, 19 Dec 2026",
+       "https://lamilano.it/agrigento/lampedusa-e-linosa/lampedusa-18-vittime-nel-naufragio-di-cala-maluk-altri-133-migranti-soccorsi-nella-notte/"
+      ]
+     ]
+    },
+    {
+     "when": "2026-12-18",
+     "who": "Agrigento prosecutor's office",
+     "what": "Inquiry opened for negligent shipwreck against persons unknown.",
+     "src": [
+      [
+       "Risoluto, 18 Dec 2026",
+       "https://risoluto.it/lampedusa/naufragio-di-lampedusa-la-procura-di-agrigento-apre-uninchiesta-per-naufragio-colposo"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

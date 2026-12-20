@@ -110,3 +110,11 @@ svg text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
 .lic-row { margin: .3rem 0; }
 .lic-show { font: inherit; font-size: .85em; padding: .15rem .5rem; cursor: pointer; }
 .lic-img { display: block; max-width: 100%; max-height: 260px; margin: .3rem 0; border-radius: 3px; }
+
+/* timeline and nearby ships in the incident card */
+.tl, .near { margin-top: .5rem; padding-top: .4rem; border-top: 1px solid var(--line, #ccc4); }
+.tl:not([open]):empty, .near:empty { display: none; }
+.tl summary, .near summary { cursor: pointer; font-weight: 600; font-size: .85em; }
+.tl-steps { margin: .3rem 0 .3rem 1.1rem; padding: 0; font-size: .85em; }
+.tl-steps li { margin: .2rem 0; }
+.tl-steps li.unk { opacity: .75; font-style: italic; }

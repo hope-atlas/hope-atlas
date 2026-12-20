@@ -17,12 +17,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas numpy copernicusmarine xarray
+      - run: pip install pandas numpy copernicusmarine xarray gfw-api-python-client
       - name: Weekly IOM update (stops if the change looks wrong)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/weekly_update.py web/public/data
       - name: Check the licensed-image register
         run: python pipeline/check_imagery.py web/public/data
+      - name: Check the alert-timeline register
+        run: python pipeline/check_timelines.py web/public/data
+      - name: Ships near incidents (weekly, Global Fishing Watch; counts only on the public site)
+        if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
+        env:
+          GFW_API_ACCESS_TOKEN: ${{ secrets.GFW_API_TOKEN }}
+        run: |
+          if [ -n "$GFW_API_ACCESS_TOKEN" ]; then python pipeline/nearby_ships.py web/public/data --max 150; else echo "no GFW token yet, skipped"; fi
       - name: Check incident source links (weekly)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/check_links.py web/public/data

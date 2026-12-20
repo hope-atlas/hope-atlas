@@ -68,6 +68,8 @@
     tt.classList.remove('pin');
     if (pin) {
       tt.append(H.sourceLinks(r, D.links));
+      tt.append(H.timeline(D.tl && D.tl[r.id]));
+      tt.append(H.nearby(D.near && D.near[r.id]));
       tt.append(H.satLinks(r));
       tt.append(H.imagery(D.img && D.img[r.id]));
       const id = document.createElement('div'); id.className = 'm'; id.textContent = H.t('rec_id', { id: r.id }) + ' · ';
@@ -517,6 +519,8 @@
     H.loadJSON('data/weather_summary.json').then((x) => { D.wx = x; chartWeather(); }).catch(() => {});
     H.loadJSON('data/law_actors.json').then((l) => { D.law = l; renderLaw(); }).catch(() => {});
     H.loadJSON('data/imagery.json').then((x) => { D.img = {}; (x.entries || []).forEach((e) => { (D.img[e.incident_id] = D.img[e.incident_id] || []).push(e); }); }).catch(() => {});
+    H.loadJSON('data/timelines.json').then((x) => { D.tl = {}; (x.entries || []).forEach((e) => { D.tl[e.incident_id] = e; }); }).catch(() => {});
+    H.loadJSON('data/nearby_ships.json').then((x) => { D.near = x.incidents || {}; }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }
