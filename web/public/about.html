@@ -32,6 +32,17 @@
 <h2>For rescuers: the responder console</h2>
 <p>A separate console offers sea-state forecasts, drift forecasts, hotspot maps and a shared case log. It is being tested with partner organisations and is not yet open for applications. You can <a href="demo/">try the demo</a>, which runs on invented data.</p>
 
+<h2 id="correct">Suggest a correction or add information</h2>
+<p>Families, survivors, organisations and journalists often know more than the records. Use this form to point out a mistake or a missing detail. It opens a message in your own mail program; nothing is sent or stored by this page. Please do not include personal details of living people unless they have agreed, and add a public source where you can.</p>
+<form id="correct" class="form">
+  <label>IOM record number, if known <input type="text" name="record" maxlength="40" placeholder="e.g. 2023.MMP0097"></label>
+  <label>You are (optional) <select name="who"><option value="">Prefer not to say</option><option>Family member or friend</option><option>Survivor</option><option>Rescue or humanitarian organisation</option><option>Journalist or researcher</option><option>Other</option></select></label>
+  <label>What is wrong or missing <textarea name="what" rows="5" maxlength="3000" required></textarea></label>
+  <label>Public source (link), if any <input type="url" name="source" maxlength="500" placeholder="https://"></label>
+  <button class="btn primary" type="submit">Prepare the message</button>
+  <p class="m" id="correct-out" aria-live="polite"></p>
+</form>
+
 <h2 id="contact">Contact</h2>
 <p>For partnerships, corrections, press or questions: <b>[contact e-mail]</b>.</p>
 <p><b>This is not an emergency line.</b> If people are in danger at sea, call the rescue services: see the "If you see a boat in distress" chapter on the <a href="./#ch-emergency">main page</a>.</p>
@@ -45,5 +56,7 @@
 </ul>
 </main>
 <footer class="foot">HOPE Atlas · Humanitarian Open Platform for Evidence on Mediterranean crossings</footer>
+<script src="site.js"></script>
+<script src="correct.js"></script>
 </body>
 </html>

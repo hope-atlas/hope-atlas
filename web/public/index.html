@@ -23,7 +23,7 @@
   <label class="langsel"><span data-i18n="language">Language</span>
     <select id="lang" aria-label="Language">
       <option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option>
-      <option value="es">Español</option><option value="el">Ελληνικά</option><option value="ar">العربية</option><option value="tr">Türkçe</option>
+      <option value="es">Español</option><option value="ar">العربية</option>
     </select>
   </label>
 </header>
@@ -211,6 +211,7 @@
   </div>
 </section>
 <section class="panel" id="tab-rescue" role="tabpanel" hidden>
+  <p class="review" data-i18n="rv_note"></p>
     <section class="sec card" id="ch-outcomes">
       <span class="tag" data-i18n="rs_tag"></span><h2 data-i18n="rs_out_h"></h2>
       <p data-i18n="rs_out_p"></p>
@@ -316,24 +317,27 @@
   </div>
 </section>
 <section class="panel" id="tab-responders" role="tabpanel" hidden>
+  <p class="review" data-i18n="rv_note"></p>
   <div class="flow">
     <section class="sec card" id="ch-riskmap">
-      <span class="tag" data-i18n="rk_tag"></span><h2 data-i18n="rk_h"></h2>
-      <p data-i18n="rk_p"></p>
+      <span class="tag" data-i18n="pt_tag"></span><h2 data-i18n="pt_h"></h2>
+      <p data-i18n="pt_p"></p>
+      <div class="chips" id="pt-mode" role="group">
+        <button class="chip" type="button" data-pt="same_month" aria-pressed="true" data-i18n="pt_same"></button>
+        <button class="chip" type="button" data-pt="last12" aria-pressed="false" data-i18n="pt_last12"></button>
+        <button class="chip" type="button" data-pt="trend" aria-pressed="false" data-i18n="pt_trend"></button>
+      </div>
       <div id="rk-map" class="mapfig"></div>
       <div class="legend" id="rk-leg"></div>
       <p class="m" id="rk-issued"></p>
-      <p class="note" data-i18n="rk_warn"></p>
+      <p class="note" data-i18n="pt_warn"></p>
     </section>
-    <section class="sec card" id="ch-risktest">
-      <h2 data-i18n="rt_h"></h2>
-      <p data-i18n="rt_p"></p>
-      <div class="tiles" id="rt-tiles"></div>
-      <div id="rt-chart" class="chart"></div>
-      <h3 data-i18n="rt_sig_h"></h3>
-      <p data-i18n="rt_sig_p"></p>
-      <div class="tblwrap"><table class="tbl" id="rt-table"></table></div>
-      <p class="m" data-i18n="rt_note"></p>
+    <section class="sec card" id="ch-events">
+      <h2 data-i18n="ev_h"></h2>
+      <p data-i18n="ev_p"></p>
+      <div id="ev-chart" class="chart"></div>
+      <div class="legend" data-legend></div>
+      <ol class="evlist" id="ev-list"></ol>
     </section>
     <section class="sec card" id="ch-riskports">
       <h2 data-i18n="rp_h"></h2>
@@ -358,6 +362,7 @@
 <footer class="foot"><span data-i18n="title"></span> · <span data-i18n="subtitle"></span> ·
   <a href="about.html" data-i18n="nav_about"></a> · <a href="methods.html" data-i18n="nav_methods"></a> · <a href="privacy.html" data-i18n="nav_privacy"></a> · <a href="demo/" data-i18n="demo_link"></a></footer>
 <script src="vendor/d3.min.js"></script>
+<script src="site.js"></script>
 <script src="common.js"></script>
 <script src="maps.js"></script>
 <script src="app.js"></script>

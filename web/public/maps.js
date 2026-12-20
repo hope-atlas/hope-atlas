@@ -160,49 +160,59 @@
   }
 
 
-  // ---------------------------------------------------------------- responders: risk outlook, its test, ports
-  const LV = ['very high', 'high', 'raised'], LVC = { 'very high': '#b2182b', high: '#ef8a62', raised: '#fddbc7' };
-  function riskMap(D) {
-    const box = $('#rk-map'), R = D.risk; if (!box || !R) return;
-    const m = mini(box, D, H.t('rk_h'), 0.55), d = R.cell_deg || 1;
-    const g = m.zg.append('g').selectAll('path').data(R.cells.filter((c) => c.level !== 'lower')).join('path')
+  // ---------------------------------------------------------------- responders: historical patterns, events, ports
+  let ptMode = 'same_month';
+  function patternMap(D) {
+    const box = $('#rk-map'), R = D.pat; if (!box || !R) return;
+    const d = R.cell_deg || 1, val = (c) => (ptMode === 'trend' ? c.last12 - c.prev_avg12 : c[ptMode]);
+    const rows = R.cells.filter((c) => (ptMode === 'trend' ? c.last12 > 0 || c.prev_avg12 > 0 : val(c) > 0));
+    const m = mini(box, D, H.t('pt_h'), 0.55);
+    const max = d3.max(rows, (c) => Math.abs(val(c))) || 1;
+    const col = ptMode === 'trend' ? d3.scaleDiverging(d3.interpolateRdBu).domain([max, 0, -max]) : d3.scaleSequentialLog(d3.interpolateYlOrRd).domain([1, max]);
+    const g = m.zg.append('g').selectAll('path').data(rows).join('path')
       .attr('d', (c) => { const p = [[c.lon, c.lat], [c.lon + d, c.lat], [c.lon + d, c.lat + d], [c.lon, c.lat + d]].map((q) => m.proj(q)); return 'M' + p.join('L') + 'Z'; })
-      .style('fill', (c) => LVC[c.level]).style('fill-opacity', 0.85).style('stroke', 'var(--bg)').style('stroke-width', 0.6);
-    hover(box, g, (c) => [H.t('rk_lv_' + c.level.replace(' ', '_')), H.t('rk_why', { w: H.t('rk_w_' + c.why.replace(/ /g, '_')) }), c.port ? H.t('rk_port', { p: c.port, k: H.nf(c.port_km) }) : '']);
-    $('#rk-leg').replaceChildren(...LV.map((k) => { const s = document.createElement('span'), i = document.createElement('i'); i.className = 'sw'; i.style.background = LVC[k]; s.append(i, H.t('rk_lv_' + k.replace(' ', '_'))); return s; }));
-    $('#rk-issued').textContent = H.t('rk_issued', { m: R.month, t: R.issued });
-    const top = R.cells.filter((c) => c.level === 'very high');
-    H.dataTable($('#rk-leg'), H.t('rk_h'), [H.t('mp_cell'), H.t('rk_level'), H.t('rk_driver'), H.t('rp_port')],
-      top.map((c) => [`${c.lat}–${c.lat + d}°N ${c.lon}–${c.lon + d}°E`, H.t('rk_lv_very_high'), H.t('rk_w_' + c.why.replace(/ /g, '_')), c.port ? `${c.port}, ${H.nf(c.port_km)} km` : '–']));
+      .style('fill', (c) => col(ptMode === 'trend' ? val(c) : Math.max(1, val(c)))).style('fill-opacity', 0.88).style('stroke', 'var(--bg)').style('stroke-width', 0.6);
+    hover(box, g, (c) => [`${c.lat}–${c.lat + d}°N, ${c.lon}–${c.lon + d}°E`,
+      H.t('pt_tip_same', { v: H.nf(c.same_month), n: c.same_month_incidents, m: H.month(R.month, 'long'), y: R.years }),
+      H.t('pt_tip_12', { v: H.nf(c.last12), p: H.nf1(c.prev_avg12) }), H.t('rk_port', { p: c.port, k: H.nf(c.port_km) })]);
+    if (ptMode === 'trend') legendRamp(m, d3.scaleDiverging(d3.interpolateRdBu).domain([1, 0, -1]), [-1, 0, 1], (t) => (t < 0 ? H.t('pt_less') : t > 0 ? H.t('pt_more') : '='), H.t('pt_trend'));
+    else legendRamp(m, d3.scaleSequential(d3.interpolateYlOrRd).domain([0, 1]), [0, 1], (t) => (t ? H.nf(max) : '1'), H.t('dead_missing'));
+    document.querySelectorAll('#pt-mode [data-pt]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.pt === ptMode)); b.onclick = () => { ptMode = b.dataset.pt; patternMap(D); }; });
+    $('#rk-issued').textContent = H.t('pt_issued', { m: H.month(R.month, 'long'), y: R.years, d: R.data_to });
+    const top = R.cells.slice().sort((a, b) => b.same_month - a.same_month).slice(0, 15);
+    H.dataTable(box, H.t('pt_h'), [H.t('mp_cell'), H.t('pt_same'), H.t('pt_last12'), H.t('pt_prev'), H.t('rp_port')],
+      top.map((c) => [`${c.lat}°N ${c.lon}°E`, H.nf(c.same_month), H.nf(c.last12), H.nf1(c.prev_avg12), `${c.port}, ${H.nf(c.port_km)} km`]));
   }
-  function riskTest(D) {
-    const T = D.risk && D.risk.test, X = D.riskTests; if (!T || !$('#rt-tiles')) return;
-    const tile = (v, k) => { const d = document.createElement('div'), a = document.createElement('div'), b = document.createElement('div'); a.className = 'v'; a.textContent = v; b.className = 'l'; b.textContent = k; d.append(a, b); return d; };
-    $('#rt-tiles').className = 'sel card'; $('#rt-tiles').replaceChildren(tile(H.pct(T.top10_deaths), H.t('rt_t_top')), tile(H.pct(T.reference.top10_deaths), H.t('rt_t_ref')), tile(T.auc.toFixed(2), H.t('rt_t_auc')), tile(H.nf(T.pos_test), H.t('rt_t_n')));
-    // month by month: share of deadly incidents that fell in that month's top-10% cells
-    const el = $('#rt-chart'); el.replaceChildren();
-    const W = Math.max(300, el.clientWidth - 2), Hh = 220, mg = { t: 12, r: 10, b: 26, l: 40 }, rows = T.monthly.filter((r) => r.n > 0);
-    const svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('role', 'img').attr('aria-label', H.t('rt_chart'));
-    const x = d3.scaleBand().domain(rows.map((r) => r.m)).range([mg.l, W - mg.r]).padding(0.15), y = d3.scaleLinear().domain([0, 1]).range([Hh - mg.b, mg.t]);
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => H.pct(v)));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - mg.b})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.m).filter((m) => m.endsWith('-01'))).tickFormat((m) => m.slice(0, 4)));
-    const tt = H.tip(el);
-    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.m)).attr('width', x.bandwidth()).attr('y', (r) => y(r.hit / r.n)).attr('height', (r) => y(0) - y(r.hit / r.n)).style('fill', 'var(--accent)')
-      .on('pointerenter pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, r.m).style.fontWeight = '600'; H.line(tt, H.t('rt_tip', { h: r.hit, n: r.n }), 'm'); H.place(el, tt, px, py); }).on('pointerleave', () => { tt.hidden = true; });
-    svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(0.1)).attr('y2', y(0.1)).style('stroke', 'var(--fg)').style('stroke-dasharray', '4 3');
-    svg.append('text').attr('x', mg.l + 6).attr('y', y(0.1) - 5).attr('text-anchor', 'start').style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', 3).style('font-size', '11px').style('fill', 'var(--muted)').text(H.t('rt_chance'));
-    H.dataTable(el, H.t('rt_chart'), ['', H.t('rt_col_n'), H.t('rt_col_hit')], rows.map((r) => [r.m, String(r.n), String(r.hit)]));
-    if (X) {
-      const t = $('#rt-table'), th = t.createTHead(); t.replaceChildren(); const hr = t.createTHead().insertRow();
-      [H.t('rt_th_sig'), H.t('rt_th_model'), 'AUC', 'Brier', H.t('rt_th_top')].forEach((s) => { const c = document.createElement('th'); c.textContent = s; hr.append(c); });
-      const tb = t.createTBody(); X.rows.forEach((r) => { const tr = tb.insertRow(); [r.signals, r.model, r.AUC.toFixed(3), r.Brier.toFixed(4), H.pct(r.top10)].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i > 1) c.className = 'n'; }); });
-    }
+  function events(D) {
+    const el = $('#ev-chart'), R = D.pat; if (!el || !R) return; el.replaceChildren();
+    const ms = d3.timeMonths(new Date(Date.UTC(2014, 0, 1)), new Date(d3.max(D.inc, (x) => x.date) + 'T00:00:00Z'));
+    const key = (dt) => dt.toISOString().slice(0, 7);
+    const by = d3.rollup(D.inc, (v) => d3.sum(v, (x) => x.total), (x) => x.route, (x) => x.date.slice(0, 7));
+    const W = Math.max(300, el.clientWidth - 2), Hh = 260, mg = { t: 24, r: 10, b: 26, l: 44 };
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('role', 'img').attr('aria-label', H.t('ev_h'));
+    const x = d3.scaleUtc().domain(d3.extent(ms)).range([mg.l, W - mg.r]);
+    const ser = H.ROUTES.map((r) => ({ r, pts: ms.map((t) => ({ t, v: (by.get(r) && by.get(r).get(key(t))) || 0 })) }));
+    // three-month moving average, so the line shows the trend rather than single wrecks
+    ser.forEach((s) => { s.sm = s.pts.map((p, i) => ({ t: p.t, v: d3.mean(s.pts.slice(Math.max(0, i - 2), i + 1), (q) => q.v) })); });
+    const y = d3.scaleLinear().domain([0, d3.max(ser.flatMap((s) => s.sm), (p) => p.v)]).nice().range([Hh - mg.b, mg.t]);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => H.nf(v)));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - mg.b})`).call(d3.axisBottom(x).ticks(W > 600 ? d3.utcYear.every(1) : d3.utcYear.every(2)).tickFormat(d3.utcFormat('%Y')));
+    ser.forEach((s) => svg.append('path').datum(s.sm).attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v))).style('fill', 'none').style('stroke', H.col(s.r)).style('stroke-width', 1.8));
+    const list = $('#ev-list'); list.replaceChildren();
+    R.events.forEach((e, i) => {
+      const t = new Date(e.date + 'T00:00:00Z'), xx = x(t);
+      svg.append('line').attr('x1', xx).attr('x2', xx).attr('y1', mg.t - 6).attr('y2', Hh - mg.b).style('stroke', e.route === 'all' ? 'var(--fg)' : H.col(e.route)).style('stroke-dasharray', '3 3');
+      svg.append('text').attr('x', xx).attr('y', mg.t - 9).attr('text-anchor', 'middle').style('font-size', '11px').style('font-weight', 600).style('fill', 'var(--fg)').text(String(i + 1));
+      const li = document.createElement('li'); li.append(`${H.date(e.date)} · ${e.route === 'all' ? H.t('ev_all') : H.t(e.route)}: ${e.label} `);
+      const a = document.createElement('a'); a.href = e.src[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.src[0]; li.append('(', a, ')'); list.append(li);
+    });
+    H.dataTable(el, H.t('ev_h'), ['', ...H.ROUTES.map((r) => H.t(r))], d3.range(2014, ms[ms.length - 1].getUTCFullYear() + 1).map((yy) => [String(yy), ...H.ROUTES.map((r) => H.nf(d3.sum(D.inc.filter((q) => q.route === r && q.year === yy), (q) => q.total)))]));
   }
-  function riskPorts(D) {
-    const t = $('#rp-table'), R = D.risk; if (!t || !R) return; t.replaceChildren();
-    const rows = d3.rollups(R.cells.filter((c) => c.port), (v) => ({ n: v.length, far: d3.max(v, (c) => c.port_km), near: d3.min(v, (c) => c.port_km), vh: v.filter((c) => c.level === 'very high').length }), (c) => c.port).sort((a, b) => b[1].n - a[1].n);
-    const hr = t.createTHead().insertRow(); [H.t('rp_port'), H.t('rp_cells'), H.t('rp_vh'), H.t('rp_range')].forEach((s) => { const c = document.createElement('th'); c.textContent = s; hr.append(c); });
-    const tb = t.createTBody(); rows.forEach(([p, o]) => { const tr = tb.insertRow(); [p, String(o.n), String(o.vh), `${H.nf(o.near)}–${H.nf(o.far)} km`].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i) c.className = 'n'; }); });
+  function patternPorts(D) {
+    const t = $('#rp-table'), R = D.pat; if (!t || !R) return; t.replaceChildren();
+    const rows = d3.rollups(R.cells.filter((c) => c.last12 > 0), (v) => ({ n: v.length, v: d3.sum(v, (c) => c.last12), far: d3.max(v, (c) => c.port_km), near: d3.min(v, (c) => c.port_km) }), (c) => c.port).sort((a, b) => b[1].v - a[1].v);
+    const hr = t.createTHead().insertRow(); [H.t('rp_port'), H.t('rp_cells'), H.t('pt_last12'), H.t('rp_range')].forEach((s) => { const c = document.createElement('th'); c.textContent = s; hr.append(c); });
+    const tb = t.createTBody(); rows.forEach(([p, o]) => { const tr = tb.insertRow(); [p, String(o.n), H.nf(o.v), `${H.nf(o.near)}–${H.nf(o.far)} km`].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i) c.className = 'n'; }); });
   }
 
   // a small colour key drawn in the corner of a map
@@ -221,7 +231,7 @@
       if (!D || !D.inc || !D.land) return;
       if (tab === 'analysis') { years(D); seasons(D); neverFound(D); quality(D); }
       if (tab === 'routes') { flows(D); drift(D); }
-      if (tab === 'responders') { riskMap(D); riskTest(D); riskPorts(D); }
+      if (tab === 'responders') { patternMap(D); events(D); patternPorts(D); }
     },
   };
 })();

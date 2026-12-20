@@ -2,7 +2,7 @@
 (function () {
   const H = (window.H = {});
   H.ROUTES = ['Central', 'Eastern', 'Western'];
-  H.LANGS = ['en', 'it', 'fr', 'es', 'el', 'ar', 'tr'];
+  H.LANGS = ['en', 'it', 'fr', 'es', 'ar'];
   H.dict = {}; H.en = {}; H.lang = 'en'; H.vars = {};
   H.base = document.currentScript ? new URL('.', document.currentScript.src).href : './';
 
@@ -84,13 +84,11 @@
       const cap = document.createElement('div'); cap.className = 'm';
       cap.textContent = [e.provider, e.sensor, e.captured_utc && H.date(e.captured_utc.slice(0, 10)) + ' ' + e.captured_utc.slice(11, 16) + ' UTC', e.resolution_m && e.resolution_m + ' m'].filter(Boolean).join(' · ');
       row.append(cap);
-      const showable = e.public_display === true && e.people_identifiable === false && /^data\/imagery\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(e.file || '');
+      // licensed images are never stored here: they open at the provider's own page, with a warning first
+      const showable = e.public_display === true && e.people_identifiable === false && /^https:\/\//.test(e.link || '');
       if (showable) {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'lic-show'; b.textContent = H.t('lic_show');
-        b.addEventListener('click', (ev) => { ev.stopPropagation();
-          const img = document.createElement('img'); img.src = e.file; img.alt = e.alt || H.t('lic_alt'); img.loading = 'lazy'; img.className = 'lic-img';
-          b.replaceWith(img); });
-        row.append(b);
+        const a = document.createElement('a'); a.href = e.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'lic-show'; a.textContent = H.t('lic_show');
+        row.append(a);
         const w = document.createElement('div'); w.className = 'm'; w.textContent = H.t('lic_warn'); row.append(w);
       } else {
         const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t(e.public_display === true ? 'lic_hidden_people' : 'lic_hidden_licence'); row.append(n);
@@ -99,7 +97,6 @@
       c.append((e.credit || e.provider || '') + ' · ');
       if (e.licence_url) { const a = document.createElement('a'); a.href = e.licence_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.licence || H.t('lic_terms'); c.append(a); }
       else c.append(e.licence || '');
-      if (e.link) { const a = document.createElement('a'); a.href = e.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t('lic_link'); c.append(' · ', a); }
       row.append(c);
       if (e.note) { const n = document.createElement('div'); n.className = 'm'; n.textContent = e.note; row.append(n); }
       box.append(row);
@@ -182,7 +179,7 @@
       box.append(ul);
     });
     const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t('dos_note'); box.append(n);
-    const a = document.createElement('a'); a.href = 'mailto:[contact e-mail]?subject=' + encodeURIComponent('Information on incident ' + r.id); a.textContent = H.t('dos_add'); box.append(a);
+    const a = document.createElement('a'); a.href = (window.HOPE_SITE && window.HOPE_SITE.contact) ? 'mailto:' + window.HOPE_SITE.contact + '?subject=' + encodeURIComponent('Information on incident ' + r.id) : 'about.html#correct'; a.textContent = H.t('dos_add'); box.append(a);
     return box;
   };
 
@@ -220,9 +217,10 @@
     });
   };
 
-  /* Satellite crop viewer: the free image around an incident, with a boat symbol at the recorded position,
-     the boat at its true size, the uncertainty boundary and a scale bar. A switch hides the overlay so the
-     bare image can be studied. Images are stored on this site (data/sat), never hot-linked. */
+  /* Satellite viewer: the free image around an incident, shown straight from the open archive's image
+     service (nothing is stored on this site), with an outline at the recorded position, the boat at its
+     true size, the uncertainty boundary and a scale bar. A switch hides the overlay. Only views in which
+     something is visible (a coastline, or bright points that may be vessels) are listed. */
   H.BOATS = {   // symbol paths drawn in a 40×20 box, and an assumed typical length for the true-size outline
     rubber: { L: 11, d: 'M4,10 C4,4 10,3 20,3 L33,3 C37,3 38,6 38,10 C38,14 37,17 33,17 L20,17 C10,17 4,16 4,10Z M9,10 C9,7 13,6 20,6 L32,6 C34,6 35,8 35,10 C35,12 34,14 32,14 L20,14 C13,14 9,13 9,10Z' },
     wooden: { L: 18, d: 'M2,10 L10,4 L36,4 L39,10 L36,16 L10,16Z M18,7 L28,7 L28,13 L18,13Z' },
@@ -243,14 +241,18 @@
     const draw = () => {
       const e = list[cur]; stage.replaceChildren();
       tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
-      const img = document.createElement('img'); img.src = e.file; img.alt = H.t(e.kind === 's1' ? 'sv_alt_s1' : 'sv_alt_s2'); img.loading = 'lazy';
+      const img = document.createElement('img'); img.src = e.url; img.referrerPolicy = 'no-referrer';
+      const failed = () => { if (img.isConnected && (!img.complete || !img.naturalWidth)) stage.replaceChildren(H.line(document.createElement('div'), H.t('sv_failed'), 'm')); };
+      img.addEventListener('error', () => { img.isConnected && stage.replaceChildren(H.line(document.createElement('div'), H.t('sv_failed'), 'm')); });
+      // the archive renders the view on request; give up after 30 s, once the picture has been asked for
+      new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); setTimeout(failed, 30000); } }).observe(stage); img.alt = H.t(e.kind === 's1' ? 'sv_alt_s1' : 'sv_alt_s2'); img.loading = 'lazy';
       const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'satv-over'); svg.setAttribute('aria-hidden', 'true');
       stage.append(img, svg);
       const place = () => {
         const W = img.clientWidth, Hh = img.clientHeight; if (!W) return;
         svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.replaceChildren();
         const [w, s, ea, n] = e.bounds, x = ((e.centre[0] - w) / (ea - w)) * W, y = ((n - e.centre[1]) / (n - s)) * Hh;
-        const mPerPx = (e.pixel_m * img.naturalWidth) / W;   // metres per screen pixel
+        const mPerPx = ((e.bounds[2] - e.bounds[0]) * 111320 * Math.cos((e.centre[1] * Math.PI) / 180)) / W;   // metres per screen pixel
         const mk = (tag, at) => { const el = document.createElementNS(ns, tag); Object.entries(at).forEach(([k, v]) => el.setAttribute(k, v)); svg.append(el); return el; };
         if (!cb.checked) return;
         const rpx = (e.radius_km * 1000) / mPerPx;
@@ -271,8 +273,10 @@
         H.t(e.kind === 's1' ? 'sv_cap_s1' : e.kind === 's2' ? 'sv_cap_s2' : 'sv_cap_lic', { t: H.date(e.captured_utc.slice(0, 10)) + ' ' + e.captured_utc.slice(11, 16) + ' UTC', px: H.nf(e.pixel_m) }),
         ' ', (() => { if (!incDate) return ''; const dd = Math.round((Date.parse(e.captured_utc.slice(0, 10)) - Date.parse(incDate)) / 864e5);
           return dd === 0 ? H.t('sv_same_day') : H.t(dd < 0 ? 'sv_before' : 'sv_after', { n: Math.abs(dd) }); })(),
+        ' ', H.t('sv_seen', { s: (e.visible || []).map((v) => (v === 'coast' ? H.t('sv_coast') : H.t('sv_points', { n: v.split(':')[1] }))).join('; ') }),
         ' ', H.t('sv_cap_boat', { b: H.t('sv_b_' + (e.boat || 'unknown')), L }), ' ', H.t('sv_cap_unc'), ' · ');
-      const a = document.createElement('a'); a.href = e.licence[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.licence[0]; cap.append(a, ' · ' + e.scene);
+      const a = document.createElement('a'); a.href = e.licence[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.licence[0]; const v = document.createElement('a'); v.href = e.viewer; v.target = '_blank'; v.rel = 'noopener noreferrer'; v.textContent = H.t('sv_archive');
+      cap.append(a, ' · ', v, ' · ' + e.scene);
     };
     list.forEach((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = H.t(e.kind === 's1' ? 'sat_s1' : e.kind === 's2' ? 'sat_s2' : 'lic_h'); b.addEventListener('click', () => { cur = i; draw(); }); tabs.append(b); });
     cb.addEventListener('change', () => stage.querySelector('img') && stage.querySelector('img').dispatchEvent(new Event('load')));

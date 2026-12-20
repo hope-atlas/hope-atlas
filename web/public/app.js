@@ -613,7 +613,7 @@
     H.loadJSON('data/countries.json').then((x) => { D.countries = x; renderPeople(); }).catch(() => {});
     H.loadJSON('data/source_status.json').then((x) => { D.srcSt = x; H.markDown(document.body, x); }).catch(() => {});
     H.loadJSON('data/response.json').then((x) => { D.resp = x; renderRescue(); }).catch(() => {});
-    Promise.all([H.loadJSON('data/risk_outlook.json').catch(() => null), H.loadJSON('data/risk_tests.json').catch(() => null)]).then(([r, t]) => { D.risk = r; D.riskTests = t; window.HM && HM.render(D, 'responders'); });
+    H.loadJSON('data/patterns.json').then((x) => { D.pat = x; window.HM && HM.render(D, 'responders'); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }

@@ -1,12 +1,18 @@
-"""Free satellite crops around incidents, for the incident-page image viewer.
+"""Free satellite views around incidents, for the incident-page image viewer.
+
+Nothing is stored: the site shows each view straight from the open archive's own image service
+(Planetary Computer data API), and this script only records which scene and area to ask for, and
+whether anything can be seen in it. A view is listed only when something is visible: a coastline, or
+bright points on the water that may be vessels. Open sea with nothing in it is skipped.
 
 Searches the open Sentinel archives of Microsoft's Planetary Computer (anonymous access token, no account):
   - Sentinel-2 L2A true colour (10 m), from 2016,
   - Sentinel-1 GRD radar (10 m, VV), from 2014, through Microsoft's Planetary Computer (anonymous
     access token, no account): radar works through cloud and at night.
 For each incident it takes the pass closest to the incident date within a window (3 days before to
-1 day after), crops a square around the recorded position, and saves a small JPEG plus an entry in
-web/public/data/satcrops.json with the scene id, capture time, pixel size, bounds and licence.
+1 day after), reads a square around the recorded position into memory to check what is visible, and
+writes an entry in web/public/data/satcrops.json with the scene id, capture time, pixel size, bounds,
+the image-service address and what can be seen. The pixels are then discarded.
 
 Each entry also carries the uncertainty radius of the recorded position (see radius_km) and the boat
 type when a record states it, so the viewer can draw the boat symbol and the uncertainty boundary.
@@ -26,6 +32,7 @@ INDEX = os.path.join(DATA, 'satcrops.json')
 STAC = 'https://earth-search.aws.element84.com/v1/search'
 PC_STAC = 'https://planetarycomputer.microsoft.com/api/stac/v1/search'
 PC_TOKEN = 'https://planetarycomputer.microsoft.com/api/sas/v1/token/'
+PC_RENDER = 'https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/'
 LICENCE = ['Contains modified Copernicus Sentinel data, free and open',
            'https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice']
 MAX_PX = 900          # longest side of a saved crop
@@ -120,6 +127,47 @@ def crop(href, lon, lat, half_km):
             return arr, bounds, (r_ - l) / shape[2], (win.width * win.height) / full
 
 
+
+def visible(arr, kind):
+    """What can be seen in the crop: a coastline, and bright points on the water that may be vessels.
+    Returns (things, cloud_share) or (None, cloud_share) when nothing is visible."""
+    from scipy import ndimage
+    if kind == 's2':
+        rgb = np.stack(arr[:3], -1).astype('float32'); valid = rgb.sum(-1) > 0
+        if valid.mean() < 0.3:
+            return None, 1.0
+        bright = rgb.min(-1)
+        cloud = (bright > 170) & valid                       # white in all three bands
+        land = (rgb[..., 0] > rgb[..., 2] + 8) & ~cloud & valid  # redder than the sea
+        sea = valid & ~cloud & ~land
+    else:
+        v = arr[0].astype('float32'); valid = v > 0
+        if valid.mean() < 0.3:
+            return None, 0.0
+        db = 10 * np.log10(np.maximum(v, 1)); cloud = np.zeros_like(valid)
+        smooth = ndimage.uniform_filter(db, 15)
+        land = (smooth > np.percentile(db[valid], 50) + 6) & valid
+        sea = valid & ~land; bright = db
+    things = []
+    lshare = land.sum() / valid.sum()
+    if 0.03 < lshare < 0.97:
+        things.append('coast')
+    if sea.sum() > 1000:
+        ref = bright[sea]; thr = np.median(ref) + 8 * (np.percentile(ref, 75) - np.percentile(ref, 25) + 1e-3)
+        pts = (bright > thr) & sea
+        if kind == 's2':
+            pts &= ~ndimage.binary_dilation(cloud, iterations=4)   # not cloud edges
+        lab, n = ndimage.label(pts)
+        if n:
+            sizes = ndimage.sum(pts, lab, range(1, n + 1))
+            k = int(((sizes >= 1) & (sizes <= 60)).sum())        # small, compact: ship-sized at 10-60 m
+            if 0 < k <= 40:
+                things.append(f'points:{k}')
+    cshare = float(cloud.sum() / valid.sum())
+    if kind == 's2' and cshare > 0.7:
+        return None, cshare
+    return (things or None), cshare
+
 def to_jpeg(arr, kind):
     if kind == 's2':
         rgb = np.stack(arr[:3], -1).astype('float32')
@@ -183,16 +231,19 @@ def make(r, tl, kind):
     if not best:
         return None
     _, f, arr, bounds, px, cover = best
-    jpg = to_jpeg(arr, kind)
-    if not jpg:
-        return None
-    name = f"{r['id'].replace('.', '_')}_{kind}.jpg"
-    with open(os.path.join(OUT_DIR, name), 'wb') as fh:
-        fh.write(jpg)
+    things, cloud = visible(arr, kind)
+    if not things:
+        return {'incident_id': r['id'], 'kind': kind, 'skip': 'nothing visible', 'scene': f['id']}
     p = f['properties']
-    return {'incident_id': r['id'], 'kind': kind, 'file': 'data/sat/' + name, 'scene': f['id'],
-            'captured_utc': p['datetime'][:19] + 'Z', 'cloud_pct': p.get('eo:cloud_cover'),
-            'pixel_m': round(px, 1), 'bounds': [round(b, 5) for b in bounds], 'centre': [r['lon'], r['lat']],
+    coll = 'sentinel-2-l2a' if kind == 's2' else 'sentinel-1-grd'
+    q = (f'collection={coll}&item={f["id"]}&assets=visual&format=png&max_size=900' if kind == 's2'
+         else f'collection={coll}&item={f["id"]}&assets=vv&rescale=0,600&format=png&max_size=900')
+    b = [round(x, 5) for x in bounds]
+    return {'incident_id': r['id'], 'kind': kind, 'scene': f['id'],
+            'url': f'{PC_RENDER}{b[0]},{b[1]},{b[2]},{b[3]}.png?{q}',
+            'viewer': f'https://planetarycomputer.microsoft.com/api/data/v1/item/map?collection={coll}&item={f["id"]}',
+            'captured_utc': p['datetime'][:19] + 'Z', 'cloud_pct': round(100 * cloud), 'visible': things,
+            'pixel_m': round(px, 1), 'bounds': b, 'centre': [r['lon'], r['lat']],
             'radius_km': radius_km(r), 'boat': boat_type(r, tl), 'licence': LICENCE}
 
 
@@ -208,9 +259,8 @@ def main():
     if a.top:
         ok = [r for r in rows.values() if r['lat'] is not None and not r['coord_flag'] and r['date'] >= '2016-01-01']
         want += [r['id'] for r in sorted(ok, key=lambda r: -r['total'])[:a.top]]
-    os.makedirs(OUT_DIR, exist_ok=True)
     idx = json.load(open(INDEX)) if os.path.exists(INDEX) else {'about': __doc__.split('\n\n')[0], 'entries': []}
-    have = {(e['incident_id'], e['kind']) for e in idx['entries']}
+    have = {(e['incident_id'], e['kind']) for e in idx['entries'] + idx.get('skipped', [])}
     done = 0
     for i in dict.fromkeys(want):
         r = rows.get(i)
@@ -220,9 +270,9 @@ def main():
             if (i, kind) in have or (kind == 's2' and r['date'] < '2016-01-01') or done >= a.max:
                 continue
             e = make(r, tls.get(i), kind); done += 1
-            print(i, kind, 'ok' if e else 'no usable image')
-            if e:
-                idx['entries'].append(e)
+            print(i, kind, 'no image' if not e else e.get('skip') or ('visible: ' + ', '.join(e['visible'])))
+            if e:   # skipped scenes are remembered so they are not checked again every week
+                (idx.setdefault('skipped', []) if e.get('skip') else idx['entries']).append(e)
     idx['updated'] = dt.date.today().isoformat()
     json.dump(idx, open(INDEX, 'w'), indent=1)
 

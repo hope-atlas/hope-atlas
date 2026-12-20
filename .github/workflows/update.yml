@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas numpy scikit-learn rasterio pillow copernicusmarine xarray gfw-api-python-client
+      - run: pip install pandas numpy scipy rasterio pillow copernicusmarine xarray gfw-api-python-client
       - name: Weekly IOM update (stops if the change looks wrong)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/weekly_update.py web/public/data
@@ -56,8 +56,8 @@ jobs:
             python pipeline/forecast.py "$RUNNER_TEMP/private" web/public/data
           fi
           rm -rf "$RUNNER_TEMP/private"
-      - name: Risk outlook for this month (public 1° levels; the 0.5° grid is built on the console server)
-        run: python pipeline/risk.py $([ "$(date -u +%u)" = "2" ] && echo --evaluate)
+      - name: Historical patterns for this calendar month (public 1° cells; the 0.5° grid is built on the console server)
+        run: python pipeline/patterns.py
       - name: Free satellite crops for new detailed and deadliest incidents (weekly)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/sat_crops.py --top 30 --max 40

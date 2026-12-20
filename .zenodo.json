@@ -1,0 +1,12 @@
+{
+  "title": "HOPE Atlas: Humanitarian Open Platform for Evidence on Mediterranean crossings",
+  "upload_type": "dataset",
+  "description": "An open, non-commercial atlas of recorded migrant deaths in the Mediterranean since 2014, built on the IOM Missing Migrants Project records: corridors, hotspots, seasons, data-quality checks, weather and sea conditions, routes, the law of rescue at sea, and rescue and reception. Derived data and texts are CC BY 4.0; the underlying records belong to IOM and must be cited. Weekly updates; each release is archived here.",
+  "creators": [{ "name": "HOPE Atlas" }],
+  "license": "cc-by-4.0",
+  "keywords": ["migration", "Mediterranean", "search and rescue", "missing migrants", "open data", "humanitarian"],
+  "related_identifiers": [
+    { "identifier": "https://missingmigrants.iom.int/", "relation": "isDerivedFrom", "resource_type": "dataset" }
+  ],
+  "notes": "Records of deaths: IOM Missing Migrants Project. Satellite views are linked from the open Copernicus archive, not stored. Not legal advice."
+}

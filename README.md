@@ -2,7 +2,7 @@
 
 **Humanitarian Open Platform for Evidence on Mediterranean crossings**
 
-An open, non-commercial atlas of recorded migrant deaths in the Mediterranean since 2014: routes and corridors, hotspots, seasons, risk per crossing, data quality and unrecorded deaths, the law of rescue at sea, and emergency contacts. In English, Italian, French, Spanish, Greek, Arabic and Turkish.
+An open, non-commercial atlas of recorded migrant deaths in the Mediterranean since 2014: routes and corridors, hotspots, seasons, risk per crossing, data quality and unrecorded deaths, the law of rescue at sea, and emergency contacts. In English, Italian, French, Spanish and Arabic.
 
 The site is static: it runs on any static host (Cloudflare Pages, GitHub Pages) with no server, no cookies and no third-party services.
 
