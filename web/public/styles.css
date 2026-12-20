@@ -127,3 +127,9 @@ svg text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
 .dos-l li { margin: .12rem 0; }
 .dos-l li.unknown, .dos-l li.priv { opacity: .7; }
 .dos-l li.not_public { opacity: .85; font-style: italic; }
+
+.open-inc{display:block;margin-top:.5rem;font-weight:600}
+.incident-page main{max-width:980px;margin:0 auto}
+.inc-head h1{font-family:var(--serif);font-size:26px;margin:.2rem 0}
+#inc-story{font-size:16px;line-height:1.6}
+#inc-map.mapbox{min-height:0}

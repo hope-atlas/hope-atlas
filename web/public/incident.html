@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOPE Atlas · Incident</title>
+<meta name="description" content="One recorded incident in the Mediterranean: the boat's journey, the people on board, alerts and rescue, the rules that applied, and what followed.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="incident-page">
+<p class="small"><a href="./#explore" data-i18n="inc_back">← Back to the atlas</a> · <a href="methods.html#timelines" data-i18n="nav_methods">Methods</a>
+  <label class="langsel" style="float:right"><span data-i18n="language">Language</span>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option>
+      <option value="es">Español</option><option value="el">Ελληνικά</option><option value="ar">العربية</option><option value="tr">Türkçe</option>
+    </select></label></p>
+<p class="trnote" id="trnote" data-i18n="translation_note" hidden></p>
+
+<main id="inc" aria-live="polite">
+  <header class="inc-head">
+    <span class="tag" id="inc-tag"></span>
+    <h1 id="inc-title"></h1>
+    <p class="m" id="inc-sub"></p>
+    <div class="sel card" id="inc-stats"></div>
+  </header>
+
+  <section class="sec card" id="inc-story-sec">
+    <h2 data-i18n="inc_story_h"></h2>
+    <p id="inc-story"></p>
+    <p class="m" data-i18n="inc_story_note"></p>
+  </section>
+
+  <section class="sec card">
+    <h2 data-i18n="inc_map_h"></h2>
+    <div id="inc-map" class="mapbox"></div>
+    <p class="m" id="inc-map-note"></p>
+  </section>
+
+  <section class="sec card" id="inc-tl-sec" hidden>
+    <h2 data-i18n="tl_h"></h2>
+    <div id="inc-tl"></div>
+  </section>
+
+  <section class="sec card">
+    <h2 data-i18n="inc_rules_h"></h2>
+    <p data-i18n="inc_rules_p"></p>
+    <div class="tblwrap"><table class="tbl" id="inc-rules"><thead><tr><th data-i18n="inc_rules_th1"></th><th data-i18n="inc_rules_th2"></th></tr></thead><tbody></tbody></table></div>
+    <p class="m"><a href="./#ch-law" data-i18n="inc_rules_more"></a></p>
+  </section>
+
+  <section class="sec card">
+    <h2 data-i18n="inc_cons_h"></h2>
+    <ul id="inc-cons"></ul>
+  </section>
+
+  <section class="sec card">
+    <h2 data-i18n="inc_record_h"></h2>
+    <div id="inc-record"></div>
+  </section>
+
+  <section class="sec card">
+    <h2 data-i18n="inc_sea_h"></h2>
+    <div id="inc-near"></div>
+    <div id="inc-sat"></div>
+    <div id="inc-img"></div>
+  </section>
+
+  <section class="sec card">
+    <h2 data-i18n="inc_place_h"></h2>
+    <p id="inc-place-sum"></p>
+    <div class="tblwrap"><table class="tbl" id="inc-place"><thead><tr><th data-i18n="th_date"></th><th data-i18n="th_where"></th><th class="n" data-i18n="th_victims"></th><th class="n" data-i18n="inc_km"></th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="sec card">
+    <h2 data-i18n="inc_src_h"></h2>
+    <div id="inc-src"></div>
+  </section>
+</main>
+
+<script src="vendor/d3.min.js"></script>
+<script src="common.js"></script>
+<script src="incident.js"></script>
+</body>
+</html>

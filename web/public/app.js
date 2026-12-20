@@ -76,6 +76,7 @@
       const id = document.createElement('div'); id.className = 'm'; id.textContent = H.t('rec_id', { id: r.id }) + ' · ';
       const a = document.createElement('a'); a.href = 'mailto:MissingMigrants@iom.int?subject=' + encodeURIComponent('Correction: record ' + r.id) + '&body=' + encodeURIComponent('Record ' + r.id + ', ' + r.date + ', ' + (r.location || '') + '\n\nWhat is wrong:\n\nSource:\n');
       a.textContent = H.t('report_err'); id.append(a); tt.append(id);
+      const op = document.createElement('a'); op.href = 'incident.html?id=' + encodeURIComponent(r.id); op.className = 'open-inc'; op.textContent = H.t('inc_open'); tt.append(op);
     }
     else if (H.urls(r.url).length) H.line(tt, H.t('click_for_link'), 'm');
     if (pin) { const c = document.createElement('button'); c.type = 'button'; c.className = 'ttx'; c.textContent = '✕'; c.setAttribute('aria-label', H.t('close'));
@@ -424,7 +425,7 @@
     D.inc.slice().sort((a, b) => b.total - a.total).slice(0, 25).forEach((r) => { const tr = document.createElement('tr'); tr.className = 'clk'; tr.tabIndex = 0;
       const go = () => { Object.assign(S, { routes: new Set(H.ROUTES), min: 1, q: 'all', from: '2014-01-01', to: d3.max(D.inc, (d) => d.date), mode: 'dots', focus: r.id, corridor: null, month: null, max: 1e9 }); showTab('explore', true); $('#map').scrollIntoView({ block: 'center' }); };
       tr.addEventListener('click', (ev) => { if (ev.target.tagName !== 'A') go(); }); tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
-      td(tr, H.date(r.date)); td(tr, H.t(r.route)); td(tr, r.location || r.country || ''); td(tr, H.nf(r.total), 'n'); td(tr, r.survivors != null ? H.nf(r.survivors) : '–', 'n');
+      { const c = td(tr, ''), a = document.createElement('a'); a.href = 'incident.html?id=' + encodeURIComponent(r.id); a.textContent = H.date(r.date); c.append(a); } td(tr, H.t(r.route)); td(tr, r.location || r.country || ''); td(tr, H.nf(r.total), 'n'); td(tr, r.survivors != null ? H.nf(r.survivors) : '–', 'n');
       td(tr, '').append(H.sourceLinks(r, D.links));
       tb.append(tr); });
   }

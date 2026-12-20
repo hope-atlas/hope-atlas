@@ -105,6 +105,10 @@
   "dmac": {
    "label": "Dal mare al carcere: data 2013–2021",
    "url": "https://dal-mare-al-carcere.info/1-dati/"
+  },
+  "echr2": {
+   "label": "ECtHR, Guide on Article 2 (right to life), incl. the duty to investigate deaths",
+   "url": "https://ks.echr.coe.int/documents/d/echr-ks/guide_art_2_eng"
   }
  },
  "actors": [
