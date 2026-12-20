@@ -1,0 +1,5 @@
+{
+ "version": 1,
+ "about": "Licensed or donated satellite images linked to IOM incident ids. Checked by pipeline/check_imagery.py before publication. See methods.html#imagery.",
+ "entries": []
+}

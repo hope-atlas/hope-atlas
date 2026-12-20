@@ -42,6 +42,70 @@
     return box;
   };
 
+  /* Free satellite images around an incident: links that open the Copernicus Browser
+     (https://browser.dataspace.copernicus.eu) at the incident's position and dates.
+     Sentinel-2 (optical, 10 m) from July 2015; Sentinel-1 (radar, works through cloud and at night) from October 2014.
+     A 10 m image rarely shows a small boat; it shows sea state, cloud, larger ships and the coast. */
+  H.COPB = 'https://browser.dataspace.copernicus.eu/';
+  H.satLink = (r, dataset, layer, before, after) => {
+    const d = new Date(r.date + 'T00:00:00Z'), f = new Date(d - before * 864e5), t = new Date(+d + after * 864e5 + 864e5 - 1);
+    const q = new URLSearchParams({ zoom: '10', lat: r.lat.toFixed(4), lng: r.lon.toFixed(4), themeId: 'DEFAULT-THEME', datasetId: dataset });
+    if (layer) q.set('layerId', layer);
+    q.set('fromTime', f.toISOString()); q.set('toTime', t.toISOString());
+    return H.COPB + '?' + q.toString();
+  };
+  H.satLinks = (r) => {
+    const box = document.createElement('div'); box.className = 'sat';
+    if (r.lat == null || r.coord_flag || !r.date) return box;
+    const h = document.createElement('div'); h.className = 'sat-h'; h.textContent = H.t('sat_h'); box.append(h);
+    const links = [];
+    if (r.date >= '2017-01-01') links.push(['sat_s2', H.satLink(r, 'S2_L2A_CDAS', '1_TRUE_COLOR', 3, 1)]);
+    else if (r.date >= '2015-07-01') links.push(['sat_s2', H.satLink(r, 'S2_L1C_CDAS', '1_TRUE_COLOR', 3, 1)]);
+    if (r.date >= '2014-10-03') links.push(['sat_s1', H.satLink(r, 'S1_CDAS_IW_VVVH', null, 3, 1)]);
+    if (!links.length) { const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t('sat_before'); box.append(n); return box; }
+    const row = document.createElement('div');
+    links.forEach(([k, u], i) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t(k); if (i) row.append(' · '); row.append(a); });
+    box.append(row);
+    const n = document.createElement('div'); n.className = 'm';
+    n.textContent = H.t('sat_note') + (/unspecified/i.test(r.location || '') ? ' ' + H.t('sat_vague') : '');
+    box.append(n);
+    return box;
+  };
+  /* Licensed images (commercial or donated) from data/imagery.json. A picture is shown only when its licence
+     allows public display, it is stored on this site, and no person can be identified in it. Otherwise the
+     card says that an image exists, who holds it and why it is not shown. Pictures open only on request. */
+  H.imagery = (list) => {
+    const box = document.createElement('div'); box.className = 'lic';
+    if (!list || !list.length) return box;
+    const h = document.createElement('div'); h.className = 'sat-h'; h.textContent = H.t('lic_h'); box.append(h);
+    list.forEach((e) => {
+      const row = document.createElement('div'); row.className = 'lic-row';
+      const cap = document.createElement('div'); cap.className = 'm';
+      cap.textContent = [e.provider, e.sensor, e.captured_utc && H.date(e.captured_utc.slice(0, 10)) + ' ' + e.captured_utc.slice(11, 16) + ' UTC', e.resolution_m && e.resolution_m + ' m'].filter(Boolean).join(' · ');
+      row.append(cap);
+      const showable = e.public_display === true && e.people_identifiable === false && /^data\/imagery\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(e.file || '');
+      if (showable) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'lic-show'; b.textContent = H.t('lic_show');
+        b.addEventListener('click', (ev) => { ev.stopPropagation();
+          const img = document.createElement('img'); img.src = e.file; img.alt = e.alt || H.t('lic_alt'); img.loading = 'lazy'; img.className = 'lic-img';
+          b.replaceWith(img); });
+        row.append(b);
+        const w = document.createElement('div'); w.className = 'm'; w.textContent = H.t('lic_warn'); row.append(w);
+      } else {
+        const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t(e.public_display === true ? 'lic_hidden_people' : 'lic_hidden_licence'); row.append(n);
+      }
+      const c = document.createElement('div'); c.className = 'm';
+      c.append((e.credit || e.provider || '') + ' · ');
+      if (e.licence_url) { const a = document.createElement('a'); a.href = e.licence_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.licence || H.t('lic_terms'); c.append(a); }
+      else c.append(e.licence || '');
+      if (e.link) { const a = document.createElement('a'); a.href = e.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t('lic_link'); c.append(' · ', a); }
+      row.append(c);
+      if (e.note) { const n = document.createElement('div'); n.className = 'm'; n.textContent = e.note; row.append(n); }
+      box.append(row);
+    });
+    return box;
+  };
+
   /* [label](https://…) → link; everything else is text. Never uses innerHTML. */
   H.md = (el, text) => {
     el.replaceChildren();

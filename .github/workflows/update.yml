@@ -21,6 +21,8 @@ jobs:
       - name: Weekly IOM update (stops if the change looks wrong)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/weekly_update.py web/public/data
+      - name: Check the licensed-image register
+        run: python pipeline/check_imagery.py web/public/data
       - name: Check incident source links (weekly)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/check_links.py web/public/data

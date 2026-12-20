@@ -289,5 +289,19 @@
  "wx_s_wave": "median waves, incident days",
  "wx_s_calm": "below 'Severe'",
  "wx_s_ext": "'Extreme' (waves ≥ 2.5 m or gusts ≥ 62 km/h)",
- "wx_s_cold": "nights at 12 °C or colder"
+ "wx_s_cold": "nights at 12 °C or colder",
+ "sat_h": "Satellite images around this date (free, Copernicus)",
+ "sat_s2": "Sentinel-2 optical",
+ "sat_s1": "Sentinel-1 radar",
+ "sat_note": "Opens the Copernicus Browser at this position, from 3 days before to 1 day after. Images are 10 m per pixel: a small boat is rarely visible, but sea state, cloud, larger ships and the coast are. Radar sees through cloud and at night. No image may exist for these exact days.",
+ "sat_vague": "The recorded position is approximate, so the incident may lie outside the view.",
+ "sat_before": "No free satellite images: Sentinel-1 and Sentinel-2 data start in late 2014 and mid-2015.",
+ "lic_h": "Licensed satellite images",
+ "lic_show": "Show image",
+ "lic_alt": "Licensed satellite image of the incident area",
+ "lic_warn": "Satellite view of the sea. It does not show identifiable people.",
+ "lic_hidden_licence": "Not shown: the licence does not allow public display. The holder is named below.",
+ "lic_hidden_people": "Not shown: people could be identified in this image.",
+ "lic_terms": "licence",
+ "lic_link": "provider's record"
 }

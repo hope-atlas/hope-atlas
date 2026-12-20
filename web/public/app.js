@@ -68,6 +68,8 @@
     tt.classList.remove('pin');
     if (pin) {
       tt.append(H.sourceLinks(r, D.links));
+      tt.append(H.satLinks(r));
+      tt.append(H.imagery(D.img && D.img[r.id]));
       const id = document.createElement('div'); id.className = 'm'; id.textContent = H.t('rec_id', { id: r.id }) + ' · ';
       const a = document.createElement('a'); a.href = 'mailto:MissingMigrants@iom.int?subject=' + encodeURIComponent('Correction: record ' + r.id) + '&body=' + encodeURIComponent('Record ' + r.id + ', ' + r.date + ', ' + (r.location || '') + '\n\nWhat is wrong:\n\nSource:\n');
       a.textContent = H.t('report_err'); id.append(a); tt.append(id);
@@ -514,6 +516,7 @@
     H.loadJSON('data/link_status.json').then((l) => { D.links = l; tableDeadliest(); tableIssues(); }).catch(() => {});
     H.loadJSON('data/weather_summary.json').then((x) => { D.wx = x; chartWeather(); }).catch(() => {});
     H.loadJSON('data/law_actors.json').then((l) => { D.law = l; renderLaw(); }).catch(() => {});
+    H.loadJSON('data/imagery.json').then((x) => { D.img = {}; (x.entries || []).forEach((e) => { (D.img[e.incident_id] = D.img[e.incident_id] || []).push(e); }); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }

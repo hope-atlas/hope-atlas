@@ -102,3 +102,11 @@ svg text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
 .law3 ul{margin:0;padding-inline-start:18px}.law3 li{font-size:14px;margin-bottom:6px}.law3 .refs{font-size:12px;color:var(--muted)}
 #law-conflicts details{border-top:1px solid var(--line);padding:8px 0}#law-conflicts summary{cursor:pointer;font-weight:600;font-size:14.5px}
 #law-conflicts p{margin:6px 0}
+
+/* satellite links and licensed images in the incident card */
+.sat, .lic { margin-top: .5rem; padding-top: .4rem; border-top: 1px solid var(--line, #ccc4); }
+.sat:empty, .lic:empty { display: none; }
+.sat-h { font-weight: 600; font-size: .85em; }
+.lic-row { margin: .3rem 0; }
+.lic-show { font: inherit; font-size: .85em; padding: .15rem .5rem; cursor: pointer; }
+.lic-img { display: block; max-width: 100%; max-height: 260px; margin: .3rem 0; border-radius: 3px; }
