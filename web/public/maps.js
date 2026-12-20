@@ -244,17 +244,11 @@
     const arr = routes.map((r) => { const m = new Map(); Object.values(C.arrivals).filter((a) => a.route === r).forEach((a) => a.months.forEach(([ym, n]) => m.set(ym, (m.get(ym) || 0) + n)));
       const ks = [...m.keys()].sort(); return { r, pts: ks.map((k, i) => ({ t: t(k), k, v: d3.mean(ks.slice(Math.max(0, i - 2), i + 1), (q) => m.get(q)) })) }; });
     monthLines(el, arr, H.t('ar_lbl'), (v) => H.nf(v));
-    // dead and missing per 1,000 recorded arrivals, over the 12 months up to each month
-    const rate = routes.map((r) => { const rows = C.per_1000[r] || []; return { r, pts: rows.map((x, i) => { if (i < 11) return { t: t(x[0]), v: null }; const w = rows.slice(i - 11, i + 1), a = d3.sum(w, (q) => q[2]);
-      return { t: t(x[0]), k: x[0], v: a >= 500 ? (1000 * d3.sum(w, (q) => q[1])) / a : null }; }) }; });
-    monthLines($('#ar-rate'), rate, H.t('ar_rate'), (v) => H.nf1(v));
-    let lg = $('#ar-leg'); if (!lg) { lg = document.createElement('div'); lg.id = 'ar-leg'; lg.className = 'legend'; $('#ar-rate').after(lg); }
+    let lg = $('#ar-leg'); if (!lg) { lg = document.createElement('div'); lg.id = 'ar-leg'; lg.className = 'legend'; el.after(lg); }
     lg.replaceChildren(...routes.map((r) => { const s = document.createElement('span'), i = document.createElement('i'); i.className = 'sw'; i.style.background = H.col(r); s.append(i, ' ' + H.t(r) + ' (' + Object.keys(C.arrivals).filter((k) => C.arrivals[k].route === r).map((k) => H.placeName(k)).join(', ') + ')'); return s; }));
     const src = $('#ar-src'); src.replaceChildren(H.t('ar_src', { d: C.made.slice(0, 10) }) + ' ');
     const a = document.createElement('a'); a.href = C.arrivals_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'UNHCR'; src.append(a);
-    const last = (r) => rate.find((s) => s.r === r).pts.filter((p) => p.v != null).slice(-1)[0];
-    H.dataTable(el, H.t('ar_h'), [H.t('th_route'), H.t('ar_12'), H.t('ar_rate_short')], routes.map((r) => { const s = arr.find((q) => q.r === r), m = C.per_1000[r] || [], w = m.slice(-12), l = last(r);
-      return [H.t(r), H.nf(d3.sum(w, (q) => q[2])), l ? `${H.nf1(l.v)} (${l.k})` : '–']; }));
+    H.dataTable(el, H.t('ar_h'), [H.t('th_route'), H.t('ar_12')], routes.map((r) => [H.t(r), H.nf(d3.sum((C.per_1000[r] || []).slice(-12), (q) => q[2]))]));
   }
   function conflictTable(D) {
     const t = $('#cf-table'), C = D.ctx; if (!t || !C) return; t.replaceChildren();
