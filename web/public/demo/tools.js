@@ -410,7 +410,7 @@
     $('c-status').addEventListener('change', listCases);
     $('c-new').addEventListener('click', newCaseForm);
     $('case-form').addEventListener('submit', submitCase);
-    const [out, grid, inc, land, hot] = await Promise.all([P.outlook().catch(() => null), P.metgrid().catch(() => null), H.loadJSON('/data/incidents.json'), H.loadJSON('/data/land.json'), H.loadJSON('/data/hotspots.json').catch(() => null)]);
+    const [out, grid, inc, land, hot] = await Promise.all([P.outlook().catch(() => null), P.metgrid().catch(() => null), H.loadJSON(H.base + 'data/incidents.json'), H.loadJSON(H.base + 'data/land.json'), H.loadJSON(H.base + 'data/hotspots.json').catch(() => null)]);
     Object.assign(S, { out, grid, inc: inc.rows, land, hot });
     S.drawn.sea = true; renderSea();
     let w = window.innerWidth;
