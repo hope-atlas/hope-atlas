@@ -155,7 +155,7 @@
  "law6_s": "Barcos y aviones de rescate de ONG en Italia",
  "law6_a": "Tras un rescate deben dirigirse al puerto asignado; multas e inmovilización si lo incumplen. Ampliado a los aviones en diciembre de 2024. El Tribunal Constitucional italiano se pronunció sobre el decreto en 2025.",
  "law6_b": "Decreto-ley 1/2023 (Ley 15/2023), modificado por el Decreto-ley 145/2024 (Ley 187/2024): [FRA, junio de 2026](https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=3); [Library of Congress, nov. 2025](https://www.loc.gov/item/global-legal-monitor/2025-11-14/italy-constitutional-court-issues-decision-on-rescue-at-sea-missions-and-refoulement-of-migrants/)",
- "law_guide": "Guía práctica: [OMI, ACNUR e ICS, «Rescue at Sea»](https://imo.org/en/OurWork/Safety/Pages/IMO-documents-relevant-to-SAR.aspx).",
+ "law_guide": "Guía práctica: [OMI, ACNUR e ICS, «Rescue at Sea»](https://www.refworld.org/policy/operational/imo/2026/151482).",
  "ch12_tag": "12 · Fiabilidad de los datos",
  "ch12_h": "Hasta qué punto fiarse de estas cifras",
  "ch12_p1": "Cada cifra aquí es un mínimo. Una embarcación que se hunde sin supervivientes, sin una llamada por teléfono satelital y sin cuerpos devueltos por el mar no deja rastro. Estos «naufragios invisibles» son la principal razón de que el balance real sea mayor.",
@@ -250,5 +250,12 @@
  "zoom_in": "Acercar",
  "zoom_out": "Alejar",
  "zoom_reset": "Ver todo el mar",
- "close": "Cerrar"
+ "close": "Cerrar",
+ "source_n": "Fuente {n}",
+ "archived": "copias archivadas",
+ "link_dead": "ya no está en línea (comprobado el {d})",
+ "img_warn": "Las fuentes pueden contener imágenes perturbadoras.",
+ "no_link": "Sin enlace registrado",
+ "n_here": "{n} incidentes aquí · {v} muertos y desaparecidos",
+ "zoom_more": "Acerca el mapa para ver el resto"
 }

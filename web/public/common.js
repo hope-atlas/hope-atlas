@@ -21,11 +21,31 @@
   H.month = (m, len) => new Intl.DateTimeFormat(H.locale(), { month: len || 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2020, m - 1, 1)));
   H.date = (iso, opts) => new Intl.DateTimeFormat(H.locale(), Object.assign({ day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }, opts || {})).format(new Date(iso));
   H.safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null);
+  /* A record's url field can hold several links separated by commas. */
+  H.urls = (s) => (typeof s === 'string' ? s.split(/[,\s]+/).filter((u) => /^https?:\/\//i.test(u)) : []);
+  /* Source links for an incident: each link, its state from the weekly check, and the Internet Archive's copies. */
+  H.sourceLinks = (r, status) => {
+    const box = document.createElement('div'); box.className = 'srcs';
+    const us = H.urls(r.url);
+    if (!us.length) { box.textContent = H.t('no_link'); return box; }
+    us.forEach((u, i) => {
+      const st = status && status.links && status.links[u], row = document.createElement('div');
+      const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = us.length > 1 ? H.t('source_n', { n: i + 1 }) : H.t('report');
+      row.append(a);
+      if (st && st.ok === false) { const d = document.createElement('span'); d.className = 'dead'; d.textContent = ' · ' + H.t('link_dead', { d: H.date(st.checked) }); row.append(d); }
+      const w = document.createElement('a'); w.href = 'https://web.archive.org/web/*/' + u; w.target = '_blank'; w.rel = 'noopener noreferrer'; w.textContent = H.t('archived');
+      row.append(' · ', w);
+      box.append(row);
+    });
+    const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t('img_warn'); box.append(n);
+    return box;
+  };
 
   /* [label](https://…) → link; everything else is text. Never uses innerHTML. */
   H.md = (el, text) => {
     el.replaceChildren();
-    const re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+(?:\([^)\s]*\)[^)\s]*)*)\)/g;
+    const re = /\[([^\]]+)\]\((https?:\/\/(?:[^()\s]|\([^()\s]*\))+)\)/g;  // URLs may hold balanced parentheses
     let last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) el.append(text.slice(last, m.index));

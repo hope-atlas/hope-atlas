@@ -65,12 +65,14 @@
     if (r.children) H.line(tt, H.t('children_among', { n: H.nf(r.children) }));
     if (r.location) H.line(tt, r.location, 'm');
     H.line(tt, (r.cause || '') + ' · ' + H.t('source_quality', { q: qmax(r.quality) }) + (r.source ? ' · ' + r.source : ''), 'm');
-    const u = H.safeUrl(r.url);
     tt.classList.remove('pin');
-    if (u && S.links) {
-      if (pin) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t('open_source'); tt.append(a); }
-      else H.line(tt, H.t('click_for_link'), 'm');
+    if (pin) {
+      tt.append(H.sourceLinks(r, D.links));
+      const id = document.createElement('div'); id.className = 'm'; id.textContent = H.t('rec_id', { id: r.id }) + ' · ';
+      const a = document.createElement('a'); a.href = 'mailto:MissingMigrants@iom.int?subject=' + encodeURIComponent('Correction: record ' + r.id) + '&body=' + encodeURIComponent('Record ' + r.id + ', ' + r.date + ', ' + (r.location || '') + '\n\nWhat is wrong:\n\nSource:\n');
+      a.textContent = H.t('report_err'); id.append(a); tt.append(id);
     }
+    else if (H.urls(r.url).length) H.line(tt, H.t('click_for_link'), 'm');
     if (pin) { const c = document.createElement('button'); c.type = 'button'; c.className = 'ttx'; c.textContent = '✕'; c.setAttribute('aria-label', H.t('close'));
       c.addEventListener('click', (e) => { e.stopPropagation(); tt.classList.remove('pin'); tt.hidden = true; }); tt.prepend(c); tt.classList.add('pin'); }
     H.place(el, tt, x, y);
@@ -87,10 +89,29 @@
     const maxT = d3.max(D.inc, (r) => r.total) || 1, rs = d3.scaleSqrt().domain([0, maxT]).range([1.2, Math.max(10, m.W / 60)]);
     if (S.mode === 'dots') {
       circles = cg.selectAll('circle').data(rows).join('circle').attr('cx', (r) => m.proj([r.lon, r.lat])[0]).attr('cy', (r) => m.proj([r.lon, r.lat])[1]).attr('r', (r) => rs(r.total))
-        .style('fill', (r) => H.col(r.route)).style('fill-opacity', (r) => (r.total >= 50 ? 0.12 : 0.5)).style('stroke', (r) => H.col(r.route)).style('stroke-opacity', 0.85).style('stroke-width', (r) => (r.total >= 50 ? 1.1 : 0.4)).style('vector-effect', 'non-scaling-stroke').style('cursor', 'pointer')
-        .on('pointerenter pointermove', function (ev, r) { d3.select(this).style('fill-opacity', 0.9); if (!tt.classList.contains('pin')) showIncident(el, tt, ev, r, false); })
-        .on('click', function (ev, r) { ev.stopPropagation(); showIncident(el, tt, ev, r, true); })
-        .on('pointerleave', function (ev, r) { d3.select(this).style('fill-opacity', r.total >= 50 ? 0.12 : 0.5); if (!tt.classList.contains('pin')) tt.hidden = true; });
+        .style('fill', (r) => H.col(r.route)).style('fill-opacity', (r) => (r.total >= 50 ? 0.12 : 0.5)).style('stroke', (r) => H.col(r.route)).style('stroke-opacity', 0.85).style('stroke-width', (r) => (r.total >= 50 ? 1.1 : 0.4)).style('vector-effect', 'non-scaling-stroke')
+        .style('pointer-events', 'none');
+      // Picking by distance, not by the shape on top: in dense clusters the pointer finds the nearest incident centre,
+      // and a click lists every incident under the pointer so each one can be opened.
+      const pts = rows.map((r) => m.proj([r.lon, r.lat])), dl = d3.Delaunay.from(pts);
+      const hl = cg.append('circle').style('fill', 'none').style('stroke', 'var(--fg)').style('stroke-width', 2).style('vector-effect', 'non-scaling-stroke').style('pointer-events', 'none').attr('r', 0);
+      const at = (ev) => { const t = d3.zoomTransform(m.svg.node()); const [x, y] = t.invert(d3.pointer(ev, m.svg.node())); return { x, y, k: t.k }; };
+      const nearest = (p) => { const i = dl.find(p.x, p.y); if (i < 0) return null; const r = rows[i], d = Math.hypot(pts[i][0] - p.x, pts[i][1] - p.y) * p.k; return d <= Math.max(10, rs(r.total) / Math.sqrt(p.k) * p.k + 2) ? i : null; };
+      const under = (p) => rows.map((r, i) => ({ r, i, d: Math.hypot(pts[i][0] - p.x, pts[i][1] - p.y) * p.k })).filter((o) => o.d <= Math.max(12, rs(o.r.total) * Math.sqrt(p.k) + 2)).sort((a, b) => b.r.total - a.r.total);
+      m.svg.on('pointermove.pick', (ev) => { if (tt.classList.contains('pin')) return; const i = nearest(at(ev)); if (i == null) { hl.attr('r', 0); tt.hidden = true; m.svg.style('cursor', null); return; }
+        const k = d3.zoomTransform(m.svg.node()).k; hl.attr('cx', pts[i][0]).attr('cy', pts[i][1]).attr('r', rs(rows[i].total) / Math.sqrt(k) + 3 / k); m.svg.style('cursor', 'pointer'); showIncident(el, tt, ev, rows[i], false); })
+        .on('pointerleave.pick', () => { if (!tt.classList.contains('pin')) { tt.hidden = true; hl.attr('r', 0); } })
+        .on('click.pick', (ev) => { const p = at(ev), list = under(p); if (!list.length) return; ev.preventDefault();
+          if (list.length === 1) { showIncident(el, tt, ev, list[0].r, true); return; }
+          const [x, y] = d3.pointer(ev, el); tt.replaceChildren(); tt.classList.remove('pin');
+          H.line(tt, H.t('n_here', { n: H.nf(list.length), v: H.nf(d3.sum(list, (o) => o.r.total)) })).style.fontWeight = '600';
+          const ul = document.createElement('ul'); ul.className = 'picklist';
+          list.slice(0, 40).forEach((o) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+            b.textContent = H.date(o.r.date) + ' · ' + H.nf(o.r.total) + ' ' + H.t('dead_missing'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = H.col(o.r.route); b.prepend(sw);
+            b.addEventListener('click', (e2) => { e2.stopPropagation(); showIncident(el, tt, ev, o.r, true); }); li.append(b); ul.append(li); });
+          tt.append(ul); if (list.length > 40) H.line(tt, H.t('zoom_more'), 'm');
+          const c = document.createElement('button'); c.type = 'button'; c.className = 'ttx'; c.textContent = '✕'; c.setAttribute('aria-label', H.t('close')); c.addEventListener('click', (e) => { e.stopPropagation(); tt.classList.remove('pin'); tt.hidden = true; }); tt.prepend(c);
+          tt.classList.add('pin'); H.place(el, tt, x, y); });
       const sl = m.svg.append('g').attr('class', 'sizeleg').attr('transform', `translate(12,${m.H - 12})`);
       let sx = 0;
       [10, 100, 500].forEach((v) => { const rr = rs(v); sl.append('circle').attr('cx', sx + rr).attr('cy', -rr).attr('r', rr).style('fill', 'none').style('stroke', 'var(--muted)'); sl.append('text').attr('x', sx + 2 * rr + 4).attr('y', -3).text(H.nf(v)); sx += 2 * rr + 34; });
@@ -140,7 +161,7 @@
     }
     // drill down: zoom in on a place and show the individual incidents there
     function drill(px, py) { const k = Math.max(4, (S.zoom ? S.zoom.k : 1) * 3); S.mode = 'dots'; S.zoom = { x: (m.W / 2 - px * k) / m.W, y: (m.H / 2 - py * k) / m.W, k }; redrawExplorer(); }
-    m.svg.on('click.unpin', () => { tt.classList.remove('pin'); tt.hidden = true; });
+    m.svg.on('click.unpin', (ev) => { if (ev.defaultPrevented) return; tt.classList.remove('pin'); tt.hidden = true; });
     const zc = document.createElement('div'); zc.className = 'zoomctl';
     [['+', H.t('zoom_in'), () => m.svg.transition().duration(300).call(z.scaleBy, 2)], ['−', H.t('zoom_out'), () => m.svg.transition().duration(300).call(z.scaleBy, 0.5)],
       ['⤢', H.t('zoom_reset'), () => m.svg.transition().duration(300).call(z.transform, d3.zoomIdentity)]].forEach(([t, l, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.title = l; b.setAttribute('aria-label', l); b.addEventListener('click', f); zc.append(b); });
@@ -378,8 +399,49 @@
       const go = () => { Object.assign(S, { routes: new Set(H.ROUTES), min: 1, q: 'all', from: '2014-01-01', to: d3.max(D.inc, (d) => d.date), mode: 'dots', focus: r.id, corridor: null, month: null, max: 1e9 }); showTab('explore', true); $('#map').scrollIntoView({ block: 'center' }); };
       tr.addEventListener('click', (ev) => { if (ev.target.tagName !== 'A') go(); }); tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
       td(tr, H.date(r.date)); td(tr, H.t(r.route)); td(tr, r.location || r.country || ''); td(tr, H.nf(r.total), 'n'); td(tr, r.survivors != null ? H.nf(r.survivors) : '–', 'n');
-      const c = td(tr, ''), u = H.safeUrl(r.url); if (u && S.links) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t('report'); a.title = H.t('open_source'); c.append(a); } else c.textContent = u ? H.t('hidden') : '–';
+      td(tr, '').append(H.sourceLinks(r, D.links));
       tb.append(tr); });
+  }
+
+  // ------------------------------------------------------------ law guide
+  let lawActor = 'master';
+  function renderLaw() {
+    const L = D.law; if (!L || !$('#law-actors')) return;
+    const ref = (ids) => { const sp = document.createElement('div'); sp.className = 'refs';
+      ids.forEach((k, i) => { const s = L.sources[k]; if (!s) return; if (i) sp.append(' · '); const a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = s.label; sp.append(a); }); return sp; };
+    const bar = $('#law-actors'); bar.replaceChildren();
+    L.actors.forEach((a) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = a.name; b.setAttribute('aria-pressed', String(a.id === lawActor));
+      b.addEventListener('click', () => { lawActor = a.id; renderLaw(); }); bar.append(b); });
+    const a = L.actors.find((x) => x.id === lawActor) || L.actors[0];
+    $('#law-who').textContent = a.who;
+    const cols = $('#law-cols'); cols.replaceChildren();
+    [['must', 'law_must', a.must], ['may', 'law_may', a.may], ['not', 'law_not', a.mustnot]].forEach(([c, k, items]) => {
+      const d = document.createElement('div'); d.className = c; const h = document.createElement('h4'); h.textContent = H.t(k); const ul = document.createElement('ul');
+      (items || []).forEach(([t, src]) => { const li = document.createElement('li'); li.append(t, ref(src)); ul.append(li); }); d.append(h, ul); cols.append(d); });
+    const cf = $('#law-conflicts'); cf.replaceChildren();
+    L.conflicts.forEach((c) => { const d = document.createElement('details'), sm = document.createElement('summary'), p = document.createElement('p'); sm.textContent = c.q; p.textContent = c.a; d.append(sm, p, ref(c.src)); cf.append(d); });
+    $('#law-note').textContent = L.note + ' Checked ' + H.date(L.checked) + '.';
+  }
+
+  // ------------------------------------------------------------ problems in the official records
+  function tableIssues() {
+    const tb = $('#tbl-issues tbody'); if (!tb) return; tb.replaceChildren();
+    const inc = D.inc, sum = (rs) => d3.sum(rs, (d) => d.total);
+    const deadUrls = D.links ? new Set(Object.entries(D.links.links).filter(([, v]) => v.ok === false).map(([u]) => u)) : null;
+    const ch = D.changes || {};
+    const rows = [
+      ['iss_pos', inc.filter((d) => d.coord_flag), 'iss_pos_do', 'rep_both', 'data/position_errors.csv'],
+      ['iss_cum', inc.filter((d) => d.cumulative), 'iss_cum_do', 'rep_iom'],
+      ['iss_vague', inc.filter((d) => /unspecified/i.test(d.location || '')), 'iss_vague_do', 'rep_iom'],
+      ['iss_low', inc.filter((d) => qmax(d.quality) <= 2), 'iss_low_do', 'rep_iom'],
+      ['iss_nolink', inc.filter((d) => !H.urls(d.url).length), 'iss_nolink_do', 'rep_iom'],
+      ['iss_multi', inc.filter((d) => H.urls(d.url).length > 1), 'iss_multi_do', 'rep_us'],
+      ['iss_dead', deadUrls ? inc.filter((d) => H.urls(d.url).some((u) => deadUrls.has(u))) : null, deadUrls ? 'iss_dead_do' : 'iss_dead_pending', 'rep_iom'],
+      ['iss_rev', ch.added ? inc.filter((d) => [...(ch.added || []), ...(ch.revised || [])].includes(d.id)) : null, 'iss_rev_do', 'rep_us'],
+    ];
+    rows.forEach(([k, rs, doK, who, file]) => { const tr = document.createElement('tr');
+      const c0 = td(tr, H.t(k)); if (file) { const a = document.createElement('a'); a.href = file; a.textContent = ' (CSV)'; c0.append(a); }
+      td(tr, rs ? H.nf(rs.length) : '–', 'n'); td(tr, rs ? H.nf(sum(rs)) : '–', 'n'); td(tr, H.t(doK)); td(tr, H.t(who)); tb.append(tr); });
   }
 
   // ------------------------------------------------------------ tabs
@@ -402,7 +464,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [renderLaw, tableIssues, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -427,7 +489,10 @@
     const [inc, cross, est, land, hot, out] = await Promise.all([
       H.loadJSON('data/incidents.json'), H.loadJSON('data/crossings.json'), H.loadJSON('data/estimates.json'), H.loadJSON('data/land.json'),
       H.loadJSON('data/hotspots.json').catch(() => null), H.loadJSON('data/outlook.json').catch(() => null)]);
-    D = { inc: inc.rows, cross: cross.rows, est: est.rows, land, hot, out };
+    D = { inc: inc.rows, cross: cross.rows, est: est.rows, land, hot, out, links: null };
+    H.loadJSON('data/link_status.json').then((l) => { D.links = l; tableDeadliest(); tableIssues(); }).catch(() => {});
+    H.loadJSON('data/law_actors.json').then((l) => { D.law = l; renderLaw(); }).catch(() => {});
+    H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }
   main().catch((e) => { console.error(e); const p = document.createElement('p'); p.className = 'warn'; p.textContent = 'The data could not be loaded: ' + e.message; document.body.prepend(p); });

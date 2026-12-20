@@ -133,7 +133,7 @@
  "cal_p": "Questo calendario mostra morti e dispersi di ciascun corridoio per mese, 2014–2025. È un registro del passato, non una previsione, ma su di esso si possono pianificare risorse di soccorso e allerte.",
  "ch11_tag": "11 · Il diritto del mare",
  "ch11_h": "Chi deve soccorrere e dove vanno portate le persone",
- "ch11_p": "L'obbligo di soccorso vincola comandanti e Stati qualunque sia la nazionalità o lo status giuridico delle persone in pericolo. La tabella riassume le norme principali; fanno fede i testi collegati. Non è una consulenza legale.",
+ "ch11_p": "L'obbligo di soccorso vincola comandanti e Stati qualunque sia la nazionalità o la condizione giuridica delle persone in pericolo. La guida qui sotto riassume le regole principali per ciascun attore e come si gestiscono i disaccordi; fanno fede i testi collegati. Non è una consulenza legale.",
  "law_th1": "Situazione",
  "law_th2": "Chi deve agire, e come",
  "law_th3": "Base giuridica",
@@ -155,7 +155,7 @@
  "law6_s": "Navi e aerei di soccorso delle ONG in Italia",
  "law6_a": "Dopo un soccorso devono dirigersi al porto assegnato; sanzioni e fermo in caso di violazione. Esteso agli aerei a dicembre 2024. La Corte costituzionale si è pronunciata sul decreto nel 2025.",
  "law6_b": "Decreto-legge 1/2023 (legge 15/2023), modificato dal decreto-legge 145/2024 (legge 187/2024): [FRA, giugno 2026](https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=3); [Library of Congress, nov 2025](https://www.loc.gov/item/global-legal-monitor/2025-11-14/italy-constitutional-court-issues-decision-on-rescue-at-sea-missions-and-refoulement-of-migrants/)",
- "law_guide": "Guida pratica: [IMO, UNHCR e ICS, «Rescue at Sea»](https://imo.org/en/OurWork/Safety/Pages/IMO-documents-relevant-to-SAR.aspx).",
+ "law_guide": "Guida pratica: [IMO, UNHCR e ICS, «Rescue at Sea»](https://www.refworld.org/policy/operational/imo/2026/151482).",
  "ch12_tag": "12 · Affidabilità dei dati",
  "ch12_h": "Quanto fidarsi di questi numeri",
  "ch12_p1": "Ogni numero qui è un minimo. Una barca che affonda senza sopravvissuti, senza una chiamata dal telefono satellitare e senza corpi restituiti dal mare non lascia traccia. Questi «naufragi invisibili» sono il motivo principale per cui il bilancio reale è più alto.",
@@ -250,5 +250,12 @@
  "zoom_in": "Ingrandisci",
  "zoom_out": "Riduci",
  "zoom_reset": "Mostra tutto il mare",
- "close": "Chiudi"
+ "close": "Chiudi",
+ "source_n": "Fonte {n}",
+ "archived": "copie archiviate",
+ "link_dead": "non più online (verificato il {d})",
+ "img_warn": "Le fonti possono contenere immagini forti.",
+ "no_link": "Nessun link registrato",
+ "n_here": "{n} incidenti qui · {v} morti e dispersi",
+ "zoom_more": "Ingrandisci per vedere gli altri"
 }

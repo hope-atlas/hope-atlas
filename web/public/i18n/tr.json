@@ -155,7 +155,7 @@
  "law6_s": "İtalya'da STK kurtarma gemileri ve uçakları",
  "law6_a": "Kurtarmadan sonra kendilerine atanan limana gitmeleri gerekir; ihlalde para cezası ve alıkoyma uygulanır. Aralık 2024'te uçakları da kapsayacak şekilde genişletildi. İtalya Anayasa Mahkemesi kararname hakkında 2025'te karar verdi.",
  "law6_b": "Kanun hükmünde kararname 1/2023 (Kanun 15/2023), KHK 145/2024 (Kanun 187/2024) ile değiştirilmiş hâliyle: [FRA, Haziran 2026](https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=3); [Library of Congress, Kas 2025](https://www.loc.gov/item/global-legal-monitor/2025-11-14/italy-constitutional-court-issues-decision-on-rescue-at-sea-missions-and-refoulement-of-migrants/)",
- "law_guide": "Uygulama rehberi: [IMO, BMMYK ve ICS, «Rescue at Sea»](https://imo.org/en/OurWork/Safety/Pages/IMO-documents-relevant-to-SAR.aspx).",
+ "law_guide": "Uygulama rehberi: [IMO, BMMYK ve ICS, «Rescue at Sea»](https://www.refworld.org/policy/operational/imo/2026/151482).",
  "ch12_tag": "12 · Verilerin güvenilirliği",
  "ch12_h": "Bu rakamlara ne kadar güvenilebilir",
  "ch12_p1": "Buradaki her rakam bir asgari değerdir. Hayatta kalanı olmayan, uydu telefonundan arama yapılmayan ve denizin hiçbir cesedi kıyıya vurmadığı bir batma iz bırakmaz. Bu «görünmez batmalar», gerçek bilançonun daha yüksek olmasının başlıca nedenidir.",
@@ -250,5 +250,12 @@
  "zoom_in": "Yakınlaştır",
  "zoom_out": "Uzaklaştır",
  "zoom_reset": "Tüm denizi göster",
- "close": "Kapat"
+ "close": "Kapat",
+ "source_n": "Kaynak {n}",
+ "archived": "arşivlenmiş kopyalar",
+ "link_dead": "artık çevrimiçi değil (kontrol: {d})",
+ "img_warn": "Kaynaklar sarsıcı görüntüler içerebilir.",
+ "no_link": "Kayıtlı bağlantı yok",
+ "n_here": "Burada {n} olay · {v} ölü ve kayıp",
+ "zoom_more": "Diğerlerini görmek için yakınlaştırın"
 }
