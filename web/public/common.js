@@ -61,7 +61,7 @@
     const links = [];
     if (r.date >= '2017-01-01') links.push(['sat_s2', H.satLink(r, 'S2_L2A_CDAS', '1_TRUE_COLOR', 3, 1)]);
     else if (r.date >= '2015-07-01') links.push(['sat_s2', H.satLink(r, 'S2_L1C_CDAS', '1_TRUE_COLOR', 3, 1)]);
-    if (r.date >= '2014-10-03') links.push(['sat_s1', H.satLink(r, 'S1_CDAS_IW_VVVH', null, 3, 1)]);
+    if (r.date >= '2014-10-03') links.push(['sat_s1', H.satLink(r, 'S1_CDAS_IW_VVVH', '5_WATER-SURFACE-ROUGHNESS-VISUALIZATION', 3, 1)]);
     if (!links.length) { const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t('sat_before'); box.append(n); return box; }
     const row = document.createElement('div');
     links.forEach(([k, u], i) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t(k); if (i) row.append(' · '); row.append(a); });
