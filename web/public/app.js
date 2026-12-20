@@ -450,6 +450,43 @@
     $('#law-note').textContent = L.note + ' Checked ' + H.date(L.checked) + '.';
   }
 
+  // ------------------------------------------------------------ rescue and reception
+  let rsArr = 'IT';
+  function renderRescue() {
+    const R = D.resp; if (!R || !$('#rs-out')) return;
+    const refs = (ids) => H.srcRefs(R.sources, ids);
+    // outcomes per year on the Central Mediterranean
+    const O = R.outcomes, dead = O.years.map((y) => d3.sum(D.inc.filter((r) => r.year === y && r.route === 'Central'), (r) => r.total));
+    const series = [['rs_arrived', O.italy_arrivals, 'var(--accent)'], ['rs_returned', O.libya_returns, 'var(--c-eastern)'], ['rs_dead', dead, 'var(--fg)']];
+    const el = $('#rs-out'), Hh = 240, { svg, W } = frame(el, Hh), m = { t: 18, r: 8, b: 26, l: 52 };
+    svg.attr('role', 'img').attr('aria-label', H.t('rs_out_h'));
+    const x0 = d3.scaleBand().domain(O.years).range([m.l, W - m.r]).padding(0.25), x1 = d3.scaleBand().domain(series.map((d) => d[0])).range([0, x0.bandwidth()]).padding(0.08);
+    const y = d3.scaleLinear().domain([0, d3.max(series.flatMap((d) => d[1]))]).nice().range([Hh - m.b, m.t]);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x0).tickFormat(String));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => H.nf(v)));
+    series.forEach(([k, vals, c]) => { vals.forEach((v, i) => { const yy = O.years[i];
+      svg.append('rect').attr('x', x0(yy) + x1(k)).attr('y', y(v)).attr('width', x1.bandwidth()).attr('height', Math.max(1, y(0) - y(v))).style('fill', c).attr('rx', 2);
+      svg.append('text').attr('x', x0(yy) + x1(k) + x1.bandwidth() / 2).attr('y', y(v) - 4).attr('text-anchor', 'middle').style('font-size', '10px').style('fill', 'var(--fg)').text(H.nf(v)); }); });
+    const leg = $('#rs-out-leg'); leg.replaceChildren(...series.map(([k, , c]) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = c; sp.append(i, H.t(k)); return sp; }));
+    const n = $('#rs-out-note'); n.replaceChildren(H.t('rs_out_note'), refs([...O.italy_arrivals_src, ...O.libya_returns_src]));
+    // actors along the journey
+    const box = $('#rs-actors'); box.replaceChildren();
+    R.stages.forEach((st) => { const col = document.createElement('div'); col.className = 'rs-col';
+      const h = document.createElement('h3'); h.textContent = st.name; col.append(h);
+      st.actors.forEach((a) => { const d = document.createElement('div'); d.className = 'rs-actor'; const b = document.createElement('b'); b.textContent = a.name;
+        const p = document.createElement('p'); p.append(a.what, refs(a.src)); d.append(b, p); col.append(d); });
+      box.append(col); });
+    // arrival countries
+    const chips = $('#rs-arr-chips'); chips.replaceChildren();
+    R.arrival.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c.name; b.setAttribute('aria-pressed', String(c.id === rsArr));
+      b.addEventListener('click', () => { rsArr = c.id; renderRescue(); }); chips.append(b); });
+    $('#rs-arr').replaceChildren(H.arrivalCard(R.arrival.find((c) => c.id === rsArr), R, null));
+    // recognition rates
+    const rec = R.recognition, rows = rec.rows.map(([n, v]) => ({ n, v }));
+    hbars($('#rs-rec'), rows, (d) => d.n, (d) => d.v, (d) => d.v + '%', 'var(--accent)', H.t('rs_rec_h'));
+    const rn = $('#rs-rec-note'); rn.replaceChildren(H.t('rs_rec_note', { eu: rec.eu_rate, y: rec.year }) + ' ' + rec.note, refs([...rec.src, ...rec.note_src, 'euaa_rr']));
+  }
+
   // ------------------------------------------------------------ people and places: country cards
   let ppSel = 'LY';
   function renderPeople() {
@@ -516,7 +553,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [renderLaw, renderPeople, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -552,6 +589,7 @@
     H.loadJSON('data/departures.json').then((x) => { D.dep = x.incidents || {}; }).catch(() => {});
     H.loadJSON('data/countries.json').then((x) => { D.countries = x; renderPeople(); }).catch(() => {});
     H.loadJSON('data/source_status.json').then((x) => { D.srcSt = x; H.markDown(document.body, x); }).catch(() => {});
+    H.loadJSON('data/response.json').then((x) => { D.resp = x; renderRescue(); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }

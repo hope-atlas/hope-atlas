@@ -219,6 +219,23 @@
     });
   };
 
+  /* Arrival-country card: procedures and dated policies; with a date, marks which policies were in force then. */
+  H.arrivalCard = (c, R, date) => {
+    const box = document.createElement('div'); box.className = 'ccard'; if (!c) return box;
+    const h = document.createElement('h3'); h.textContent = c.name; box.append(h);
+    const h1 = document.createElement('h4'); h1.textContent = H.t('rs_proc'); box.append(h1);
+    const ul = document.createElement('ul'); c.procedures.forEach(([t, ids]) => { const li = document.createElement('li'); li.append(t, H.srcRefs(R.sources, ids)); ul.append(li); }); box.append(ul);
+    const h2 = document.createElement('h4'); h2.textContent = H.t(date ? 'rs_pol_at' : 'rs_pol', { d: date ? H.date(date) : '' }); box.append(h2);
+    const ul2 = document.createElement('ul'); ul2.className = 'rs-pol';
+    c.policies.forEach((p) => { const li = document.createElement('li'), on = date && p.from <= date && (!p.to || date <= p.to);
+      if (date) li.className = on ? 'on' : 'off';
+      const w = document.createElement('b'); w.textContent = H.date(p.from) + (p.to ? ' – ' + H.date(p.to) : ' →') + ' ';
+      li.append(w, p.label + (date ? ' · ' + H.t(on ? 'rs_inforce' : (date < p.from ? 'rs_later' : 'rs_ended')) : ''), H.srcRefs(R.sources, p.src)); ul2.append(li); });
+    box.append(ul2);
+    const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t('cc_note', { d: H.date(R.checked) }); box.append(n);
+    return box;
+  };
+
   /* [label](https://…) → link; everything else is text. Never uses innerHTML. */
   H.md = (el, text) => {
     el.replaceChildren();
