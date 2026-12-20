@@ -165,7 +165,7 @@
    "actors": [
     {
      "name": "Italian Coast Guard and Guardia di Finanza",
-     "what": "Carry out most rescues in the central Mediterranean: 65% of people rescued in June 2026 and 52% in August 2026.",
+     "what": "Rescued most of the people who reached Italy by sea: 65% and 52% of arrivals in the months covered by borderline-europe's July and August 2026 reports.",
      "src": [
       "bl_jun26",
       "bl_aug26"
@@ -181,7 +181,7 @@
     },
     {
      "name": "Frontex (EU border agency)",
-     "what": "Aerial surveillance and some rescues: 8% of people rescued in June 2026, 3% in August.",
+     "what": "Aerial surveillance and some rescues: involved in rescuing 8% and 3% of arrivals in Italy in the same two months.",
      "src": [
       "bl_jun26",
       "bl_aug26"

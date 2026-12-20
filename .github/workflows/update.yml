@@ -9,9 +9,15 @@ on:
 permissions:
   contents: write
 
+# the daily and weekly runs never overlap or race each other's push
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,4 +62,5 @@ jobs:
           git config user.email "hope-atlas-bot@users.noreply.github.com"
           git add web/public/data
           git diff --cached --quiet || git commit -m "Data update $(date -u +%F)"
+          git pull --rebase --autostash
           git push

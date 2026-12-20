@@ -151,3 +151,10 @@ svg text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
 .rs-actor p{margin:.2rem 0;font-size:14px;line-height:1.45}
 .rs-pol li.off{opacity:.55}
 .rs-pol li.on b{color:var(--accent)}
+
+/* phone: one scrollable row of tabs instead of four wrapped rows */
+@media (max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs button{white-space:nowrap;padding:10px 11px}}
+
+/* charts and maps keep a left-to-right layout in Arabic; each label still reads in its own direction */
+[dir="rtl"] svg{direction:ltr}
+[dir="rtl"] svg text{unicode-bidi:plaintext}

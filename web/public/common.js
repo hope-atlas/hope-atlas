@@ -294,11 +294,17 @@
     ['Italy', 15.6, 40.6, 1], ['Greece', 22.0, 39.6, 1], ['Türkiye', 31.5, 38.7, 1], ['Malta', 14.4, 35.65, 2], ['Lampedusa', 12.6, 35.62, 2], ['Crete', 24.9, 35.05, 2],
     ['Lesbos', 26.3, 39.3, 2], ['Sicily', 14.0, 37.45, 2], ['Sardinia', 9.0, 40.0, 2], ['Cyprus', 33.1, 35.0, 2], ['Tripoli', 13.2, 32.75, 3], ['Zuwara', 12.1, 32.75, 3],
     ['Sfax', 10.7, 34.6, 3], ['Benghazi', 20.1, 32.0, 3], ['Tobruk', 24.0, 31.95, 3], ['Almería', -2.45, 36.75, 3], ['Ceuta', -5.3, 35.95, 3], ['Izmir', 27.1, 38.35, 3]];
+  /* Country names in the reader's language (from the browser's own data); islands and ports from the dictionary, else as written. */
+  H.ISO = { Spain: 'ES', Morocco: 'MA', Algeria: 'DZ', Tunisia: 'TN', Libya: 'LY', Egypt: 'EG', Italy: 'IT', Greece: 'GR', 'Türkiye': 'TR', Malta: 'MT', Cyprus: 'CY' };
+  H.placeName = (n) => {
+    if (H.ISO[n] && H.lang !== 'en') { try { return new Intl.DisplayNames([H.lang], { type: 'region' }).of(H.ISO[n]); } catch (e) { /* older browser */ } }
+    const k = 'pl_' + n.toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); return H.dict[k] || n;
+  };
   /* Place names that appear as you zoom: countries first, then islands, then ports. */
   H.placeLabels = (m) => {
     const g = m.zg.append('g').attr('class', 'places').style('pointer-events', 'none');
     const t = g.selectAll('text').data(H.PLACES).join('text').attr('x', (d) => m.proj([d[1], d[2]])[0]).attr('y', (d) => m.proj([d[1], d[2]])[1]).attr('text-anchor', 'middle')
-      .text((d) => d[0]).style('fill', (d) => (d[3] === 1 ? 'var(--muted)' : 'var(--fg)')).style('font-weight', (d) => (d[3] === 1 ? 600 : 400)).style('letter-spacing', (d) => (d[3] === 1 ? '.06em' : 0))
+      .text((d) => H.placeName(d[0])).style('fill', (d) => (d[3] === 1 ? 'var(--muted)' : 'var(--fg)')).style('font-weight', (d) => (d[3] === 1 ? 600 : 400)).style('letter-spacing', (d) => (d[3] === 1 ? '.06em' : 0))
       .style('paint-order', 'stroke').style('stroke', 'var(--bg)').style('stroke-width', 3).style('stroke-linejoin', 'round');
     const scale = (k) => t.style('font-size', (d) => (d[3] === 1 ? 12 : 11) / k + 'px').style('stroke-width', 3 / k).style('display', (d) => (d[3] === 1 || (d[3] === 2 && k >= 1.8) || k >= 3.5 ? null : 'none'));
     scale(1);

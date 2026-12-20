@@ -25,9 +25,11 @@
   function header() {
     const r = D.r;
     $('#inc-tag').textContent = H.t(r.route) + ' ' + H.t('route_suffix') + (r.corridor ? ' · ' + r.corridor : '');
-    $('#inc-title').textContent = H.date(r.date, { month: 'long' }) + (r.location ? ' · ' + r.location : '');
+    // a short place for the heading; IOM's full location text stays in the full record below
+    const place = (r.location || '').split(/\s+-\s+|\.\s/)[0].replace(/\s*\(.*$/, '').slice(0, 90);
+    $('#inc-title').textContent = H.date(r.date, { month: 'long' }) + (place ? ' · ' + place : '');
     $('#inc-sub').textContent = H.t('rec_id', { id: r.id }) + ' · ' + H.t('source_quality', { q: r.quality_max || '?' }) + (r.source ? ' · ' + r.source : '');
-    document.title = 'HOPE Atlas · ' + H.date(r.date) + (r.location ? ' · ' + r.location : '');
+    document.title = 'HOPE Atlas · ' + H.date(r.date) + (place ? ' · ' + place : '');
     const st = $('#inc-stats'); st.replaceChildren();
     [[r.dead, 'dead'], [r.missing, 'missing'], [r.survivors, 'survivors'], [r.children, 'inc_children']].forEach(([v, k]) => {
       const d = el('div'); d.append(el('div', 'v', v == null ? '–' : H.nf(v)), el('div', 'l', H.t(k))); st.append(d); });
@@ -170,7 +172,7 @@
     const id = new URLSearchParams(location.search).get('id');
     const [inc, land, F] = await Promise.all([H.loadJSON('data/incidents.json'), H.loadJSON('data/land.json'), H.loadJSON('data/dossier_fields.json')]);
     const r = inc.rows.find((x) => x.id === id);
-    if (!r) { $('#inc').replaceChildren(el('p', null, H.t('inc_notfound'))); return; }
+    if (!r) { const a = el('a', null, H.t('inc_back')); a.href = './#explore'; $('#inc').replaceChildren(el('h1', null, H.t('inc_notfound')), el('p', null, ''), a); return; }
     const opt = (u) => H.loadJSON(u).catch(() => null);
     const [tl, near, img, law, links, deps, countries, srcSt, resp] = await Promise.all([opt('data/timelines.json'), opt('data/nearby_ships.json'), opt('data/imagery.json'), opt('data/law_actors.json'), opt('data/link_status.json'), opt('data/departures.json'), opt('data/countries.json'), opt('data/source_status.json'), opt('data/response.json')]);
     const R = 6371, rad = Math.PI / 180, dist = (a, b) => 2 * R * Math.asin(Math.sqrt(Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2));

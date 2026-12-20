@@ -45,9 +45,9 @@ stages = [
    A("NGOs in countries of origin", "Youth-employment and information projects, for example the BARA+ project in Côte d'Ivoire, funded by the Italian Interior Ministry.", "avsi"),
  ]},
  {"id": "sea", "name": "At sea", "actors": [
-   A("Italian Coast Guard and Guardia di Finanza", "Carry out most rescues in the central Mediterranean: 65% of people rescued in June 2026 and 52% in August 2026.", "bl_jun26", "bl_aug26"),
+   A("Italian Coast Guard and Guardia di Finanza", "Rescued most of the people who reached Italy by sea: 65% and 52% of arrivals in the months covered by borderline-europe's July and August 2026 reports.", "bl_jun26", "bl_aug26"),
    A("NGO rescue ships, aircraft and hotlines", "Brought in about 11% of the people who disembarked in Italy in 2025. Under Italian rules since 2023, ships have been detained 36 times (around ten vessels, more than 800 days ashore in total); across the EU, 105 administrative or criminal proceedings have targeted civil rescue since 2017.", "aida_it_sea", "fra26"),
-   A("Frontex (EU border agency)", "Aerial surveillance and some rescues: 8% of people rescued in June 2026, 3% in August.", "bl_jun26", "bl_aug26"),
+   A("Frontex (EU border agency)", "Aerial surveillance and some rescues: involved in rescuing 8% and 3% of arrivals in Italy in the same two months.", "bl_jun26", "bl_aug26"),
    A("Merchant ships", "Rescue when sent by a rescue centre or when passing, for example 97 people rescued by the Port Fukuoka in late 2025 (3 died).", "sw_fs"),
    A("Libyan coast guard and other Libyan forces", "Intercept boats and return people to Libya: 27,116 in 2025, 21,762 in 2024, 17,190 in 2023. IOM and UNHCR say Libya cannot be considered a place of safety.", "iom_ly25", "iom_ly24", "unhcr_libya"),
    A("Armed Forces of Malta", "According to the Malta Migration Archive, in 2025 more than 23,500 people were in distress in Malta's rescue zone; of 565 cases, Malta's armed forces rescued three boats, and Libyan forces entered the zone at least 34 times to take people back.", "mma26"),

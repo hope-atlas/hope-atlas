@@ -465,8 +465,11 @@
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x0).tickFormat(String));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => H.nf(v)));
     series.forEach(([k, vals, c]) => { vals.forEach((v, i) => { const yy = O.years[i];
-      svg.append('rect').attr('x', x0(yy) + x1(k)).attr('y', y(v)).attr('width', x1.bandwidth()).attr('height', Math.max(1, y(0) - y(v))).style('fill', c).attr('rx', 2);
-      svg.append('text').attr('x', x0(yy) + x1(k) + x1.bandwidth() / 2).attr('y', y(v) - 4).attr('text-anchor', 'middle').style('font-size', '10px').style('fill', 'var(--fg)').text(H.nf(v)); }); });
+      svg.append('rect').attr('x', x0(yy) + x1(k)).attr('y', y(v)).attr('width', x1.bandwidth()).attr('height', Math.max(1, y(0) - y(v))).style('fill', c).attr('rx', 2)
+        .append('title').text(`${yy} · ${H.t(k)}: ${H.nf(v)}`);
+      const narrow = x1.bandwidth() < 34;   // phone: compact labels, placed above each bar without colliding
+      svg.append('text').attr('x', x0(yy) + x1(k) + x1.bandwidth() / 2).attr('y', y(v) - 4).attr('text-anchor', 'middle').style('font-size', narrow ? '9px' : '10px').style('fill', 'var(--fg)')
+        .text(narrow && v >= 10000 ? H.nf(Math.round(v / 1000)) + 'k' : H.nf(v)); }); });
     const leg = $('#rs-out-leg'); leg.replaceChildren(...series.map(([k, , c]) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.className = 'sw'; i.style.background = c; sp.append(i, H.t(k)); return sp; }));
     const n = $('#rs-out-note'); n.replaceChildren(H.t('rs_out_note'), refs([...O.italy_arrivals_src, ...O.libya_returns_src]));
     // actors along the journey
