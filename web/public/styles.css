@@ -45,12 +45,12 @@ select{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);
 .sel .v{font-family:var(--serif);font-size:22px;font-variant-numeric:tabular-nums}
 .sel .l{color:var(--muted);font-size:11.5px;line-height:1.3}
 .mapbox{position:relative;min-height:280px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
-.tl{position:relative;min-height:84px}
+#timeline{position:relative;min-height:84px}
 .chart{position:relative;min-height:200px}
 svg text{fill:var(--muted);font-size:12px;font-family:var(--sans)}
 .axis text{font-size:11.5px}.axis path,.axis line{stroke:var(--axis)}.grid line{stroke:var(--grid)}
 .tt{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:280px;z-index:5}
-.tt.pin{pointer-events:auto}.tt .m{color:var(--muted);font-size:12px}
+.tt.pin{pointer-events:auto;overflow-y:auto;overscroll-behavior:contain}.tt .m{color:var(--muted);font-size:12px}
 .tblwrap{overflow-x:auto}
 .tbl{border-collapse:collapse;width:100%;font-size:13.5px}
 .tbl th{text-align:start;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
@@ -169,3 +169,4 @@ details.numbers td.n{text-align:end;font-variant-numeric:tabular-nums}
 
 .chip:disabled{opacity:.45;cursor:not-allowed}
 .rs-notes>div{margin:.25rem 0}
+.sat-more summary{cursor:pointer}.open-inc{display:inline-block;margin:.35rem 0 .1rem;font-weight:600}

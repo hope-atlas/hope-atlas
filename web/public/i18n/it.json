@@ -309,7 +309,7 @@
  "sat_h": "Immagini satellitari intorno a questa data (gratuite, Copernicus)",
  "sat_s2": "Sentinel-2 ottico",
  "sat_s1": "Sentinel-1 radar (superficie del mare)",
- "sat_note": "Apre il Copernicus Browser gratuito in questa posizione, da 3 giorni prima a 1 giorno dopo (si sceglie 'Use anonymously' o si accede). Le immagini hanno 10 m per pixel: una piccola barca si vede di rado, ma lo stato del mare, le nuvole, le navi più grandi e la costa sì. Il radar mostra il vento sull'acqua e le scie delle navi, anche con nuvole e di notte. Per questi giorni potrebbe non esserci alcuna immagine.",
+ "sat_note": "Apre il Copernicus Browser gratuito da 3 giorni prima a 1 giorno dopo l'evento (si sceglie 'Use anonymously' o si accede); il selettore di data in alto a sinistra indica quale passaggio è sullo schermo. Le immagini hanno 10 m per pixel: una piccola barca occupa al massimo uno o due pixel e il mare aperto di solito appare come acqua uniforme, ed è normale. I bordi dritti sono i limiti di un passaggio del satellite; le zone chiare o lattiginose sono riflessi del sole, foschia o nuvole. Si vedono lo stato del mare, le nuvole, le navi più grandi e la costa. Il radar funziona anche con nuvole e di notte e mostra il vento sull'acqua e le scie delle navi. Per questi giorni potrebbe non esserci alcuna immagine.",
  "sat_vague": "La posizione registrata è approssimativa: l'evento potrebbe trovarsi fuori dall'inquadratura.",
  "sat_before": "Nessuna immagine satellitare gratuita: i dati Sentinel-1 e Sentinel-2 iniziano a fine 2014 e a metà 2015.",
  "lic_h": "Immagini satellitari su licenza",
@@ -447,5 +447,7 @@
  "rs_tn_gap": "La Tunisia ha smesso di pubblicare i dati sulle intercettazioni a giugno 2024; le barre tunisine sono stime ONU e per il 2023 non ce n'è nessuna.",
  "rs_dead_check": "I conteggi di morti e dispersi dell'atlante per il 2024 e il 2025 coincidono con il rapporto congiunto OIM–UNHCR (1.754 e 1.330).",
  "tbl_show": "Mostra i numeri",
- "rs_ly_conflict": "Per il 2025 il rapporto OIM–UNHCR indica 23.450 persone sbarcate nella Libia occidentale, contro le 27.116 degli aggiornamenti OIM sulla Libia; il grafico usa questo secondo dato."
+ "rs_ly_conflict": "Per il 2025 il rapporto OIM–UNHCR indica 23.450 persone sbarcate nella Libia occidentale, contro le 27.116 degli aggiornamenti OIM sulla Libia; il grafico usa questo secondo dato.",
+ "sat_centre": "La posizione registrata è al centro dell'inquadratura.",
+ "sat_more": "Cosa si vede e cosa no"
 }

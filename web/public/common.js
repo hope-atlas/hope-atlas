@@ -66,9 +66,10 @@
     const row = document.createElement('div');
     links.forEach(([k, u], i) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = H.t(k); if (i) row.append(' · '); row.append(a); });
     box.append(row);
-    const n = document.createElement('div'); n.className = 'm';
-    n.textContent = H.t('sat_note') + (/unspecified/i.test(r.location || '') ? ' ' + H.t('sat_vague') : '');
-    box.append(n);
+    const c = document.createElement('div'); c.className = 'm'; c.textContent = H.t('sat_centre'); box.append(c);
+    // the longer explanation stays folded so it does not push the rest of the card down
+    const n = document.createElement('details'); n.className = 'm sat-more'; const s = document.createElement('summary'); s.textContent = H.t('sat_more');
+    n.append(s, H.t('sat_note') + (/unspecified/i.test(r.location || '') ? ' ' + H.t('sat_vague') : '')); box.append(n);
     return box;
   };
   /* Licensed images (commercial or donated) from data/imagery.json. A picture is shown only when its licence
@@ -292,9 +293,13 @@
   H.col = (route) => H.cssVar('--c-' + String(route).toLowerCase()) || H.cssVar('--accent');
   H.tip = (box) => { let t = box.querySelector(':scope > .tt'); if (!t) { t = document.createElement('div'); t.className = 'tt'; t.hidden = true; box.appendChild(t); } return t; };
   H.place = (box, t, x, y) => {
-    t.hidden = false; const bw = box.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+    t.hidden = false; const bw = box.clientWidth, bh = box.clientHeight;
+    // never taller than the box it sits in: a long pinned card scrolls inside itself instead of being cut off
+    t.style.maxHeight = Math.max(120, bh - 8) + 'px';
+    const tw = t.offsetWidth, th = t.offsetHeight;
     let L = x + 14; if (L + tw > bw - 4) L = Math.max(4, x - tw - 14);
     let T = y - th - 10; if (T < 4) T = y + 14;
+    if (T + th > bh - 4) T = Math.max(4, bh - th - 4);   // keep the whole card inside the box
     t.style.left = L + 'px'; t.style.top = T + 'px';
   };
   H.line = (tt, text, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; tt.append(d); return d; };

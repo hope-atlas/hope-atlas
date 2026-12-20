@@ -293,7 +293,7 @@
  "sat_h": "Satellite images around this date (free, Copernicus)",
  "sat_s2": "Sentinel-2 optical",
  "sat_s1": "Sentinel-1 radar (sea surface)",
- "sat_note": "Opens the free Copernicus Browser at this position, from 3 days before to 1 day after (visitors choose 'Use anonymously' or log in). Images are 10 m per pixel: a small boat is rarely visible, but sea state, cloud, larger ships and the coast are. The radar view shows wind on the water and ship wakes, through cloud and at night. There may be no image for these exact days.",
+ "sat_note": "Opens the free Copernicus Browser from 3 days before to 1 day after the incident (visitors choose 'Use anonymously' or log in); the date picker at the top left shows which pass is on screen. Images are 10 m per pixel, so a small boat is at most one or two pixels and open sea usually looks like plain water: that is normal. Straight edges are the borders of a satellite pass, and bright or milky patches are sun glint, haze or cloud. Sea state, clouds, larger ships and the coast can be seen. The radar view works through cloud and at night and shows wind on the water and ship wakes. There may be no image for these exact days.",
  "sat_vague": "The recorded position is approximate, so the incident may lie outside the view.",
  "sat_before": "No free satellite images: Sentinel-1 and Sentinel-2 data start in late 2014 and mid-2015.",
  "lic_h": "Licensed satellite images",
@@ -431,5 +431,7 @@
  "rs_tn_gap": "Tunisia stopped publishing interception figures in June 2024; the Tunisian bars are UN estimates and none is available for 2023.",
  "rs_dead_check": "The atlas's counts of dead and missing for 2024 and 2025 match the IOM–UNHCR overview (1,754 and 1,330).",
  "tbl_show": "Show the numbers",
- "rs_ly_conflict": "For 2025, the IOM–UNHCR overview gives 23,450 people disembarked in western Libya, against 27,116 in IOM's Libya updates; the chart uses the latter."
+ "rs_ly_conflict": "For 2025, the IOM–UNHCR overview gives 23,450 people disembarked in western Libya, against 27,116 in IOM's Libya updates; the chart uses the latter.",
+ "sat_centre": "The recorded position is at the centre of the view.",
+ "sat_more": "What you can and cannot see"
 }
