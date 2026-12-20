@@ -33,6 +33,9 @@ jobs:
           if [ -n "$GFW_API_ACCESS_TOKEN" ]; then python pipeline/nearby_ships.py web/public/data --max 150; else echo "no GFW token yet, skipped"; fi
       - name: Departure points stated in IOM descriptions
         run: python pipeline/departures.py web/public/data
+      - name: Check the atlas's own cited sources (weekly)
+        if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
+        run: python pipeline/check_sources.py web/public/data
       - name: Check incident source links (weekly)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         run: python pipeline/check_links.py web/public/data

@@ -131,7 +131,7 @@
     const byName = (txt) => Cn.countries.filter((c) => new RegExp('\\b' + c.name.replace('ü', '[uü]') + '\\b', 'i').test(txt) || (c.id === 'TR' && /turkey|türkiye|turkiye/i.test(txt)));
     byName(depTxt).forEach((c) => ids.push(c.id));
     const nat = known(f, 'nationalities') || '';
-    const adj = { BD: /bangladesh/i, ER: /eritrea/i, SD: /sudan/i, EG: /egypt/i, SO: /somali/i, SY: /syria/i, AF: /afghan/i, PK: /pakistan/i, ML: /\bmali(an)?\b/i, TN: /tunisia/i, DZ: /algeria/i, MA: /morocc/i };
+    const adj = { BD: /bangladesh/i, ER: /eritrea/i, SD: /sudan/i, EG: /egypt/i, SO: /somali/i, SY: /syria/i, AF: /afghan/i, PK: /pakistan/i, ML: /\bmali(an)?\b/i, TN: /tunisia/i, DZ: /algeria/i, MA: /morocc/i, GN: /\bguine(a|an)\b(?!-bissau)/i, CI: /ivor(y|ian)|côte d'ivoire/i, ET: /ethiop/i, IR: /\biran(ian)?\b/i };
     Object.entries(adj).forEach(([k, re]) => { if (re.test(nat) && !ids.includes(k)) ids.push(k); });
     $('#inc-people-sec').hidden = !ids.length;
     ids.forEach((id, i) => { const c = Cn.countries.find((x) => x.id === id); if (!c) return;
@@ -147,6 +147,7 @@
     const nb = H.nearby(D.near); nb.open = true; $('#inc-near').replaceChildren(D.near ? nb : el('p', 'm', H.t(D.r.date >= '2017-01-01' ? 'inc_near_pending' : 'inc_near_before')));
     $('#inc-sat').replaceChildren(H.satLinks(D.r)); $('#inc-img').replaceChildren(H.imagery(D.img));
     const src = $('#inc-src'); src.replaceChildren(H.sourceLinks(D.r, D.links));
+    setTimeout(() => H.markDown($('#inc'), D.srcSt), 0);
     const rep = el('p', 'm'), a = el('a', null, H.t('report_err'));
     a.href = 'mailto:MissingMigrants@iom.int?subject=' + encodeURIComponent('Correction: record ' + D.r.id); rep.append(H.t('rec_id', { id: D.r.id }) + ' · ', a); src.append(rep);
   }
@@ -159,9 +160,9 @@
     const r = inc.rows.find((x) => x.id === id);
     if (!r) { $('#inc').replaceChildren(el('p', null, H.t('inc_notfound'))); return; }
     const opt = (u) => H.loadJSON(u).catch(() => null);
-    const [tl, near, img, law, links, deps, countries] = await Promise.all([opt('data/timelines.json'), opt('data/nearby_ships.json'), opt('data/imagery.json'), opt('data/law_actors.json'), opt('data/link_status.json'), opt('data/departures.json'), opt('data/countries.json')]);
+    const [tl, near, img, law, links, deps, countries, srcSt] = await Promise.all([opt('data/timelines.json'), opt('data/nearby_ships.json'), opt('data/imagery.json'), opt('data/law_actors.json'), opt('data/link_status.json'), opt('data/departures.json'), opt('data/countries.json'), opt('data/source_status.json')]);
     const R = 6371, rad = Math.PI / 180, dist = (a, b) => 2 * R * Math.asin(Math.sqrt(Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2));
-    D = { r, land, F, law, links, countries, dep: deps && deps.incidents && deps.incidents[id],
+    D = { r, land, F, law, links, countries, srcSt, dep: deps && deps.incidents && deps.incidents[id],
       tl: tl && (tl.entries || []).find((e) => e.incident_id === id),
       near: near && near.incidents && near.incidents[id],
       img: img && (img.entries || []).filter((e) => e.incident_id === id),

@@ -206,6 +206,19 @@
     return box;
   };
 
+  /* After rendering: mark cited sources that the weekly check found down twice in a row, with an archived-copy link. */
+  H.markDown = (root, st) => {
+    if (!root || !st || !st.links) return;
+    root.querySelectorAll('a[href^="http"]').forEach((a) => {
+      const v = st.links[a.href] || st.links[a.getAttribute('href')];
+      if (!v || v.ok !== false || a.dataset.down) return;
+      a.dataset.down = '1';
+      const sp = document.createElement('span'); sp.className = 'dead'; sp.textContent = ' (' + H.t('src_down', { d: H.date(v.checked) }) + ' · ';
+      const w = document.createElement('a'); w.href = 'https://web.archive.org/web/*/' + a.getAttribute('href'); w.target = '_blank'; w.rel = 'noopener noreferrer'; w.textContent = H.t('archived'); w.dataset.down = '1';
+      sp.append(w, ')'); a.after(sp);
+    });
+  };
+
   /* [label](https://…) → link; everything else is text. Never uses innerHTML. */
   H.md = (el, text) => {
     el.replaceChildren();

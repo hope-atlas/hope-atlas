@@ -400,5 +400,6 @@
  "cc_crossing": "How crossings are organised",
  "cc_note": "Checked {d}. Summaries of the cited sources; follow the links for the full picture.",
  "inc_people_h": "Where they came from",
- "inc_people_p": "The country the boat left from and, where the record names them, the countries the people came from."
+ "inc_people_p": "The country the boat left from and, where the record names them, the countries the people came from.",
+ "src_down": "link down since {d}"
 }

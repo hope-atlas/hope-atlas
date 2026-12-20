@@ -2,6 +2,66 @@
  "checked": "2026-12-19",
  "note": "Country summaries for readers: the situation, why people leave, and how crossings are organised. Built from UN agencies, research centres, human rights organisations and news reports, each statement with its sources. Not legal or asylum advice.",
  "sources": {
+  "unhcr_jan": [
+   "UNHCR, Italy dashboard Jan 2026",
+   "https://data.unhcr.org/es/documents/download/121933"
+  ],
+  "unhcr_jul25": [
+   "UNHCR, Italy fact sheet July 2025",
+   "https://data.unhcr.org/en/documents/download/119202"
+  ],
+  "omct": [
+   "OMCT, Torture Roads vol. 5 (Tunisia, May–Dec 2025)",
+   "https://www.omct.org/site-resources/files/Factsheet_Volume-5_EN.pdf"
+  ],
+  "civ_gn": [
+   "CIVICUS Monitor, 2026",
+   "https://monitor.civicus.org/explore/military-junta-leader-elected-president-amid-enforced-disappearances-suspension-of-opposition-parties-and-media-outlets/"
+  ],
+  "amn_gn": [
+   "Amnesty International, Guinea 2025",
+   "https://www.ecoi.net/en/document/2139314.html"
+  ],
+  "iom_gn": [
+   "AllAfrica (TAP), Feb 2026",
+   "https://fr.allafrica.com/stories/202602270580.html"
+  ],
+  "iss_ci": [
+   "ISS Today, March 2021",
+   "https://www.dailymaverick.co.za/article/2021-03-18-youth-aspirations-spurring-migrant-smuggling-boom-from-cote-divoire/"
+  ],
+  "aa_ci": [
+   "AllAfrica, Nov 2026",
+   "https://fr.allafrica.com/stories/202611070230.html"
+  ],
+  "r2p_et": [
+   "Global Centre for R2P, Nov 2026",
+   "https://globalr2p.org/countries/ethiopia"
+  ],
+  "uk_et": [
+   "UK Home Office bulletin: Tigray, Oct 2026",
+   "https://www.gov.uk/government/publications/ethiopia-country-policy-and-information-notes/country-bulletin-ethiopia-humanitarian-situation-in-tigray-accessible"
+  ],
+  "hrw_et": [
+   "Human Rights Watch, World Report 2026: Ethiopia",
+   "https://www.ecoi.net/de/dokument/2136212.html"
+  ],
+  "afp_et": [
+   "AFP via Ahram Online",
+   "https://english.ahram.org.eg/News/583579.aspx"
+  ],
+  "dawn_ir": [
+   "Dawn explainer, Jan 2026",
+   "https://www.dawn.com/news/1967111"
+  ],
+  "tnh_ir": [
+   "The New Humanitarian, 2026",
+   "https://www.thenewhumanitarian.org/node/264312"
+  ],
+  "unhcr_ir": [
+   "UNHCR, Iran–Afghanistan returns response, June 2026",
+   "https://data.unhcr.org/en/documents/download/122804"
+  ],
   "unhcr_it": [
    "UNHCR, Italy sea arrivals 2026",
    "https://data.unhcr.org/en/situations/europe-sea-arrivals/location/24521"
@@ -899,6 +959,164 @@
      "Malians were about 7–9% of arrivals in Spain in 2026.",
      [
       "unhcr_es"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "GN",
+   "name": "Guinea",
+   "roles": [
+    "origin"
+   ],
+   "summary": "Military rule turned elected presidency amid repression; many young Guineans travel through Tunisia, Algeria or Morocco.",
+   "situation": [
+    [
+     "Coup leader Mamady Doumbouya won the December 2025 presidential election with 86.7%, after a referendum lengthened presidential terms and major opposition parties were suspended.",
+     [
+      "civ_gn"
+     ]
+    ],
+    [
+     "Authorities suspended parties and media, maintained a ban on protests, and critics were subjected to enforced disappearances.",
+     [
+      "amn_gn"
+     ]
+    ]
+   ],
+   "why": [
+    [
+     "Political repression and limited economic prospects.",
+     [
+      "amn_gn",
+      "civ_gn"
+     ]
+    ]
+   ],
+   "crossing": [
+    [
+     "Guineans were 27% of the people departing from Tunisia in May–December 2025, and about 4.6% of arrivals in Spain in 2026. Hundreds stranded in Tunisia have accepted IOM-assisted return.",
+     [
+      "omct",
+      "unhcr_es",
+      "iom_gn"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "CI",
+   "name": "Côte d'Ivoire",
+   "roles": [
+    "origin"
+   ],
+   "summary": "One of the leading West African origin countries on the Central Mediterranean route, despite economic growth at home.",
+   "situation": [
+    [
+     "The government presents youth employment as its answer to irregular migration; assisted returns rose to 4,125 by September 2026, from 2,313 in all of 2025.",
+     [
+      "aa_ci"
+     ]
+    ]
+   ],
+   "why": [
+    [
+     "Youth aspirations and the search for opportunity abroad have long driven departures (analysis from 2021).",
+     [
+      "iss_ci"
+     ]
+    ]
+   ],
+   "crossing": [
+    [
+     "Ivorians were 8% of people departing from Tunisia in May–December 2025 and about 3% of sea arrivals in Italy in January 2026.",
+     [
+      "omct",
+      "unhcr_jan"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ET",
+   "name": "Ethiopia",
+   "roles": [
+    "origin"
+   ],
+   "summary": "Renewed war in the north and a long conflict in Amhara drive displacement and departures through Sudan and Libya.",
+   "situation": [
+    [
+     "Fighting resumed in Tigray in 2026; in September 2026 the TPLF, Fano and the OLA formed an anti-government alliance. The conflict in Amhara with Fano militias continued, with war crimes reported on all sides.",
+     [
+      "r2p_et",
+      "hrw_et"
+     ]
+    ],
+    [
+     "In Tigray an estimated 3.9 million people needed emergency food assistance in late 2026.",
+     [
+      "uk_et"
+     ]
+    ]
+   ],
+   "why": [
+    [
+     "Insecurity and the lack of work; Tigrayans in particular say they cannot find jobs locally, driving many to the route through Libya.",
+     [
+      "afp_et"
+     ]
+    ]
+   ],
+   "crossing": [
+    [
+     "Ethiopians were about 3% of sea arrivals in Italy in mid-2025; survivors of the December 2026 Cala Maluk wreck included Ethiopians.",
+     [
+      "unhcr_jul25"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "IR",
+   "name": "Iran",
+   "roles": [
+    "origin"
+   ],
+   "summary": "Economic collapse, repression and war push Iranians, and Afghans living in Iran, to leave.",
+   "situation": [
+    [
+     "The rial collapsed and inflation rose above 40%, sparking nationwide protests from late December 2025.",
+     [
+      "dawn_ir"
+     ]
+    ],
+    [
+     "After sanctions were reimposed in late 2025, the dollar reached 1.4–1.5 million rials on the open market by early 2026, from about 600,000.",
+     [
+      "tnh_ir"
+     ]
+    ],
+    [
+     "A military confrontation began on 28 February 2026, followed by a ceasefire on 8 April; deportations of Afghans from Iran continued.",
+     [
+      "unhcr_ir"
+     ]
+    ]
+   ],
+   "why": [
+    [
+     "Economic hardship and repression; for Afghans, deportation from Iran.",
+     [
+      "dawn_ir",
+      "unhcr_ir"
+     ]
+    ]
+   ],
+   "crossing": [
+    [
+     "Iranians were about 5% of sea arrivals in Italy in July 2025.",
+     [
+      "unhcr_jul25"
      ]
     ]
    ]
