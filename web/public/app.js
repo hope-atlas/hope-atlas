@@ -573,7 +573,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartYears, chartRisk, chartSeason, chartSize, chartInvisible, chartOrigin, chartQuality, chartCorridorYears, chartCalendar, tableCorridors, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer, () => window.HM && HM.render(D, (document.querySelector('#tabs [aria-selected=true]') || {}).dataset?.tab)].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -609,10 +609,11 @@
     H.loadJSON('data/timelines.json').then((x) => { D.tl = {}; (x.entries || []).forEach((e) => { D.tl[e.incident_id] = e; }); tableGaps(); }).catch(() => {});
     H.loadJSON('data/nearby_ships.json').then((x) => { D.near = x.incidents || {}; }).catch(() => {});
     H.loadJSON('data/dossier_fields.json').then((x) => { D.dosF = x; tableGaps(); }).catch(() => {});
-    H.loadJSON('data/departures.json').then((x) => { D.dep = x.incidents || {}; }).catch(() => {});
+    H.loadJSON('data/departures.json').then((x) => { D.dep = x.incidents || {}; window.HM && HM.render(D, 'routes'); }).catch(() => {});
     H.loadJSON('data/countries.json').then((x) => { D.countries = x; renderPeople(); }).catch(() => {});
     H.loadJSON('data/source_status.json').then((x) => { D.srcSt = x; H.markDown(document.body, x); }).catch(() => {});
     H.loadJSON('data/response.json').then((x) => { D.resp = x; renderRescue(); }).catch(() => {});
+    Promise.all([H.loadJSON('data/risk_outlook.json').catch(() => null), H.loadJSON('data/risk_tests.json').catch(() => null)]).then(([r, t]) => { D.risk = r; D.riskTests = t; window.HM && HM.render(D, 'responders'); });
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     renderAll(); wire(); openHash();
   }

@@ -220,6 +220,66 @@
     });
   };
 
+  /* Satellite crop viewer: the free image around an incident, with a boat symbol at the recorded position,
+     the boat at its true size, the uncertainty boundary and a scale bar. A switch hides the overlay so the
+     bare image can be studied. Images are stored on this site (data/sat), never hot-linked. */
+  H.BOATS = {   // symbol paths drawn in a 40×20 box, and an assumed typical length for the true-size outline
+    rubber: { L: 11, d: 'M4,10 C4,4 10,3 20,3 L33,3 C37,3 38,6 38,10 C38,14 37,17 33,17 L20,17 C10,17 4,16 4,10Z M9,10 C9,7 13,6 20,6 L32,6 C34,6 35,8 35,10 C35,12 34,14 32,14 L20,14 C13,14 9,13 9,10Z' },
+    wooden: { L: 18, d: 'M2,10 L10,4 L36,4 L39,10 L36,16 L10,16Z M18,7 L28,7 L28,13 L18,13Z' },
+    metal: { L: 8, d: 'M3,10 L9,6 L37,6 L38,10 L37,14 L9,14Z' },
+    sail: { L: 13, d: 'M2,12 L8,8 L36,8 L39,12 L36,16 L8,16Z M20,8 L20,1 L31,7Z' },
+    unknown: { L: 10, d: 'M4,10 L10,5 L35,5 L38,10 L35,15 L10,15Z' },
+  };
+  H.satViewer = (entries, incDate) => {
+    const box = document.createElement('div'); box.className = 'satv';
+    if (!entries || !entries.length) return box;
+    const order = { s2: 0, s1: 1, lic: 2 }, list = entries.slice().sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
+    const tabs = document.createElement('div'); tabs.className = 'chips'; tabs.setAttribute('role', 'group');
+    const stage = document.createElement('div'); stage.className = 'satv-stage';
+    const sw = document.createElement('label'); sw.className = 'satv-sw';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true; sw.append(cb, ' ' + H.t('sv_overlay'));
+    const cap = document.createElement('div'); cap.className = 'm';
+    let cur = 0;
+    const draw = () => {
+      const e = list[cur]; stage.replaceChildren();
+      tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
+      const img = document.createElement('img'); img.src = e.file; img.alt = H.t(e.kind === 's1' ? 'sv_alt_s1' : 'sv_alt_s2'); img.loading = 'lazy';
+      const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'satv-over'); svg.setAttribute('aria-hidden', 'true');
+      stage.append(img, svg);
+      const place = () => {
+        const W = img.clientWidth, Hh = img.clientHeight; if (!W) return;
+        svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.replaceChildren();
+        const [w, s, ea, n] = e.bounds, x = ((e.centre[0] - w) / (ea - w)) * W, y = ((n - e.centre[1]) / (n - s)) * Hh;
+        const mPerPx = (e.pixel_m * img.naturalWidth) / W;   // metres per screen pixel
+        const mk = (tag, at) => { const el = document.createElementNS(ns, tag); Object.entries(at).forEach(([k, v]) => el.setAttribute(k, v)); svg.append(el); return el; };
+        if (!cb.checked) return;
+        const rpx = (e.radius_km * 1000) / mPerPx;
+        mk('circle', { cx: x, cy: y, r: rpx, class: 'sv-unc' });
+        const bt = H.BOATS[e.boat] || H.BOATS.unknown;
+        const g = mk('g', { transform: `translate(${x - 20},${y - 10})`, class: 'sv-boat' }); const p = document.createElementNS(ns, 'path'); p.setAttribute('d', bt.d); g.append(p);
+        // the boat at its real size: usually a pixel or less at this scale
+        const Lpx = bt.L / mPerPx; mk('rect', { x: x - Lpx / 2, y: y + 14, width: Math.max(1, Lpx), height: Math.max(1, Lpx / 3), class: 'sv-true' });
+        // scale bar: a round number of km near a quarter of the width
+        const km = [0.5, 1, 2, 5, 10, 20].find((k) => (k * 1000) / mPerPx > W / 5) || 20, bw = (km * 1000) / mPerPx;
+        mk('rect', { x: 10, y: Hh - 18, width: bw, height: 4, class: 'sv-bar' });
+        const t = mk('text', { x: 10, y: Hh - 24, class: 'sv-bart' }); t.textContent = km + ' km';
+        const lt = mk('text', { x: Math.min(W - 6, x + rpx * 0.72), y: Math.max(14, y - rpx * 0.72), class: 'sv-lab', 'text-anchor': 'end' }); lt.textContent = H.t('sv_unc', { r: H.nf1(e.radius_km) });
+      };
+      img.addEventListener('load', place); new ResizeObserver(place).observe(stage);
+      const L = (H.BOATS[e.boat] || H.BOATS.unknown).L;
+      cap.replaceChildren(
+        H.t(e.kind === 's1' ? 'sv_cap_s1' : e.kind === 's2' ? 'sv_cap_s2' : 'sv_cap_lic', { t: H.date(e.captured_utc.slice(0, 10)) + ' ' + e.captured_utc.slice(11, 16) + ' UTC', px: H.nf(e.pixel_m) }),
+        ' ', (() => { if (!incDate) return ''; const dd = Math.round((Date.parse(e.captured_utc.slice(0, 10)) - Date.parse(incDate)) / 864e5);
+          return dd === 0 ? H.t('sv_same_day') : H.t(dd < 0 ? 'sv_before' : 'sv_after', { n: Math.abs(dd) }); })(),
+        ' ', H.t('sv_cap_boat', { b: H.t('sv_b_' + (e.boat || 'unknown')), L }), ' ', H.t('sv_cap_unc'), ' · ');
+      const a = document.createElement('a'); a.href = e.licence[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.licence[0]; cap.append(a, ' · ' + e.scene);
+    };
+    list.forEach((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = H.t(e.kind === 's1' ? 'sat_s1' : e.kind === 's2' ? 'sat_s2' : 'lic_h'); b.addEventListener('click', () => { cur = i; draw(); }); tabs.append(b); });
+    cb.addEventListener('change', () => stage.querySelector('img') && stage.querySelector('img').dispatchEvent(new Event('load')));
+    box.append(tabs, sw, stage, cap); draw();
+    return box;
+  };
+
   /* The numbers behind a chart, as a collapsed table right after it: for screen readers, copying and checking. */
   H.dataTable = (el, caption, head, rows) => {
     if (!el) return;

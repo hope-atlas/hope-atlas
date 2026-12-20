@@ -1,0 +1,3215 @@
+{
+"issued": "2026-12-20T20:30Z",
+"month": "2026-12",
+"cell_deg": 1.0,
+"about": "Chance of a recorded deadly incident in each 1\u00b0 sea cell this month, as levels by rank. From IOM records only; not a forecast of where boats are.",
+"cells": [
+{
+"lat": 29,
+"lon": 15,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 29,
+"lon": 16,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 29,
+"lon": 17,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 29,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 29,
+"lon": 19,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 29,
+"lon": 20,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 29,
+"lon": 21,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 30,
+"lon": 14,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 30,
+"lon": 15,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 30,
+"lon": 16,
+"route": "Central",
+"level": "lower",
+"why": "long-run record here"
+},
+{
+"lat": 30,
+"lon": 17,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 30,
+"lon": 18,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 30,
+"lon": 19,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 30,
+"lon": 20,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 30,
+"lon": 21,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 30,
+"lon": 23,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 30,
+"lon": 24,
+"route": "Eastern",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 30,
+"lon": 25,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 30,
+"lon": 26,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 30,
+"lon": 27,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 30,
+"lon": 28,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 30,
+"lon": 29,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 30,
+"lon": 30,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 30,
+"lon": 31,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 30,
+"lon": 32,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 30,
+"lon": 33,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 30,
+"lon": 34,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 30,
+"lon": 35,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 31,
+"lon": 11,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 31,
+"lon": 12,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 31,
+"lon": 13,
+"route": "Central",
+"level": "raised",
+"why": "recent incidents nearby"
+},
+{
+"lat": 31,
+"lon": 14,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 31,
+"lon": 15,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 16,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Valletta",
+"port_km": 523
+},
+{
+"lat": 31,
+"lon": 17,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 18,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 19,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 20,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 21,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 31,
+"lon": 22,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 31,
+"lon": 23,
+"route": "Eastern",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 31,
+"lon": 24,
+"route": "Eastern",
+"level": "high",
+"why": "long-run record here",
+"port": "Chania",
+"port_km": 449
+},
+{
+"lat": 31,
+"lon": 25,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Chania",
+"port_km": 468
+},
+{
+"lat": 31,
+"lon": 26,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 27,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 28,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 31,
+"lon": 29,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 30,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 31,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 32,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 31,
+"lon": 33,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 31,
+"lon": 34,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 31,
+"lon": 35,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 32,
+"lon": -7,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 32,
+"lon": -8,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 32,
+"lon": -9,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 32,
+"lon": 10,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 32,
+"lon": 11,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 32,
+"lon": 12,
+"route": "Central",
+"level": "very high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 334
+},
+{
+"lat": 32,
+"lon": 13,
+"route": "Central",
+"level": "very high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 344
+},
+{
+"lat": 32,
+"lon": 14,
+"route": "Central",
+"level": "very high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 376
+},
+{
+"lat": 32,
+"lon": 15,
+"route": "Central",
+"level": "very high",
+"why": "long-run record here",
+"port": "Valletta",
+"port_km": 389
+},
+{
+"lat": 32,
+"lon": 16,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 32,
+"lon": 17,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 32,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 32,
+"lon": 19,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 32,
+"lon": 20,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Chania",
+"port_km": 467
+},
+{
+"lat": 32,
+"lon": 21,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Chania",
+"port_km": 408
+},
+{
+"lat": 32,
+"lon": 22,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Chania",
+"port_km": 364
+},
+{
+"lat": 32,
+"lon": 23,
+"route": "Eastern",
+"level": "very high",
+"why": "long-run record here",
+"port": "Chania",
+"port_km": 339
+},
+{
+"lat": 32,
+"lon": 24,
+"route": "Eastern",
+"level": "very high",
+"why": "long-run record here",
+"port": "Chania",
+"port_km": 339
+},
+{
+"lat": 32,
+"lon": 25,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 32,
+"lon": 26,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 32,
+"lon": 27,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 32,
+"lon": 28,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 32,
+"lon": 29,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 32,
+"lon": 30,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 32,
+"lon": 31,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 32,
+"lon": 32,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 32,
+"lon": 33,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 32,
+"lon": 34,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 32,
+"lon": 35,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 32,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 33,
+"lon": -1,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": -2,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": -3,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": -6,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": -7,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": -8,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 33,
+"lon": -9,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": 10,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 295
+},
+{
+"lat": 33,
+"lon": 11,
+"route": "Central",
+"level": "very high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 245
+},
+{
+"lat": 33,
+"lon": 12,
+"route": "Central",
+"level": "very high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 223
+},
+{
+"lat": 33,
+"lon": 13,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 237
+},
+{
+"lat": 33,
+"lon": 14,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Valletta",
+"port_km": 267
+},
+{
+"lat": 33,
+"lon": 15,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 33,
+"lon": 16,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 33,
+"lon": 17,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 33,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 33,
+"lon": 19,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 33,
+"lon": 20,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 33,
+"lon": 21,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 33,
+"lon": 22,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 33,
+"lon": 23,
+"route": "Eastern",
+"level": "raised",
+"why": "recent incidents nearby"
+},
+{
+"lat": 33,
+"lon": 24,
+"route": "Eastern",
+"level": "high",
+"why": "long-run record here",
+"port": "Chania",
+"port_km": 229
+},
+{
+"lat": 33,
+"lon": 25,
+"route": "Eastern",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 33,
+"lon": 26,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": 27,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": 31,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": 32,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": 33,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": 34,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": 35,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": 36,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 33,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 34,
+"lon": -1,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": -2,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": -3,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 34,
+"lon": -4,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 34,
+"lon": -5,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 34,
+"lon": -6,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 34,
+"lon": -7,
+"route": "Western",
+"level": "raised",
+"why": "recent incidents nearby"
+},
+{
+"lat": 34,
+"lon": -8,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": -9,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": 0,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": 1,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": 10,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 222
+},
+{
+"lat": 34,
+"lon": 11,
+"route": "Central",
+"level": "very high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 150
+},
+{
+"lat": 34,
+"lon": 12,
+"route": "Central",
+"level": "very high",
+"why": "recent incidents here",
+"port": "Lampedusa",
+"port_km": 112
+},
+{
+"lat": 34,
+"lon": 13,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 138
+},
+{
+"lat": 34,
+"lon": 14,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": 15,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": 16,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": 17,
+"route": "Central",
+"level": "lower",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": 18,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": 19,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 34,
+"lon": 20,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": 21,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 34,
+"lon": 22,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 34,
+"lon": 23,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": 24,
+"route": "Eastern",
+"level": "high",
+"why": "recent incidents here",
+"port": "Chania",
+"port_km": 122
+},
+{
+"lat": 34,
+"lon": 25,
+"route": "Eastern",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 34,
+"lon": 26,
+"route": "Eastern",
+"level": "raised",
+"why": "recent incidents here"
+},
+{
+"lat": 34,
+"lon": 27,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": 28,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": 31,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": 32,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": 33,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": 34,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 34,
+"lon": 35,
+"route": "Eastern",
+"level": "high",
+"why": "long-run record here",
+"port": "Larnaca",
+"port_km": 176
+},
+{
+"lat": 34,
+"lon": 36,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 34,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 35,
+"lon": -1,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Melilla",
+"port_km": 222
+},
+{
+"lat": 35,
+"lon": -2,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Melilla",
+"port_km": 133
+},
+{
+"lat": 35,
+"lon": -3,
+"route": "Western",
+"level": "very high",
+"why": "long-run record here",
+"port": "Melilla",
+"port_km": 46
+},
+{
+"lat": 35,
+"lon": -4,
+"route": "Western",
+"level": "very high",
+"why": "long-run record here",
+"port": "Melilla",
+"port_km": 56
+},
+{
+"lat": 35,
+"lon": -5,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Ceuta",
+"port_km": 86
+},
+{
+"lat": 35,
+"lon": -6,
+"route": "Western",
+"level": "very high",
+"why": "long-run record here",
+"port": "Ceuta",
+"port_km": 46
+},
+{
+"lat": 35,
+"lon": -7,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": -8,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 0,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 1,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 35,
+"lon": 10,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 11,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 100
+},
+{
+"lat": 35,
+"lon": 12,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 10
+},
+{
+"lat": 35,
+"lon": 13,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 14,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 15,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 16,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 17,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 35,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 19,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 35,
+"lon": 2,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 35,
+"lon": 20,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 35,
+"lon": 21,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 35,
+"lon": 22,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 23,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 35,
+"lon": 24,
+"route": "Eastern",
+"level": "raised",
+"why": "recent incidents here"
+},
+{
+"lat": 35,
+"lon": 25,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 26,
+"route": "Eastern",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 35,
+"lon": 27,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 28,
+"route": "Eastern",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 35,
+"lon": 29,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 3,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 35,
+"lon": 30,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 31,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 32,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 33,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 34,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 35,
+"lon": 35,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 36,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 4,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 35,
+"lon": 5,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 35,
+"lon": 6,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 35,
+"lon": 7,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 35,
+"lon": 8,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 35,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 36,
+"lon": -1,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": -2,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Almer\u00eda",
+"port_km": 93
+},
+{
+"lat": 36,
+"lon": -3,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Almer\u00eda",
+"port_km": 37
+},
+{
+"lat": 36,
+"lon": -4,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Motril",
+"port_km": 25
+},
+{
+"lat": 36,
+"lon": -5,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Motril",
+"port_km": 91
+},
+{
+"lat": 36,
+"lon": -6,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Algeciras",
+"port_km": 41
+},
+{
+"lat": 36,
+"lon": -7,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Algeciras",
+"port_km": 104
+},
+{
+"lat": 36,
+"lon": -8,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 36,
+"lon": 0,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Cartagena",
+"port_km": 179
+},
+{
+"lat": 36,
+"lon": 1,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 10,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 11,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 149
+},
+{
+"lat": 36,
+"lon": 12,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 13,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 14,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 15,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Pozzallo",
+"port_km": 63
+},
+{
+"lat": 36,
+"lon": 16,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 36,
+"lon": 17,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 36,
+"lon": 19,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 36,
+"lon": 2,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Cartagena",
+"port_km": 332
+},
+{
+"lat": 36,
+"lon": 20,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 36,
+"lon": 21,
+"route": "Central",
+"level": "lower",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 22,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 23,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 24,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 25,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 36,
+"lon": 26,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 27,
+"route": "Eastern",
+"level": "very high",
+"why": "long-run record here",
+"port": "Kos",
+"port_km": 47
+},
+{
+"lat": 36,
+"lon": 28,
+"route": "Eastern",
+"level": "high",
+"why": "long-run record here",
+"port": "Rhodes",
+"port_km": 25
+},
+{
+"lat": 36,
+"lon": 29,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 3,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Palma",
+"port_km": 349
+},
+{
+"lat": 36,
+"lon": 30,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 31,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 36,
+"lon": 32,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 36,
+"lon": 33,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 34,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 35,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 36,
+"lon": 4,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 5,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 6,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 7,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 8,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 36,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 37,
+"lon": -1,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Cartagena",
+"port_km": 44
+},
+{
+"lat": 37,
+"lon": -2,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Cartagena",
+"port_km": 47
+},
+{
+"lat": 37,
+"lon": -3,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 37,
+"lon": -4,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 37,
+"lon": -5,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 37,
+"lon": -6,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 37,
+"lon": -7,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": -8,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 0,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 1,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 10,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 11,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 12,
+"route": "Central",
+"level": "high",
+"why": "long-run record here",
+"port": "Lampedusa",
+"port_km": 223
+},
+{
+"lat": 37,
+"lon": 13,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 14,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 15,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 16,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 37,
+"lon": 17,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 37,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 19,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 37,
+"lon": 2,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 37,
+"lon": 20,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 37,
+"lon": 21,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 37,
+"lon": 22,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 23,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 24,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 25,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 26,
+"route": "Eastern",
+"level": "very high",
+"why": "long-run record here",
+"port": "Samos",
+"port_km": 51
+},
+{
+"lat": 37,
+"lon": 27,
+"route": "Eastern",
+"level": "very high",
+"why": "long-run record here",
+"port": "Samos",
+"port_km": 54
+},
+{
+"lat": 37,
+"lon": 28,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 29,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 3,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Palma",
+"port_km": 242
+},
+{
+"lat": 37,
+"lon": 30,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 31,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 32,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 33,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 34,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 35,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 4,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 37,
+"lon": 5,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 37,
+"lon": 6,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 7,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 8,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 37,
+"lon": 9,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": -1,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Cartagena",
+"port_km": 109
+},
+{
+"lat": 38,
+"lon": -2,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 38,
+"lon": -3,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 38,
+"lon": 0,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": 1,
+"route": "Western",
+"level": "very high",
+"why": "recent incidents here",
+"port": "Palma",
+"port_km": 155
+},
+{
+"lat": 38,
+"lon": 10,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": 11,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 38,
+"lon": 12,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": 13,
+"route": "Central",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 38,
+"lon": 14,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 38,
+"lon": 15,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 38,
+"lon": 16,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": 17,
+"route": "Central",
+"level": "lower",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 38,
+"lon": 19,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 38,
+"lon": 2,
+"route": "Western",
+"level": "high",
+"why": "recent incidents here",
+"port": "Palma",
+"port_km": 120
+},
+{
+"lat": 38,
+"lon": 20,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 38,
+"lon": 21,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 38,
+"lon": 23,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 38,
+"lon": 24,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": 25,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": 26,
+"route": "Eastern",
+"level": "very high",
+"why": "long-run record here",
+"port": "Lesvos (Mytilene)",
+"port_km": 67
+},
+{
+"lat": 38,
+"lon": 27,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": 28,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 38,
+"lon": 29,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 38,
+"lon": 3,
+"route": "Western",
+"level": "raised",
+"why": "recent incidents nearby"
+},
+{
+"lat": 38,
+"lon": 4,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 38,
+"lon": 5,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 38,
+"lon": 6,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 38,
+"lon": 7,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 38,
+"lon": 8,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 38,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "long-run record here"
+},
+{
+"lat": 39,
+"lon": -1,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 39,
+"lon": -2,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 39,
+"lon": 0,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 39,
+"lon": 1,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 39,
+"lon": 10,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 39,
+"lon": 11,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 39,
+"lon": 12,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 39,
+"lon": 13,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 39,
+"lon": 14,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 39,
+"lon": 15,
+"route": "Central",
+"level": "raised",
+"why": "recent incidents here"
+},
+{
+"lat": 39,
+"lon": 16,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 39,
+"lon": 17,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 39,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "long-run record here"
+},
+{
+"lat": 39,
+"lon": 19,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 39,
+"lon": 2,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Palma",
+"port_km": 15
+},
+{
+"lat": 39,
+"lon": 20,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 39,
+"lon": 21,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 39,
+"lon": 23,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 39,
+"lon": 24,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 39,
+"lon": 25,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 39,
+"lon": 26,
+"route": "Eastern",
+"level": "very high",
+"why": "long-run record here",
+"port": "Lesvos (Mytilene)",
+"port_km": 45
+},
+{
+"lat": 39,
+"lon": 27,
+"route": "Eastern",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 39,
+"lon": 28,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 39,
+"lon": 3,
+"route": "Western",
+"level": "very high",
+"why": "recent incidents here",
+"port": "Palma",
+"port_km": 73
+},
+{
+"lat": 39,
+"lon": 4,
+"route": "Western",
+"level": "high",
+"why": "long-run record here",
+"port": "Palma",
+"port_km": 159
+},
+{
+"lat": 39,
+"lon": 5,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 39,
+"lon": 7,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 39,
+"lon": 8,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 39,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 40,
+"lon": -1,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 40,
+"lon": -2,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 40,
+"lon": 0,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 40,
+"lon": 1,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 40,
+"lon": 14,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 40,
+"lon": 15,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 40,
+"lon": 16,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 40,
+"lon": 17,
+"route": "Central",
+"level": "lower",
+"why": "long-run record here"
+},
+{
+"lat": 40,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 40,
+"lon": 19,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 40,
+"lon": 2,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 40,
+"lon": 20,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 40,
+"lon": 21,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 40,
+"lon": 23,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 40,
+"lon": 24,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 40,
+"lon": 25,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 40,
+"lon": 26,
+"route": "Eastern",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 40,
+"lon": 27,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 40,
+"lon": 3,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 40,
+"lon": 4,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 40,
+"lon": 5,
+"route": "Western",
+"level": "lower",
+"why": "recent incidents nearby"
+},
+{
+"lat": 41,
+"lon": 0,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 41,
+"lon": 1,
+"route": "Western",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 41,
+"lon": 16,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 41,
+"lon": 17,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 41,
+"lon": 18,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 41,
+"lon": 2,
+"route": "Western",
+"level": "raised",
+"why": "recent incidents here"
+},
+{
+"lat": 41,
+"lon": 23,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 41,
+"lon": 24,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 41,
+"lon": 25,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 41,
+"lon": 26,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 41,
+"lon": 27,
+"route": "Eastern",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 41,
+"lon": 3,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 42,
+"lon": 0,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 42,
+"lon": 1,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 42,
+"lon": 10,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 42,
+"lon": 11,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 42,
+"lon": 2,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 42,
+"lon": 3,
+"route": "Western",
+"level": "lower",
+"why": "season on this route"
+},
+{
+"lat": 42,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 43,
+"lon": 10,
+"route": "Central",
+"level": "raised",
+"why": "long-run record here"
+},
+{
+"lat": 43,
+"lon": 11,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 43,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 44,
+"lon": 10,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 44,
+"lon": 11,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+},
+{
+"lat": 44,
+"lon": 9,
+"route": "Central",
+"level": "lower",
+"why": "recent activity on the route"
+}
+],
+"test": {
+"reference": {
+"auc": 0.879,
+"brier": 0.0258,
+"top10_deaths": 0.664
+},
+"monthly": [
+{
+"m": "2023-01",
+"n": 9,
+"hit": 7,
+"v": 35,
+"vhit": 31
+},
+{
+"m": "2023-02",
+"n": 12,
+"hit": 8,
+"v": 236,
+"vhit": 93
+},
+{
+"m": "2023-03",
+"n": 11,
+"hit": 7,
+"v": 208,
+"vhit": 145
+},
+{
+"m": "2023-04",
+"n": 13,
+"hit": 9,
+"v": 441,
+"vhit": 434
+},
+{
+"m": "2023-05",
+"n": 11,
+"hit": 9,
+"v": 128,
+"vhit": 91
+},
+{
+"m": "2023-06",
+"n": 11,
+"hit": 7,
+"v": 77,
+"vhit": 53
+},
+{
+"m": "2023-07",
+"n": 13,
+"hit": 10,
+"v": 78,
+"vhit": 69
+},
+{
+"m": "2023-08",
+"n": 14,
+"hit": 11,
+"v": 191,
+"vhit": 181
+},
+{
+"m": "2023-09",
+"n": 11,
+"hit": 9,
+"v": 21,
+"vhit": 17
+},
+{
+"m": "2023-10",
+"n": 10,
+"hit": 8,
+"v": 47,
+"vhit": 21
+},
+{
+"m": "2023-11",
+"n": 10,
+"hit": 8,
+"v": 52,
+"vhit": 38
+},
+{
+"m": "2023-12",
+"n": 9,
+"hit": 7,
+"v": 184,
+"vhit": 88
+},
+{
+"m": "2024-01",
+"n": 12,
+"hit": 9,
+"v": 44,
+"vhit": 35
+},
+{
+"m": "2024-02",
+"n": 11,
+"hit": 7,
+"v": 170,
+"vhit": 132
+},
+{
+"m": "2024-03",
+"n": 11,
+"hit": 8,
+"v": 156,
+"vhit": 132
+},
+{
+"m": "2024-04",
+"n": 13,
+"hit": 11,
+"v": 171,
+"vhit": 152
+},
+{
+"m": "2024-05",
+"n": 10,
+"hit": 8,
+"v": 96,
+"vhit": 94
+},
+{
+"m": "2024-06",
+"n": 10,
+"hit": 4,
+"v": 171,
+"vhit": 77
+},
+{
+"m": "2024-07",
+"n": 10,
+"hit": 7,
+"v": 49,
+"vhit": 27
+},
+{
+"m": "2024-08",
+"n": 9,
+"hit": 7,
+"v": 66,
+"vhit": 62
+},
+{
+"m": "2024-09",
+"n": 13,
+"hit": 9,
+"v": 170,
+"vhit": 123
+},
+{
+"m": "2024-10",
+"n": 10,
+"hit": 8,
+"v": 88,
+"vhit": 81
+},
+{
+"m": "2024-11",
+"n": 13,
+"hit": 12,
+"v": 116,
+"vhit": 108
+},
+{
+"m": "2024-12",
+"n": 15,
+"hit": 9,
+"v": 230,
+"vhit": 148
+},
+{
+"m": "2025-01",
+"n": 18,
+"hit": 13,
+"v": 165,
+"vhit": 120
+},
+{
+"m": "2025-02",
+"n": 11,
+"hit": 7,
+"v": 90,
+"vhit": 40
+},
+{
+"m": "2025-03",
+"n": 11,
+"hit": 7,
+"v": 104,
+"vhit": 80
+},
+{
+"m": "2025-04",
+"n": 17,
+"hit": 8,
+"v": 135,
+"vhit": 113
+},
+{
+"m": "2025-05",
+"n": 13,
+"hit": 9,
+"v": 92,
+"vhit": 86
+},
+{
+"m": "2025-06",
+"n": 14,
+"hit": 12,
+"v": 114,
+"vhit": 103
+},
+{
+"m": "2025-07",
+"n": 12,
+"hit": 12,
+"v": 141,
+"vhit": 141
+},
+{
+"m": "2025-08",
+"n": 14,
+"hit": 11,
+"v": 94,
+"vhit": 81
+},
+{
+"m": "2025-09",
+"n": 12,
+"hit": 11,
+"v": 100,
+"vhit": 39
+},
+{
+"m": "2025-10",
+"n": 18,
+"hit": 12,
+"v": 153,
+"vhit": 123
+},
+{
+"m": "2025-11",
+"n": 10,
+"hit": 6,
+"v": 118,
+"vhit": 88
+},
+{
+"m": "2025-12",
+"n": 11,
+"hit": 8,
+"v": 58,
+"vhit": 15
+},
+{
+"m": "2026-01",
+"n": 10,
+"hit": 9,
+"v": 24,
+"vhit": 22
+},
+{
+"m": "2026-02",
+"n": 12,
+"hit": 7,
+"v": 133,
+"vhit": 91
+},
+{
+"m": "2026-03",
+"n": 13,
+"hit": 10,
+"v": 163,
+"vhit": 114
+},
+{
+"m": "2026-04",
+"n": 15,
+"hit": 11,
+"v": 276,
+"vhit": 248
+},
+{
+"m": "2026-05",
+"n": 6,
+"hit": 6,
+"v": 31,
+"vhit": 31
+},
+{
+"m": "2026-06",
+"n": 16,
+"hit": 11,
+"v": 107,
+"vhit": 84
+},
+{
+"m": "2026-07",
+"n": 7,
+"hit": 5,
+"v": 23,
+"vhit": 19
+},
+{
+"m": "2026-08",
+"n": 15,
+"hit": 12,
+"v": 268,
+"vhit": 203
+},
+{
+"m": "2026-09",
+"n": 11,
+"hit": 7,
+"v": 51,
+"vhit": 20
+},
+{
+"m": "2026-10",
+"n": 6,
+"hit": 5,
+"v": 19,
+"vhit": 18
+},
+{
+"m": "2026-11",
+"n": 11,
+"hit": 8,
+"v": 124,
+"vhit": 61
+}
+],
+"n_test": 16967,
+"pos_test": 554,
+"victims_test": 5808,
+"auc": 0.919,
+"brier": 0.0245,
+"top10_deaths": 0.746,
+"test_months": "2023-01 to 2026-11"
+}
+}

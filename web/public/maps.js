@@ -1,0 +1,227 @@
+/* HOPE Atlas: the small maps in the Analysis and Routes tabs.
+   Every map is drawn from data/incidents.json (and data/departures.json for flows); records whose
+   position contradicts their route (coord_flag) are left off, as on the main map. Each map has a
+   "Show the numbers" table under it. */
+(function () {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const mapped = (D) => D.inc.filter((d) => d.lat != null && !d.coord_flag);
+
+  // one small map; returns the map object from H.mapBase
+  function mini(el, D, label, ratio) {
+    return H.mapBase(el, D.land, { ratio: ratio || 0.6, label });
+  }
+  const rScale = (max, px) => d3.scaleSqrt().domain([0, max]).range([0, px]);
+
+  // a hover card that works on every small map
+  function hover(box, sel, lines) {
+    const tt = H.tip(box);
+    sel.style('cursor', 'default')
+      .on('pointerenter pointermove', (ev, d) => { const [x, y] = d3.pointer(ev, box); tt.replaceChildren(); lines(d).forEach((l, i) => { const e = H.line(tt, l, i ? 'm' : null); if (!i) e.style.fontWeight = '600'; }); H.place(box, tt, x, y); })
+      .on('pointerleave', () => { tt.hidden = true; });
+  }
+
+  // ---------------------------------------------------------------- 1. year by year
+  function years(D) {
+    const box = $('#map-years'); if (!box) return;
+    const rows = mapped(D), ys = [...new Set(rows.map((d) => d.year))].sort();
+    const r = rScale(d3.max(rows, (d) => d.total), 16);
+    box.replaceChildren();
+    ys.forEach((y) => {
+      const cell = document.createElement('div'); cell.className = 'mini';
+      const cap = document.createElement('div'); cap.className = 'mini-cap';
+      const s = rows.filter((d) => d.year === y), tot = d3.sum(D.inc.filter((d) => d.year === y), (d) => d.total);
+      cap.textContent = `${y} · ${H.nf(tot)}`;
+      const mapEl = document.createElement('div'); mapEl.className = 'mini-map';
+      cell.append(cap, mapEl); box.append(cell);
+      const m = mini(mapEl, D, `${y}: ${H.nf(tot)} ${H.t('dead_missing')}`, 0.5);
+      const c = m.zg.append('g').selectAll('circle').data(s.sort((a, b) => b.total - a.total)).join('circle')
+        .attr('cx', (d) => m.proj([d.lon, d.lat])[0]).attr('cy', (d) => m.proj([d.lon, d.lat])[1]).attr('r', (d) => Math.max(1.2, r(d.total)))
+        .style('fill', (d) => H.col(d.route)).style('fill-opacity', 0.55).style('stroke', (d) => H.col(d.route)).style('stroke-width', 0.5);
+      hover(mapEl, c, (d) => [H.date(d.date), `${H.nf(d.total)} ${H.t('dead_missing')}`, d.location || '']);
+    });
+    H.dataTable(box, H.t('mp_years_h'), ['', ...H.ROUTES.map((k) => H.t(k)), H.t('total')],
+      ys.map((y) => { const s = D.inc.filter((d) => d.year === y); return [String(y), ...H.ROUTES.map((k) => H.nf(d3.sum(s.filter((d) => d.route === k), (d) => d.total))), H.nf(d3.sum(s, (d) => d.total))]; }));
+  }
+
+  // ---------------------------------------------------------------- 2. seasons
+  const SEASONS = [['mp_s_win', [12, 1, 2]], ['mp_s_spr', [3, 4, 5]], ['mp_s_sum', [6, 7, 8]], ['mp_s_aut', [9, 10, 11]]];
+  function seasons(D) {
+    const box = $('#map-seasons'); if (!box) return;
+    const rows = mapped(D).filter((d) => d.year <= 2025);   // whole years only, so seasons compare fairly
+    // 1° cells, total dead and missing per season
+    const key = (d) => Math.floor(d.lat) + ',' + Math.floor(d.lon);
+    const all = SEASONS.map(([k, ms]) => ({ k, cells: d3.rollups(rows.filter((d) => ms.includes(d.month)), (v) => d3.sum(v, (d) => d.total), key).map(([c, v]) => { const [a, b] = c.split(',').map(Number); return { lat: a, lon: b, v }; }) }));
+    const max = d3.max(all.flatMap((s) => s.cells), (c) => c.v), col = d3.scaleSequentialLog(d3.interpolateYlOrRd).domain([1, max]);
+    box.replaceChildren();
+    all.forEach((s) => {
+      const cell = document.createElement('div'); cell.className = 'mini';
+      const cap = document.createElement('div'); cap.className = 'mini-cap'; cap.textContent = `${H.t(s.k)} · ${H.nf(d3.sum(s.cells, (c) => c.v))}`;
+      const mapEl = document.createElement('div'); mapEl.className = 'mini-map'; cell.append(cap, mapEl); box.append(cell);
+      const m = mini(mapEl, D, H.t(s.k), 0.5);
+      const g = m.zg.append('g').selectAll('path').data(s.cells).join('path')
+        .attr('d', (c) => { const p = [[c.lon, c.lat], [c.lon + 1, c.lat], [c.lon + 1, c.lat + 1], [c.lon, c.lat + 1]].map((q) => m.proj(q)); return 'M' + p.join('L') + 'Z'; })
+        .style('fill', (c) => col(Math.max(1, c.v))).style('fill-opacity', 0.85);
+      hover(mapEl, g, (c) => [`${c.lat}–${c.lat + 1}°N, ${c.lon}–${c.lon + 1}°E`, `${H.nf(c.v)} ${H.t('dead_missing')}`]);
+    });
+    H.dataTable(box, H.t('mp_seasons_h'), ['', ...H.ROUTES.map((k) => H.t(k)), H.t('total')],
+      SEASONS.map(([k, ms]) => { const s = D.inc.filter((d) => d.year <= 2025 && ms.includes(d.month)); return [H.t(k), ...H.ROUTES.map((r) => H.nf(d3.sum(s.filter((d) => d.route === r), (d) => d.total))), H.nf(d3.sum(s, (d) => d.total))]; }));
+  }
+
+  // ---------------------------------------------------------------- 3. never found
+  function neverFound(D) {
+    const box = $('#map-missing'); if (!box) return;
+    const rows = mapped(D), key = (d) => Math.floor(d.lat) + ',' + Math.floor(d.lon);
+    const cells = d3.rollups(rows, (v) => ({ dead: d3.sum(v, (d) => d.dead || 0), miss: d3.sum(v, (d) => d.missing || 0), n: v.length }), key)
+      .map(([c, o]) => { const [a, b] = c.split(',').map(Number); return { lat: a, lon: b, ...o, tot: o.dead + o.miss, share: o.miss / Math.max(1, o.dead + o.miss) }; })
+      .filter((c) => c.tot >= 20);   // too few victims make a share meaningless
+    const m = mini(box, D, H.t('mp_missing_h'), 0.55), col = d3.scaleSequential(d3.interpolatePuBu).domain([0, 1]);
+    const g = m.zg.append('g').selectAll('path').data(cells).join('path')
+      .attr('d', (c) => { const p = [[c.lon, c.lat], [c.lon + 1, c.lat], [c.lon + 1, c.lat + 1], [c.lon, c.lat + 1]].map((q) => m.proj(q)); return 'M' + p.join('L') + 'Z'; })
+      .style('fill', (c) => col(c.share)).style('stroke', 'var(--bg)').style('stroke-width', 0.5);
+    hover(box, g, (c) => [H.pct(c.share) + ' ' + H.t('missing'), `${H.nf(c.miss)} ${H.t('missing')} · ${H.nf(c.dead)} ${H.t('recovered')}`, `${c.n} ${H.t('sel_incidents')}`]);
+    legendRamp(m, col, [0, 0.5, 1], H.pct, H.t('mp_missing_leg'));
+    const top = cells.slice().sort((a, b) => b.miss - a.miss).slice(0, 15);
+    H.dataTable(box, H.t('mp_missing_h'), [H.t('mp_cell'), H.t('missing'), H.t('recovered'), '%'], top.map((c) => [`${c.lat}°N ${c.lon}°E`, H.nf(c.miss), H.nf(c.dead), H.pct(c.share)]));
+  }
+
+  // ---------------------------------------------------------------- 4. source quality by place
+  const qmax = (q) => Math.max(...String(q).split(',').map(Number).filter((n) => !isNaN(n)));
+  function quality(D) {
+    const box = $('#map-quality'); if (!box) return;
+    const rows = mapped(D), key = (d) => Math.floor(d.lat) + ',' + Math.floor(d.lon);
+    const cells = d3.rollups(rows, (v) => ({ low: d3.sum(v.filter((d) => qmax(d.quality) <= 2), (d) => d.total), tot: d3.sum(v, (d) => d.total), n: v.length }), key)
+      .map(([c, o]) => { const [a, b] = c.split(',').map(Number); return { lat: a, lon: b, ...o, share: o.low / Math.max(1, o.tot) }; }).filter((c) => c.tot >= 20);
+    const m = mini(box, D, H.t('mp_quality_h'), 0.55), col = d3.scaleSequential(d3.interpolateOranges).domain([0, 1]);
+    const g = m.zg.append('g').selectAll('path').data(cells).join('path')
+      .attr('d', (c) => { const p = [[c.lon, c.lat], [c.lon + 1, c.lat], [c.lon + 1, c.lat + 1], [c.lon, c.lat + 1]].map((q) => m.proj(q)); return 'M' + p.join('L') + 'Z'; })
+      .style('fill', (c) => col(c.share)).style('stroke', 'var(--bg)').style('stroke-width', 0.5);
+    hover(box, g, (c) => [H.pct(c.share) + ' ' + H.t('mp_quality_low'), `${H.nf(c.tot)} ${H.t('dead_missing')} · ${c.n} ${H.t('sel_incidents')}`]);
+    legendRamp(m, col, [0, 0.5, 1], H.pct, H.t('mp_quality_leg'));
+    const top = cells.slice().sort((a, b) => b.low - a.low).slice(0, 15);
+    H.dataTable(box, H.t('mp_quality_h'), [H.t('mp_cell'), H.t('mp_quality_low'), H.t('dead_missing')], top.map((c) => [`${c.lat}°N ${c.lon}°E`, H.pct(c.share), H.nf(c.tot)]));
+  }
+
+  // ---------------------------------------------------------------- 5. departure to wreck
+  function flows(D) {
+    const box = $('#map-flows'); if (!box || !D.dep) return;
+    const byId = new Map(D.inc.map((d) => [d.id, d]));
+    const links = Object.entries(D.dep).map(([id, p]) => ({ p, r: byId.get(id) })).filter((o) => o.r && o.r.lat != null && !o.r.coord_flag && o.p.lat != null);
+    const m = mini(box, D, H.t('mp_flows_h'), 0.58);
+    const arc = (a, b) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1]; return `M${a}Q${mx - dy * 0.18},${my + dx * 0.18} ${b}`; };
+    m.zg.append('g').selectAll('path').data(links).join('path')
+      .attr('d', (o) => arc(m.proj([o.p.lon, o.p.lat]), m.proj([o.r.lon, o.r.lat])))
+      .style('fill', 'none').style('stroke', (o) => H.col(o.r.route)).style('stroke-opacity', 0.28).style('stroke-width', (o) => Math.min(4, 0.6 + Math.sqrt(o.r.total) / 6));
+    const ports = d3.rollups(links, (v) => ({ n: v.length, v: d3.sum(v, (o) => o.r.total), lon: v[0].p.lon, lat: v[0].p.lat, route: v[0].r.route }), (o) => o.p.place || o.p.country).map(([k, o]) => ({ k, ...o }));
+    const r = rScale(d3.max(ports, (p) => p.v), 14);
+    const c = m.zg.append('g').selectAll('circle').data(ports).join('circle').attr('cx', (p) => m.proj([p.lon, p.lat])[0]).attr('cy', (p) => m.proj([p.lon, p.lat])[1])
+      .attr('r', (p) => Math.max(2.5, r(p.v))).style('fill', 'var(--bg)').style('stroke', 'var(--fg)').style('stroke-width', 1.2);
+    hover(box, c, (p) => [p.k, `${p.n} ${H.t('sel_incidents')} · ${H.nf(p.v)} ${H.t('dead_missing')}`, H.t('mp_flows_tip')]);
+    m.zg.append('g').selectAll('circle').data(links).join('circle').attr('cx', (o) => m.proj([o.r.lon, o.r.lat])[0]).attr('cy', (o) => m.proj([o.r.lon, o.r.lat])[1]).attr('r', 1.6).style('fill', (o) => H.col(o.r.route));
+    const top = ports.sort((a, b) => b.v - a.v).slice(0, 20);
+    H.dataTable(box, H.t('mp_flows_h'), [H.t('mp_port'), H.t('sel_incidents'), H.t('dead_missing')], top.map((p) => [p.k, H.nf(p.n), H.nf(p.v)]));
+    const n = $('#map-flows-n'); if (n) n.textContent = H.t('mp_flows_n', { n: H.nf(links.length), N: H.nf(D.inc.length) });
+  }
+
+  // ---------------------------------------------------------------- 6. how the centre of danger moved
+  function drift(D) {
+    const box = $('#map-drift'); if (!box) return;
+    const rows = mapped(D), corrs = d3.rollups(rows, (v) => d3.sum(v, (d) => d.total), (d) => d.corridor).sort((a, b) => b[1] - a[1]).slice(0, 6).map((d) => d[0]);
+    const series = corrs.map((c) => {
+      const s = rows.filter((d) => d.corridor === c);
+      // three-year periods: yearly centres jump around too much to read
+      const per = (y) => (y <= 2016 ? '2014–16' : y <= 2019 ? '2017–19' : y <= 2022 ? '2020–22' : '2023–26');
+      const pts = d3.rollups(s, (v) => { const w = d3.sum(v, (d) => d.total); return { lon: d3.sum(v, (d) => d.lon * d.total) / w, lat: d3.sum(v, (d) => d.lat * d.total) / w, w }; }, (d) => per(d.year))
+        .filter(([, o]) => o.w >= 10).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([y, o]) => ({ y, ...o }));
+      return { c, route: s[0].route, pts };
+    }).filter((s) => s.pts.length >= 2);
+    // frame the map on the centres themselves
+    const lons = series.flatMap((s) => s.pts.map((p) => p.lon)), lats = series.flatMap((s) => s.pts.map((p) => p.lat));
+    const bbox = { type: 'MultiPoint', coordinates: [[d3.min(lons) - 1.5, d3.min(lats) - 1], [d3.max(lons) + 1.5, d3.max(lats) + 1]] };
+    const m = H.mapBase(box, D.land, { ratio: 0.55, bbox, label: H.t('mp_drift_h') });
+    series.forEach((s) => {
+      const xy = s.pts.map((p) => m.proj([p.lon, p.lat]));
+      const mk = 'ar' + Math.random().toString(36).slice(2, 7);
+      m.svg.append('defs').append('marker').attr('id', mk).attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5).attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto')
+        .append('path').attr('d', 'M0,0L10,5L0,10z').style('fill', H.col(s.route));
+      for (let i = 1; i < xy.length; i++) m.zg.append('line').attr('x1', xy[i - 1][0]).attr('y1', xy[i - 1][1]).attr('x2', xy[i][0]).attr('y2', xy[i][1])
+        .style('stroke', H.col(s.route)).style('stroke-width', 1.8).style('stroke-opacity', 0.85).attr('marker-end', `url(#${mk})`);
+      const e = xy[xy.length - 1];
+      const right = e[0] > m.W * 0.72; m.zg.append('text').attr('x', right ? e[0] - 8 : e[0] + 8).attr('y', e[1] + 14).attr('text-anchor', right ? 'end' : 'start').style('font-size', '10.5px').style('font-weight', 600).style('fill', H.col(s.route)).style('paint-order', 'stroke').style('stroke', 'var(--sea)').style('stroke-width', 3).text(H.tc(s.c));
+      const c = m.zg.append('g').selectAll('circle').data(s.pts).join('circle').attr('cx', (p, i) => xy[i][0]).attr('cy', (p, i) => xy[i][1]).attr('r', (p, i) => (i === 0 || i === s.pts.length - 1 ? 4.5 : 3))
+        .style('fill', (p, i) => (i === s.pts.length - 1 ? H.col(s.route) : 'var(--bg)')).style('stroke', H.col(s.route)).style('stroke-width', 1.4);
+      hover(box, c, (p) => [`${H.tc(s.c)}, ${p.y}`, `${H.nf(p.w)} ${H.t('dead_missing')}`, `${p.lat.toFixed(2)}°N ${p.lon.toFixed(2)}°E`]);
+      [0, s.pts.length - 1].forEach((i) => m.zg.append('text').attr('x', xy[i][0] + 6).attr('y', xy[i][1] - 5).style('font-size', '10.5px').style('fill', 'var(--fg)').style('paint-order', 'stroke').style('stroke', 'var(--sea)').style('stroke-width', 3).text(String(s.pts[i].y)));
+    });
+    H.dataTable(box, H.t('mp_drift_h'), [H.t('mp_corridor'), H.t('mp_first'), H.t('mp_last'), H.t('mp_moved')], series.map((s) => {
+      const a = s.pts[0], b = s.pts[s.pts.length - 1], km = d3.geoDistance([a.lon, a.lat], [b.lon, b.lat]) * 6371;
+      return [H.tc(s.c), `${a.y}: ${a.lat.toFixed(1)}°N ${a.lon.toFixed(1)}°E`, `${b.y}: ${b.lat.toFixed(1)}°N ${b.lon.toFixed(1)}°E`, H.nf(Math.round(km)) + ' km'];
+    }));
+  }
+
+
+  // ---------------------------------------------------------------- responders: risk outlook, its test, ports
+  const LV = ['very high', 'high', 'raised'], LVC = { 'very high': '#b2182b', high: '#ef8a62', raised: '#fddbc7' };
+  function riskMap(D) {
+    const box = $('#rk-map'), R = D.risk; if (!box || !R) return;
+    const m = mini(box, D, H.t('rk_h'), 0.55), d = R.cell_deg || 1;
+    const g = m.zg.append('g').selectAll('path').data(R.cells.filter((c) => c.level !== 'lower')).join('path')
+      .attr('d', (c) => { const p = [[c.lon, c.lat], [c.lon + d, c.lat], [c.lon + d, c.lat + d], [c.lon, c.lat + d]].map((q) => m.proj(q)); return 'M' + p.join('L') + 'Z'; })
+      .style('fill', (c) => LVC[c.level]).style('fill-opacity', 0.85).style('stroke', 'var(--bg)').style('stroke-width', 0.6);
+    hover(box, g, (c) => [H.t('rk_lv_' + c.level.replace(' ', '_')), H.t('rk_why', { w: H.t('rk_w_' + c.why.replace(/ /g, '_')) }), c.port ? H.t('rk_port', { p: c.port, k: H.nf(c.port_km) }) : '']);
+    $('#rk-leg').replaceChildren(...LV.map((k) => { const s = document.createElement('span'), i = document.createElement('i'); i.className = 'sw'; i.style.background = LVC[k]; s.append(i, H.t('rk_lv_' + k.replace(' ', '_'))); return s; }));
+    $('#rk-issued').textContent = H.t('rk_issued', { m: R.month, t: R.issued });
+    const top = R.cells.filter((c) => c.level === 'very high');
+    H.dataTable($('#rk-leg'), H.t('rk_h'), [H.t('mp_cell'), H.t('rk_level'), H.t('rk_driver'), H.t('rp_port')],
+      top.map((c) => [`${c.lat}–${c.lat + d}°N ${c.lon}–${c.lon + d}°E`, H.t('rk_lv_very_high'), H.t('rk_w_' + c.why.replace(/ /g, '_')), c.port ? `${c.port}, ${H.nf(c.port_km)} km` : '–']));
+  }
+  function riskTest(D) {
+    const T = D.risk && D.risk.test, X = D.riskTests; if (!T || !$('#rt-tiles')) return;
+    const tile = (v, k) => { const d = document.createElement('div'), a = document.createElement('div'), b = document.createElement('div'); a.className = 'v'; a.textContent = v; b.className = 'l'; b.textContent = k; d.append(a, b); return d; };
+    $('#rt-tiles').className = 'sel card'; $('#rt-tiles').replaceChildren(tile(H.pct(T.top10_deaths), H.t('rt_t_top')), tile(H.pct(T.reference.top10_deaths), H.t('rt_t_ref')), tile(T.auc.toFixed(2), H.t('rt_t_auc')), tile(H.nf(T.pos_test), H.t('rt_t_n')));
+    // month by month: share of deadly incidents that fell in that month's top-10% cells
+    const el = $('#rt-chart'); el.replaceChildren();
+    const W = Math.max(300, el.clientWidth - 2), Hh = 220, mg = { t: 12, r: 10, b: 26, l: 40 }, rows = T.monthly.filter((r) => r.n > 0);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('role', 'img').attr('aria-label', H.t('rt_chart'));
+    const x = d3.scaleBand().domain(rows.map((r) => r.m)).range([mg.l, W - mg.r]).padding(0.15), y = d3.scaleLinear().domain([0, 1]).range([Hh - mg.b, mg.t]);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => H.pct(v)));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - mg.b})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.m).filter((m) => m.endsWith('-01'))).tickFormat((m) => m.slice(0, 4)));
+    const tt = H.tip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.m)).attr('width', x.bandwidth()).attr('y', (r) => y(r.hit / r.n)).attr('height', (r) => y(0) - y(r.hit / r.n)).style('fill', 'var(--accent)')
+      .on('pointerenter pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); tt.replaceChildren(); H.line(tt, r.m).style.fontWeight = '600'; H.line(tt, H.t('rt_tip', { h: r.hit, n: r.n }), 'm'); H.place(el, tt, px, py); }).on('pointerleave', () => { tt.hidden = true; });
+    svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(0.1)).attr('y2', y(0.1)).style('stroke', 'var(--fg)').style('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', mg.l + 6).attr('y', y(0.1) - 5).attr('text-anchor', 'start').style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', 3).style('font-size', '11px').style('fill', 'var(--muted)').text(H.t('rt_chance'));
+    H.dataTable(el, H.t('rt_chart'), ['', H.t('rt_col_n'), H.t('rt_col_hit')], rows.map((r) => [r.m, String(r.n), String(r.hit)]));
+    if (X) {
+      const t = $('#rt-table'), th = t.createTHead(); t.replaceChildren(); const hr = t.createTHead().insertRow();
+      [H.t('rt_th_sig'), H.t('rt_th_model'), 'AUC', 'Brier', H.t('rt_th_top')].forEach((s) => { const c = document.createElement('th'); c.textContent = s; hr.append(c); });
+      const tb = t.createTBody(); X.rows.forEach((r) => { const tr = tb.insertRow(); [r.signals, r.model, r.AUC.toFixed(3), r.Brier.toFixed(4), H.pct(r.top10)].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i > 1) c.className = 'n'; }); });
+    }
+  }
+  function riskPorts(D) {
+    const t = $('#rp-table'), R = D.risk; if (!t || !R) return; t.replaceChildren();
+    const rows = d3.rollups(R.cells.filter((c) => c.port), (v) => ({ n: v.length, far: d3.max(v, (c) => c.port_km), near: d3.min(v, (c) => c.port_km), vh: v.filter((c) => c.level === 'very high').length }), (c) => c.port).sort((a, b) => b[1].n - a[1].n);
+    const hr = t.createTHead().insertRow(); [H.t('rp_port'), H.t('rp_cells'), H.t('rp_vh'), H.t('rp_range')].forEach((s) => { const c = document.createElement('th'); c.textContent = s; hr.append(c); });
+    const tb = t.createTBody(); rows.forEach(([p, o]) => { const tr = tb.insertRow(); [p, String(o.n), String(o.vh), `${H.nf(o.near)}–${H.nf(o.far)} km`].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i) c.className = 'n'; }); });
+  }
+
+  // a small colour key drawn in the corner of a map
+  function legendRamp(m, col, ticks, fmt, label) {
+    const w = 120, x0 = m.W - 134, y0 = 30, g = m.svg.append('g').attr('class', 'ramp');
+    const id = 'g' + Math.random().toString(36).slice(2, 8), defs = m.svg.append('defs'), lg = defs.append('linearGradient').attr('id', id);
+    d3.range(0, 1.01, 0.1).forEach((t) => lg.append('stop').attr('offset', t).attr('stop-color', col(t * (col.domain()[1] - col.domain()[0]) + col.domain()[0])));
+    g.append('rect').attr('x', x0 - 4).attr('y', y0 - 16).attr('width', w + 8).attr('height', 40).style('fill', 'var(--bg)').style('fill-opacity', 0.85).attr('rx', 4);
+    g.append('text').attr('x', x0).attr('y', y0 - 4).style('font-size', '10.5px').style('fill', 'var(--muted)').text(label);
+    g.append('rect').attr('x', x0).attr('y', y0).attr('width', w).attr('height', 8).style('fill', `url(#${id})`);
+    ticks.forEach((t) => g.append('text').attr('x', x0 + (w * (t - col.domain()[0])) / (col.domain()[1] - col.domain()[0])).attr('y', y0 + 19).attr('text-anchor', 'middle').style('font-size', '10px').style('fill', 'var(--muted)').text(fmt(t)));
+  }
+
+  window.HM = {
+    render(D, tab) {
+      if (!D || !D.inc || !D.land) return;
+      if (tab === 'analysis') { years(D); seasons(D); neverFound(D); quality(D); }
+      if (tab === 'routes') { flows(D); drift(D); }
+      if (tab === 'responders') { riskMap(D); riskTest(D); riskPorts(D); }
+    },
+  };
+})();

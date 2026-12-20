@@ -1,0 +1,481 @@
+{
+ "about": "Free satellite crops around incidents, for the incident-page image viewer.",
+ "entries": [
+  {
+   "incident_id": "2026.MMP1564",
+   "kind": "s2",
+   "file": "data/sat/2026_MMP1564_s2.jpg",
+   "scene": "S2A_MSIL2A_20261219T095331_R079_T33STV_20261219T150155",
+   "captured_utc": "2026-12-19T09:53:31Z",
+   "cloud_pct": 0.002476,
+   "pixel_m": 16.7,
+   "bounds": [
+    12.52831,
+    35.42477,
+    12.69755,
+    35.56318
+   ],
+   "centre": [
+    12.613,
+    35.494
+   ],
+   "radius_km": 3.0,
+   "boat": "rubber",
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2026.MMP1564",
+   "kind": "s1",
+   "file": "data/sat/2026_MMP1564_s1.jpg",
+   "scene": "S1D_IW_GRDH_1SDV_20261216T170320_20261216T170345_005933_00B742",
+   "captured_utc": "2026-12-16T17:03:33Z",
+   "cloud_pct": null,
+   "pixel_m": 16.7,
+   "bounds": [
+    12.52831,
+    35.42477,
+    12.69755,
+    35.56318
+   ],
+   "centre": [
+    12.613,
+    35.494
+   ],
+   "radius_km": 3.0,
+   "boat": "rubber",
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2015.MMP00108",
+   "kind": "s1",
+   "file": "data/sat/2015_MMP00108_s1.jpg",
+   "scene": "S1A_IW_GRDH_1SDV_20150418T165503_20150418T165528_005541_007158",
+   "captured_utc": "2015-04-18T16:55:16Z",
+   "cloud_pct": null,
+   "pixel_m": 88.9,
+   "bounds": [
+    14.53159,
+    34.66884,
+    15.11702,
+    35.39111
+   ],
+   "centre": [
+    14.678,
+    35.03
+   ],
+   "radius_km": 48.3,
+   "boat": "wooden",
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2023.MMP0412",
+   "kind": "s2",
+   "file": "data/sat/2023_MMP0412_s2.jpg",
+   "scene": "S2B_MSIL2A_20230612T091559_R093_T34SDF_20240911T011934",
+   "captured_utc": "2023-06-12T09:15:59Z",
+   "cloud_pct": 35.229033,
+   "pixel_m": 56.9,
+   "bounds": [
+    20.62134,
+    36.05613,
+    21.10901,
+    36.51808
+   ],
+   "centre": [
+    21.04,
+    36.18
+   ],
+   "radius_km": 15.0,
+   "boat": "wooden",
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2023.MMP0412",
+   "kind": "s1",
+   "file": "data/sat/2023_MMP0412_s1.jpg",
+   "scene": "S1A_IW_GRDH_1SDV_20230614T044057_20230614T044122_048977_05E3CC",
+   "captured_utc": "2023-06-14T04:41:09Z",
+   "cloud_pct": null,
+   "pixel_m": 83.4,
+   "bounds": [
+    20.62134,
+    35.84105,
+    21.459,
+    36.51808
+   ],
+   "centre": [
+    21.04,
+    36.18
+   ],
+   "radius_km": 15.0,
+   "boat": "wooden",
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2023.MMP0097",
+   "kind": "s2",
+   "file": "data/sat/2023_MMP0097_s2.jpg",
+   "scene": "S2A_MSIL2A_20230223T094031_R036_T33SXD_20240818T201115",
+   "captured_utc": "2023-02-23T09:40:31Z",
+   "cloud_pct": 32.661059,
+   "pixel_m": 13.3,
+   "bounds": [
+    16.85041,
+    38.8748,
+    16.99169,
+    38.98516
+   ],
+   "centre": [
+    16.921,
+    38.93
+   ],
+   "radius_km": 1.0,
+   "boat": "sail",
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2023.MMP0097",
+   "kind": "s1",
+   "file": "data/sat/2023_MMP0097_s1.jpg",
+   "scene": "S1A_IW_GRDH_1SDV_20230224T045627_20230224T045652_047373_05AFB1",
+   "captured_utc": "2023-02-24T04:56:40Z",
+   "cloud_pct": null,
+   "pixel_m": 13.3,
+   "bounds": [
+    16.85041,
+    38.8748,
+    16.99169,
+    38.98516
+   ],
+   "centre": [
+    16.921,
+    38.93
+   ],
+   "radius_km": 1.0,
+   "boat": "sail",
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2016.MMP00364",
+   "kind": "s2",
+   "file": "data/sat/2016_MMP00364_s2.jpg",
+   "scene": "S2A_MSIL2A_20160408T085642_R007_T35RLQ_20210211T022701",
+   "captured_utc": "2016-04-08T08:56:42Z",
+   "cloud_pct": 43.123534,
+   "pixel_m": 73.2,
+   "bounds": [
+    24.89151,
+    31.21115,
+    25.5908,
+    31.6277
+   ],
+   "centre": [
+    25.164,
+    31.576
+   ],
+   "radius_km": 20.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2016.MMP00517",
+   "kind": "s1",
+   "file": "data/sat/2016_MMP00517_s1.jpg",
+   "scene": "S1A_IW_GRDH_1SDV_20160603T162218_20160603T162243_011549_011A17",
+   "captured_utc": "2016-06-03T16:22:30Z",
+   "cloud_pct": null,
+   "pixel_m": 83.3,
+   "bounds": [
+    24.76323,
+    35.00021,
+    25.60334,
+    35.68851
+   ],
+   "centre": [
+    25.185,
+    35.345
+   ],
+   "radius_km": 15.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2016.MMP007463",
+   "kind": "s2",
+   "file": "data/sat/2016_MMP007463_s2.jpg",
+   "scene": "S2A_MSIL2A_20160919T083622_R064_T36RTV_20210213T023038",
+   "captured_utc": "2016-09-19T08:36:22Z",
+   "cloud_pct": 0.108736,
+   "pixel_m": 27.8,
+   "bounds": [
+    30.18919,
+    31.35754,
+    30.4585,
+    31.58835
+   ],
+   "centre": [
+    30.324,
+    31.473
+   ],
+   "radius_km": 5.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2016.MMP007463",
+   "kind": "s1",
+   "file": "data/sat/2016_MMP007463_s1.jpg",
+   "scene": "S1A_IW_GRDH_1SDV_20160921T160509_20160921T160534_013153_014E60",
+   "captured_utc": "2016-09-21T16:05:22Z",
+   "cloud_pct": null,
+   "pixel_m": 27.8,
+   "bounds": [
+    30.18919,
+    31.35754,
+    30.4585,
+    31.58835
+   ],
+   "centre": [
+    30.324,
+    31.473
+   ],
+   "radius_km": 5.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2016.MMP00494",
+   "kind": "s2",
+   "file": "data/sat/2016_MMP00494_s2.jpg",
+   "scene": "S2A_MSIL2A_20160526T100032_R122_T33STU_20210211T142837",
+   "captured_utc": "2016-05-26T10:00:32Z",
+   "cloud_pct": 21.661238,
+   "pixel_m": 83.3,
+   "bounds": [
+    11.7199,
+    34.75498,
+    12.5561,
+    35.21813
+   ],
+   "centre": [
+    12.135,
+    35.103
+   ],
+   "radius_km": 15.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2016.MMP00494",
+   "kind": "s1",
+   "file": "data/sat/2016_MMP00494_s1.jpg",
+   "scene": "S1A_IW_GRDH_1SDV_20160529T051318_20160529T051343_011469_011790",
+   "captured_utc": "2016-05-29T05:13:31Z",
+   "cloud_pct": null,
+   "pixel_m": 83.3,
+   "bounds": [
+    11.71052,
+    34.75498,
+    12.5561,
+    35.44985
+   ],
+   "centre": [
+    12.135,
+    35.103
+   ],
+   "radius_km": 15.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2017.MMP00039",
+   "kind": "s1",
+   "file": "data/sat/2017_MMP00039_s1.jpg",
+   "scene": "S1B_IW_GRDH_1SDV_20170113T050505_20170113T050528_003825_00693F",
+   "captured_utc": "2017-01-13T05:05:16Z",
+   "cloud_pct": null,
+   "pixel_m": 89.0,
+   "bounds": [
+    12.20935,
+    32.72579,
+    13.08516,
+    33.46294
+   ],
+   "centre": [
+    12.649,
+    33.095
+   ],
+   "radius_km": 18.5,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2017.MMP00392",
+   "kind": "s1",
+   "file": "data/sat/2017_MMP00392_s1.jpg",
+   "scene": "S1A_IW_GRDH_1SDV_20170519T050538_20170519T050603_016646_01BA02",
+   "captured_utc": "2017-05-19T05:05:51Z",
+   "cloud_pct": null,
+   "pixel_m": 89.0,
+   "bounds": [
+    12.59678,
+    32.735,
+    13.46973,
+    33.46969
+   ],
+   "centre": [
+    13.035,
+    33.103
+   ],
+   "radius_km": 20.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2019.MMP01047",
+   "kind": "s2",
+   "file": "data/sat/2019_MMP01047_s2.jpg",
+   "scene": "S2A_MSIL2A_20190724T094041_R036_T33SVS_20201005T185529",
+   "captured_utc": "2019-07-24T09:40:41Z",
+   "cloud_pct": 0.019024,
+   "pixel_m": 89.0,
+   "bounds": [
+    14.19336,
+    32.47119,
+    15.0516,
+    33.19538
+   ],
+   "centre": [
+    14.624,
+    32.834
+   ],
+   "radius_km": 30.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2019.MMP01047",
+   "kind": "s1",
+   "file": "data/sat/2019_MMP01047_s1.jpg",
+   "scene": "S1B_IW_GRDH_1SDV_20190726T050527_20190726T050552_017300_02088C",
+   "captured_utc": "2019-07-26T05:05:39Z",
+   "cloud_pct": null,
+   "pixel_m": 88.9,
+   "bounds": [
+    14.19336,
+    32.47119,
+    15.0516,
+    33.19538
+   ],
+   "centre": [
+    14.624,
+    32.834
+   ],
+   "radius_km": 30.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2016.MMP007640",
+   "kind": "s1",
+   "file": "data/sat/2016_MMP007640_s1.jpg",
+   "scene": "S1B_IW_GRDH_1SDV_20161114T050442_20161114T050507_002950_00501F",
+   "captured_utc": "2016-11-14T05:04:55Z",
+   "cloud_pct": null,
+   "pixel_m": 88.9,
+   "bounds": [
+    14.06058,
+    33.88975,
+    14.93372,
+    34.61474
+   ],
+   "centre": [
+    14.499,
+    34.253
+   ],
+   "radius_km": 30.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  },
+  {
+   "incident_id": "2017.MMP00260",
+   "kind": "s1",
+   "file": "data/sat/2017_MMP00260_s1.jpg",
+   "scene": "S1A_IW_GRDH_1SDV_20170324T171101_20170324T171130_015837_01A173",
+   "captured_utc": "2017-03-24T17:11:16Z",
+   "cloud_pct": null,
+   "pixel_m": 88.9,
+   "bounds": [
+    11.95889,
+    32.44606,
+    12.83367,
+    33.1847
+   ],
+   "centre": [
+    12.398,
+    32.816
+   ],
+   "radius_km": 20.0,
+   "boat": null,
+   "licence": [
+    "Contains modified Copernicus Sentinel data, free and open",
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+   ]
+  }
+ ],
+ "updated": "2026-12-20"
+}

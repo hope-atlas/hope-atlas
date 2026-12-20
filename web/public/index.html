@@ -93,6 +93,17 @@
       <div class="chart card" id="chart-years"></div>
       <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
     </section>
+    <section class="sec card" id="ch-mapyears">
+      <span class="tag" data-i18n="mp_tag"></span><h2 data-i18n="mp_years_h"></h2>
+      <p data-i18n="mp_years_p"></p>
+      <div id="map-years" class="minigrid"></div>
+      <div class="legend" data-legend></div>
+    </section>
+    <section class="sec card" id="ch-mapseasons">
+      <h2 data-i18n="mp_seasons_h"></h2>
+      <p data-i18n="mp_seasons_p"></p>
+      <div id="map-seasons" class="minigrid four"></div>
+    </section>
     <section class="sec card" id="ch-risk" data-view='{"mode":"dots","from":"2019-01-01","to":"2019-12-31","routes":["Central"]}'>
       <span class="tag" data-i18n="ch5_tag"></span><h2 data-i18n="ch5_h"></h2>
       <p data-t="ch5_p"></p>
@@ -129,6 +140,16 @@
       <p data-i18n="ch8_p"></p>
       <div class="chart card" id="chart-invisible"></div>
     </section>
+    <section class="sec card" id="ch-mapmissing">
+      <h2 data-i18n="mp_missing_h"></h2>
+      <p data-i18n="mp_missing_p"></p>
+      <div id="map-missing" class="mapfig"></div>
+    </section>
+    <section class="sec card" id="ch-mapquality">
+      <h2 data-i18n="mp_quality_h"></h2>
+      <p data-i18n="mp_quality_p"></p>
+      <div id="map-quality" class="mapfig"></div>
+    </section>
     <section class="sec card" id="ch-who" data-view='{"mode":"dots"}'>
       <span class="tag" data-i18n="ch9_tag"></span><h2 data-i18n="ch9_h"></h2>
       <p data-t="ch9_p"></p>
@@ -149,6 +170,19 @@
       <div class="chart card" id="chart-corridor-years"></div>
       <p class="note" data-i18n="ch3_note"></p>
       <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
+    </section>
+    <section class="sec card" id="ch-mapflows">
+      <span class="tag" data-i18n="mp_tag"></span><h2 data-i18n="mp_flows_h"></h2>
+      <p data-i18n="mp_flows_p"></p>
+      <div id="map-flows" class="mapfig"></div>
+      <div class="legend" data-legend></div>
+      <p class="m" id="map-flows-n"></p>
+    </section>
+    <section class="sec card" id="ch-mapdrift">
+      <h2 data-i18n="mp_drift_h"></h2>
+      <p data-i18n="mp_drift_p"></p>
+      <div id="map-drift" class="mapfig"></div>
+      <div class="legend" data-legend></div>
     </section>
     <section class="sec card" id="ch-hotspots" data-view='{"mode":"hotspots"}'>
       <span class="tag" data-i18n="ch4_tag"></span><h2 data-i18n="ch4_h"></h2>
@@ -283,6 +317,33 @@
 </section>
 <section class="panel" id="tab-responders" role="tabpanel" hidden>
   <div class="flow">
+    <section class="sec card" id="ch-riskmap">
+      <span class="tag" data-i18n="rk_tag"></span><h2 data-i18n="rk_h"></h2>
+      <p data-i18n="rk_p"></p>
+      <div id="rk-map" class="mapfig"></div>
+      <div class="legend" id="rk-leg"></div>
+      <p class="m" id="rk-issued"></p>
+      <p class="note" data-i18n="rk_warn"></p>
+    </section>
+    <section class="sec card" id="ch-risktest">
+      <h2 data-i18n="rt_h"></h2>
+      <p data-i18n="rt_p"></p>
+      <div class="tiles" id="rt-tiles"></div>
+      <div id="rt-chart" class="chart"></div>
+      <h3 data-i18n="rt_sig_h"></h3>
+      <p data-i18n="rt_sig_p"></p>
+      <div class="tblwrap"><table class="tbl" id="rt-table"></table></div>
+      <p class="m" data-i18n="rt_note"></p>
+    </section>
+    <section class="sec card" id="ch-riskports">
+      <h2 data-i18n="rp_h"></h2>
+      <p data-i18n="rp_p"></p>
+      <div class="tblwrap"><table class="tbl" id="rp-table"></table></div>
+    </section>
+    <section class="sec card" id="ch-live">
+      <h2 data-i18n="lv_h"></h2>
+      <ul><li data-i18n="lv_sea"></li><li data-i18n="lv_sat"></li><li data-i18n="lv_ships"></li><li data-i18n="lv_hot"></li></ul>
+    </section>
     <section class="sec card" id="ch-responders" data-view='{"mode":"hotspots"}'>
       <span class="tag" data-i18n="ch14_tag"></span><h2 data-i18n="ch14_h"></h2>
       <p data-i18n="ch14_p"></p>
@@ -298,6 +359,7 @@
   <a href="about.html" data-i18n="nav_about"></a> · <a href="methods.html" data-i18n="nav_methods"></a> · <a href="privacy.html" data-i18n="nav_privacy"></a> · <a href="demo/" data-i18n="demo_link"></a></footer>
 <script src="vendor/d3.min.js"></script>
 <script src="common.js"></script>
+<script src="maps.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -28,6 +28,7 @@
     me: () => req('GET', '/api/me'),
     outlook: () => req('GET', '/api/data/outlook'),
     metgrid: () => req('GET', '/api/data/metgrid'),
+    risk: () => req('GET', '/api/data/risk'),
     cases: (s) => req('GET', '/api/cases?status=' + encodeURIComponent(s)),
     caseGet: (id) => req('GET', '/api/cases/' + Number(id)),
     caseCreate: (b) => req('POST', '/api/cases', b),
@@ -59,6 +60,8 @@
       me: async () => users[0],
       outlook: () => H.loadJSON(BASE + 'data/outlook_sample.json'),
       metgrid: () => H.loadJSON(BASE + 'data/metgrid_sample.json'),
+      // the demo shows the public 1° outlook; the console serves the 0.5° grid with probabilities
+      risk: () => H.loadJSON(H.base + 'data/risk_outlook.json'),
       cases: async (s) => { await ready; note('case_list', s); return cases.filter((c) => s === 'all' || c.status === s).slice().reverse(); },
       caseGet: async (id) => { await ready; note('case_read', id); return { case: cases.find((c) => c.id === id), events: (events[id] || []).slice().sort((a, b) => (a.at < b.at ? -1 : 1)), can_manage: true }; },
       share: async (id, b) => { Object.assign(cases.find((c) => c.id === id), b); note('case_share', id + ':' + b.visibility); return {}; },
@@ -242,8 +245,10 @@
     m.over.append('g').selectAll('circle').data(inc).join('circle').attr('cx', (d) => m.proj([d.lon, d.lat])[0]).attr('cy', (d) => m.proj([d.lon, d.lat])[1]).attr('r', (d) => r(Math.max(1, d.total)))
       .style('fill', 'none').style('stroke', 'var(--muted)').style('stroke-opacity', 0.35).style('stroke-width', 0.6).style('vector-effect', 'non-scaling-stroke');
     m.hex = m.over.append('g');
-    drawHot();
-    $('risk-legend').replaceChildren(...[90, 95, 99].map((c) => el('span', {}, el('i', { class: 'sw', style: 'background:var(--bad);opacity:' + ({ 90: 0.35, 95: 0.6, 99: 0.9 })[c] }), c + '% hotspot')), el('span', {}, '○ incident (size = dead and missing)'));
+    drawHot(); drawRisk(m);
+    $('r-model').onchange = () => drawRisk(m);
+    $('risk-legend').replaceChildren(...[90, 95, 99].map((c) => el('span', {}, el('i', { class: 'sw', style: 'background:var(--bad);opacity:' + ({ 90: 0.35, 95: 0.6, 99: 0.9 })[c] }), c + '% hotspot')), el('span', {}, '○ incident (size = dead and missing)'),
+      ...['raised', 'high', 'very high'].map((k) => el('span', {}, el('i', { class: 'sw', style: 'background:var(--warn);opacity:' + LEVEL_OP[k] }), 'model risk: ' + k)));
     m.svg.on('click', (ev) => near(m.pointer(ev)));
     $('r-period').onchange = drawHot;
     $('r-radius').onchange = () => { if (S.nearAt) near(S.nearAt); };
@@ -269,15 +274,37 @@
     const v = d3.sum(hits, (d) => d.total), mo = d3.rollup(hits, (x) => d3.sum(x, (d) => d.total), (d) => d.month);
     const top = hits.slice().sort((a, b) => b.total - a.total).slice(0, 8);
     const maxm = d3.max([...mo.values()]) || 1;
-    $('near').replaceChildren(
+    $('near').replaceChildren(...[
       el('b', {}, `Within ${R} km of ${pt[1].toFixed(2)}°N ${pt[0].toFixed(2)}°E`),
+      riskLine(pt[1], pt[0]),
       el('p', {}, `${H.nf(hits.length)} recorded incidents, ${H.nf(v)} dead and missing, 2014–${S.inc.at(-1).year}.`),
       hits.length ? el('div', {}, el('div', { class: 'small' }, 'By month'),
         el('div', { style: 'display:grid;grid-template-columns:repeat(12,1fr);gap:2px;align-items:end;height:60px' }, d3.range(1, 13).map((k) => el('div', { title: H.month(k, 'long') + ': ' + H.nf(mo.get(k) || 0), style: `background:var(--accent);height:${Math.max(1, 56 * (mo.get(k) || 0) / maxm)}px` }))),
         el('div', { style: 'display:grid;grid-template-columns:repeat(12,1fr);gap:2px;font-size:10px;color:var(--muted);text-align:center' }, d3.range(1, 13).map((k) => el('span', {}, H.month(k, 'narrow'))))) : null,
       top.length ? el('table', { class: 'tbl' }, el('thead', {}, el('tr', {}, el('th', {}, 'Date'), el('th', {}, 'Where'), el('th', { class: 'n' }, 'Dead and missing'))),
         el('tbody', {}, top.map((d) => el('tr', {}, el('td', {}, d.date), el('td', {}, d.location), el('td', { class: 'n' }, H.nf(d.total)))))) : el('p', { class: 'small' }, 'No recorded incidents in this area.'),
-      el('p', { class: 'small' }, 'Source: IOM Missing Migrants Project. Records with position errors are left out. Absence of records is not evidence of safety.'));
+      el('p', { class: 'small' }, 'Source: IOM Missing Migrants Project. Records with position errors are left out. Absence of records is not evidence of safety.')].filter(Boolean));
+  }
+
+
+  /* ------------------------------------------------------------------ model risk */
+  const LEVEL_OP = { 'very high': 0.85, high: 0.6, raised: 0.35, lower: 0.08 };
+  function riskAt(lat, lon) {
+    const R = S.risk; if (!R) return null; const d = R.cell_deg || 1;
+    return R.cells.find((c) => lat >= c.lat && lat < c.lat + d && lon >= c.lon && lon < c.lon + d) || { level: 'lower', why: 'outside the sea cells the model covers (no deadly incident recorded in or next to this cell)', outside: true };
+  }
+  function riskLine(lat, lon) {
+    const r = riskAt(lat, lon); if (!r) return el('p', { class: 'small' }, 'Model risk not available.');
+    return el('p', {}, el('b', {}, `Model risk this month (${S.risk.month}): ${r.level}`), r.p != null ? ` · ${(100 * r.p).toFixed(1)}% chance of a recorded deadly incident in this ${S.risk.cell_deg}° cell` : '',
+      el('br', {}), el('span', { class: 'small' }, `Main driver: ${r.why}. Ranks recorded incidents only: a lower level is not evidence of safety.`));
+  }
+  function drawRisk(m) {
+    const R = S.risk; m.riskG = m.riskG || m.over.insert('g', ':first-child'); m.riskG.selectAll('*').remove(); if (!R || !$('r-model').checked) return;
+    const d = R.cell_deg || 1;
+    m.riskG.selectAll('path').data(R.cells.filter((c) => c.level !== 'lower')).join('path')
+      .attr('d', (c) => m.path({ type: 'Polygon', coordinates: [[[c.lon, c.lat], [c.lon, c.lat + d], [c.lon + d, c.lat + d], [c.lon + d, c.lat], [c.lon, c.lat]]] }))
+      .style('fill', 'var(--warn)').style('fill-opacity', (c) => LEVEL_OP[c.level]).style('stroke', 'none')
+      .append('title').text((c) => `Model risk ${R.month}: ${c.level} · main driver: ${c.why}`);
   }
 
   /* ------------------------------------------------------------------ case log */
@@ -337,6 +364,16 @@
         el('dt', {}, 'People'), el('dd', {}, `${c.people ?? '–'} (children ${c.children ?? '–'})`), el('dt', {}, 'Boat'), el('dd', {}, c.boat || '–'), el('dt', {}, 'Condition'), el('dd', {}, c.condition || '–'),
         c.status === 'closed' ? [el('dt', {}, 'Result'), el('dd', {}, `survivors ${c.survivors ?? '–'}, dead ${c.dead ?? '–'}, missing ${c.missing ?? '–'}`)] : null),
       el('button', { class: 'btn', type: 'button', onclick: () => { S.pendingDrift = { lat: last.lat, lon: last.lon }; S.drawn.drift ? (renderDriftPending(), showTab('drift')) : showTab('drift'); } }, 'Drift forecast from last known position'),
+      el('h3', {}, 'Planning sheet'),
+      riskLine(last.lat, last.lon),
+      (() => { const hits = S.inc.filter((d) => !d.coord_flag && kmBetween([last.lon, last.lat], [d.lon, d.lat]) <= 50);
+        return el('p', {}, `Within 50 km since 2014: ${H.nf(hits.length)} recorded incidents, ${H.nf(d3.sum(hits, (d) => d.total))} dead and missing` + (hits.length ? `, most in ${H.month(d3.greatest(d3.rollups(hits, (v) => v.length, (d) => d.month), (x) => x[1])[0], 'long')}.` : '.')); })(),
+      (() => { const pts = S.out && S.out.rows; if (!pts || !pts.length) return el('p', { class: 'small' }, 'Sea outlook not available.');
+        const nearest = d3.least(pts, (r) => kmBetween([last.lon, last.lat], [r.lon, r.lat])); const k = kmBetween([last.lon, last.lat], [nearest.lon, nearest.lat]);
+        const days = pts.filter((r) => r.point === nearest.point);
+        return el('div', {}, el('div', { class: 'small' }, `Sea outlook at ${nearest.point} (${Math.round(k)} km away):`),
+          el('ul', { class: 'small' }, days.map((r) => el('li', {}, `${r.date}: ${r.hazard} · waves up to ${r.wave_max_m} m · wind up to ${r.wind_max_kmh} km/h${r.cold ? ' · cold night' : ''}`)))); })(),
+      el('p', { class: 'small' }, 'Satellite: open the free radar and optical views for the last known position in the Copernicus Browser from the public atlas incident tools; ship traffic appears here once the Global Fishing Watch token is set.'),
       el('h3', {}, 'Timeline'),
       el('ul', { class: 'timeline' }, events.map((e) => el('li', {}, el('span', { class: 't' }, fmtTime(e.at) + ' '), el('span', { class: 'k' }, KLABEL[e.kind] || e.kind), e.actor ? ' · ' + e.actor : '',
         e.detail ? el('div', {}, e.detail) : null, e.lat != null ? el('div', { class: 'small' }, `${e.lat}°N ${e.lon}°E`) : null))),
@@ -410,8 +447,8 @@
     $('c-status').addEventListener('change', listCases);
     $('c-new').addEventListener('click', newCaseForm);
     $('case-form').addEventListener('submit', submitCase);
-    const [out, grid, inc, land, hot] = await Promise.all([P.outlook().catch(() => null), P.metgrid().catch(() => null), H.loadJSON(H.base + 'data/incidents.json'), H.loadJSON(H.base + 'data/land.json'), H.loadJSON(H.base + 'data/hotspots.json').catch(() => null)]);
-    Object.assign(S, { out, grid, inc: inc.rows, land, hot });
+    const [out, grid, inc, land, hot, risk] = await Promise.all([P.outlook().catch(() => null), P.metgrid().catch(() => null), H.loadJSON(H.base + 'data/incidents.json'), H.loadJSON(H.base + 'data/land.json'), H.loadJSON(H.base + 'data/hotspots.json').catch(() => null), P.risk().catch(() => null)]);
+    Object.assign(S, { out, grid, inc: inc.rows, land, hot, risk });
     S.drawn.sea = true; renderSea();
     let w = window.innerWidth;
     window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - w) < 40) return; w = window.innerWidth; const on = document.querySelector('.pane.on').id.slice(5); S.drawn = { [on]: true }; RENDER[on](); });
