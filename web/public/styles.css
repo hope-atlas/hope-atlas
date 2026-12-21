@@ -252,3 +252,4 @@ details.fold{margin:8px 0} details.fold > summary{cursor:pointer;font-weight:600
 .satv-sws{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0}
 .satv-cite{font-size:12.5px;color:var(--muted);margin-top:6px}.satv-cite code{font-size:12px;white-space:normal}
 ul.others{padding-inline-start:18px} ul.others li{margin:4px 0}
+.cw-lab{font-size:11.5px;fill:var(--muted)} .cw-end{stroke:var(--fg);stroke-dasharray:3 3} .cw-guide{stroke:var(--muted)} .cw-flight{fill:var(--accent);opacity:.12}

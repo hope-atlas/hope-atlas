@@ -606,5 +606,13 @@
  "oth_united": "une liste des morts liées aux politiques frontalières européennes depuis 1993, avec les noms quand ils sont connus",
  "oth_vu": "décès inscrits dans les registres officiels des pays du sud de l'UE",
  "evd_pt": "1 point brillant",
- "sv_point1": "1 point brillant sur l'eau, qui peut être un navire ou un autre objet"
+ "sv_point1": "1 point brillant sur l'eau, qui peut être un navire ou un autre objet",
+ "cw_h": "La traversée heure par heure",
+ "cw_p": "Où l'embarcation se serait trouvée sur la ligne droite entre le point de départ et le naufrage, pour chaque heure de départ donnée par une source publique, si elle avait gardé une vitesse constante. La route et la vitesse réelles ne sont pas connues ; la ligne droite est le trajet le plus court possible, donc l'embarcation a parcouru au moins cette distance. Déplacez-vous sur le graphique pour lire les distances.",
+ "cw_note": "Distance en ligne droite : {km} km. Les heures sont converties en UTC.",
+ "cw_noflights": "Les vols de surveillance seront affichés ici dès que les données publiques de suivi des vols pour ces jours auront été obtenues.",
+ "cw_speed": "{h} heures en mer, une moyenne d'au moins {k} km/h ({n} nœuds)",
+ "cw_at": "{a} km du point de départ, {b} km du lieu du naufrage",
+ "cw_notyet": "pas encore partie",
+ "dos_disputed": "Les sources divergent"
 }

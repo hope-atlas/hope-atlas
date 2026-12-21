@@ -60,6 +60,13 @@
    "auto": null
   },
   {
+   "group": "journey",
+   "id": "drivers_left",
+   "label": "Boat drivers left the boat at sea",
+   "public": true,
+   "auto": null
+  },
+  {
    "group": "comms",
    "id": "sat_phone",
    "label": "Satellite or mobile phone on board",
@@ -116,6 +123,13 @@
    "auto": "nearby"
   },
   {
+   "group": "encounters",
+   "id": "other_boats",
+   "label": "Other migrant boats intercepted or rescued nearby in the same hours",
+   "public": true,
+   "auto": null
+  },
+  {
    "group": "response",
    "id": "detected",
    "label": "Seen by the authorities before reaching shore or sinking",
@@ -126,6 +140,20 @@
    "group": "response",
    "id": "surveillance",
    "label": "Surveillance means in the area (radar, aircraft, Frontex, NGO planes)",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "response",
+   "id": "air_tracks",
+   "label": "Surveillance flights over the route in public flight-tracking data (operator, times; only aircraft with transponders on)",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "response",
+   "id": "ngo_assets",
+   "label": "NGO ships or aircraft in the area",
    "public": true,
    "auto": null
   },
@@ -196,6 +224,13 @@
    "group": "accountability",
    "id": "testimony",
    "label": "Survivors heard, with interpreters in their languages",
+   "public": true,
+   "auto": null
+  },
+  {
+   "group": "accountability",
+   "id": "survivors_status",
+   "label": "How survivors were heard: as witnesses, as suspects, or both",
    "public": true,
    "auto": null
   },

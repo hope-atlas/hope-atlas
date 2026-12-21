@@ -160,6 +160,8 @@
     const rec = H.dossier(D.tl, D.r, D.F, { near: D.near, img: D.img, dep: D.dep }); rec.open = true; $('#inc-record').replaceChildren(rec);
     const nb = H.nearby(D.near); nb.open = true; $('#inc-near').replaceChildren(D.near ? nb : el('p', 'm', H.t(D.r.date >= '2017-01-01' ? 'inc_near_pending' : 'inc_near_before')));
     $('#inc-sat').replaceChildren(H.satViewer(D.sat, D.r.date), H.satLinks(D.r)); $('#inc-img').replaceChildren(H.imagery(D.img));
+    const cw = $('#inc-cw-sec'); if (cw) { const X = D.tl && D.tl.crossing; cw.hidden = !X; if (X) { const box = $('#inc-cw'); const old = box.nextElementSibling; if (old && old.classList.contains('legend')) old.remove();
+      requestAnimationFrame(() => { const km = H.crossing(box, X); $('#inc-cw-note').textContent = H.t('cw_note', { km: H.nf(km || 0) }) + (X.flights && X.flights.length ? '' : ' ' + H.t('cw_noflights')) + (X.note ? ' ' + X.note : ''); }); } }
     const is = $('#inc-inv-sec'); if (is) { is.hidden = !(D.inv && D.inv.length); $('#inc-inv').replaceChildren(H.investigations(D.inv)); }
     const sh = $('#inc-sat-none'); if (sh) sh.hidden = D.sat.length > 0;
     const src = $('#inc-src'); src.replaceChildren(H.sourceLinks(D.r, D.links));

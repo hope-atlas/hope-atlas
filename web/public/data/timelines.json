@@ -9,7 +9,7 @@
    "detected_note": "Reported as not intercepted before it hit the rocks; the Agrigento prosecutor's inquiry is examining how.",
    "alert_to_authorities": "unknown",
    "alert_note": "Whether any distress call reached Alarm Phone or a rescue centre is part of the investigation.",
-   "updated": "2026-12-19",
+   "updated": "2026-12-21",
    "steps": [
     {
      "when": "2026-12-16 (dawn)",
@@ -31,6 +31,17 @@
      "who": "unknown",
      "what": "Any sighting at sea, distress call or alert to a rescue centre: not established.",
      "src": []
+    },
+    {
+     "when": "2026-12-18, just after 01:00",
+     "who": "Police patrol",
+     "what": "The wreck happens just after 01:00; a police patrol sees survivors on the rocks and raises the alarm. Bodies are recovered at Cala Maluk and Cala Francese.",
+     "src": [
+      [
+       "L'Espresso, 18 Dec 2026",
+       "https://lespresso.it/c/attualita/2026/12/18/naufragio-lampedusa-oggi-18-dicembre-2026/66543"
+      ]
+     ]
     },
     {
      "when": "2026-12-17/18 (night)",
@@ -91,7 +102,7 @@
     },
     "departure_time": {
      "status": "known",
-     "value": "Wednesday 16 December, at dawn",
+     "value": "Wednesday 16 December, early morning: about 07:00 according to survivors",
      "src": [
       [
        "La Sicilia, 19 Dec 2026",
@@ -100,6 +111,10 @@
       [
        "Beloud, 19 Dec 2026",
        "https://beloud.com/news/153257058"
+      ],
+      [
+       "N+ (Mexico), 18 Dec 2026",
+       "https://www.nmas.com.mx/sociedad/migracion/mueren-14-migrantes-al-encallar-su-embarcacion-frente-a-lampedusa-italia/"
       ]
      ]
     },
@@ -119,8 +134,12 @@
     },
     "nationalities": {
      "status": "known",
-     "value": "Somali, Ethiopian and Sudanese (the 32 survivors, all adults)",
+     "value": "Ethiopian, Ghanaian, Nigerian, Sudanese and Somali, according to survivors",
      "src": [
+      [
+       "N+ (Mexico), 18 Dec 2026",
+       "https://www.nmas.com.mx/sociedad/migracion/mueren-14-migrantes-al-encallar-su-embarcacion-frente-a-lampedusa-italia/"
+      ],
       [
        "La Sicilia, 19 Dec 2026",
        "https://www.lasicilia.it/news/cronaca/3099398/naufragio-di-cala-maluk-i-cinque-nodi-dell-inchiesta-cosa-vuole-chiarire-la-procura-di-agrigento.html"
@@ -129,11 +148,11 @@
     },
     "detected": {
      "status": "known",
-     "value": "No: not intercepted before it reached the rocks",
+     "value": "No. The alarm was raised by a police patrol that saw survivors on the rocks.",
      "src": [
       [
-       "La Nazione Siciliana, 19 Dec 2026",
-       "https://lanazionesiciliana.eu/strage-a-lampedusa-17-vittime-tra-gli-scogli/"
+       "L'Espresso, 18 Dec 2026",
+       "https://lespresso.it/c/attualita/2026/12/18/naufragio-lampedusa-oggi-18-dicembre-2026/66543"
       ]
      ]
     },
@@ -178,7 +197,91 @@
        "https://www.tgcom24.mediaset.it/cronaca/naufragio-lampedusa-migranti_120255571-202602k.shtml"
       ]
      ]
+    },
+    "people_on_board": {
+     "status": "known",
+     "value": "About 50, according to survivors",
+     "src": [
+      [
+       "N+ (Mexico), 18 Dec 2026",
+       "https://www.nmas.com.mx/sociedad/migracion/mueren-14-migrantes-al-encallar-su-embarcacion-frente-a-lampedusa-italia/"
+      ]
+     ]
+    },
+    "price_paid": {
+     "status": "known",
+     "value": "Between US$749 and US$6,400 each, depending on nationality, according to survivors",
+     "src": [
+      [
+       "N+ (Mexico), 18 Dec 2026",
+       "https://www.nmas.com.mx/sociedad/migracion/mueren-14-migrantes-al-encallar-su-embarcacion-frente-a-lampedusa-italia/"
+      ]
+     ]
+    },
+    "time_at_sea": {
+     "status": "known",
+     "value": "About 42 hours, from early Wednesday to just after 01:00 on Friday",
+     "src": [
+      [
+       "N+ (Mexico), 18 Dec 2026",
+       "https://www.nmas.com.mx/sociedad/migracion/mueren-14-migrantes-al-encallar-su-embarcacion-frente-a-lampedusa-italia/"
+      ],
+      [
+       "L'Espresso, 18 Dec 2026",
+       "https://lespresso.it/c/attualita/2026/12/18/naufragio-lampedusa-oggi-18-dicembre-2026/66543"
+      ]
+     ]
+    },
+    "toll": {
+     "status": "known",
+     "value": "14 dead (8 women and 6 children aged 5 to 10) and 2 or 3 missing; 32 survivors. Later reports give higher totals.",
+     "src": [
+      [
+       "L'Espresso, 18 Dec 2026",
+       "https://lespresso.it/c/attualita/2026/12/18/naufragio-lampedusa-oggi-18-dicembre-2026/66543"
+      ],
+      [
+       "N+ (Mexico), 18 Dec 2026",
+       "https://www.nmas.com.mx/sociedad/migracion/mueren-14-migrantes-al-encallar-su-embarcacion-frente-a-lampedusa-italia/"
+      ]
+     ]
     }
+   },
+   "crossing": {
+    "from": {
+     "name": "Zuwara",
+     "lon": 12.08,
+     "lat": 32.93
+    },
+    "to": {
+     "name": "Cala Maluk",
+     "lon": 12.613,
+     "lat": 35.494
+    },
+    "end": {
+     "time": "2026-12-18T01:00:00+01:00",
+     "label": "Wreck, just after 01:00 Friday (Italian time)",
+     "src": [
+      [
+       "L'Espresso, 18 Dec 2026",
+       "https://lespresso.it/c/attualita/2026/12/18/naufragio-lampedusa-oggi-18-dicembre-2026/66543"
+      ]
+     ]
+    },
+    "starts": [
+     {
+      "time": "2026-12-16T07:00:00+02:00",
+      "label": "Survivors: about 07:00 Wednesday (Libyan time)",
+      "src": [
+       [
+        "N+ (Mexico), 18 Dec 2026",
+        "https://www.nmas.com.mx/sociedad/migracion/mueren-14-migrantes-al-encallar-su-embarcacion-frente-a-lampedusa-italia/"
+       ]
+      ]
+     }
+    ],
+    "flights": [],
+    "note": "Only versions with a public source are drawn. Other versions reported in the press will be added once a public source is available."
    }
   },
   {

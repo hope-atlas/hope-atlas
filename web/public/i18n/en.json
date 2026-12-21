@@ -606,5 +606,13 @@
  "oth_united": "a list of deaths linked to European border policies since 1993, with names where known",
  "oth_vu": "deaths recorded in official death registries of southern EU countries",
  "evd_pt": "1 bright point",
- "sv_point1": "1 bright point on the water that may be a ship or another object"
+ "sv_point1": "1 bright point on the water that may be a ship or another object",
+ "cw_h": "The crossing hour by hour",
+ "cw_p": "Where the boat would have been on the straight line between the departure point and the wreck, for each departure time given by a public source, if it had kept a steady speed. The real route and speed are not known; the straight line is the shortest possible way, so the boat travelled at least this far. Move along the chart to read distances.",
+ "cw_note": "Straight-line distance: {km} km. Times are converted to UTC.",
+ "cw_noflights": "Surveillance flights will be shown here once public flight-tracking data for these days has been obtained.",
+ "cw_speed": "{h} hours at sea, an average of at least {k} km/h ({n} knots)",
+ "cw_at": "{a} km from the departure point, {b} km from the wreck site",
+ "cw_notyet": "not yet departed",
+ "dos_disputed": "Sources disagree"
 }

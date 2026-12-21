@@ -313,6 +313,41 @@
     return box;
   };
 
+  /* Crossing window: where along the straight line from departure to wreck the boat would have been, hour by hour,
+     for each sourced departure time, if it had moved at a steady speed. An illustration of the timing, not a route. */
+  H.crossing = (el, X) => {
+    el.replaceChildren(); if (!X || !X.starts || !X.starts.length) return;
+    const rad = Math.PI / 180, D = 2 * 6371 * Math.asin(Math.sqrt(Math.sin((X.to.lat - X.from.lat) * rad / 2) ** 2 + Math.cos(X.from.lat * rad) * Math.cos(X.to.lat * rad) * Math.sin((X.to.lon - X.from.lon) * rad / 2) ** 2));
+    const end = new Date(X.end.time), starts = X.starts.map((s) => ({ ...s, t: new Date(s.time) }));
+    const t0 = d3.min(starts, (s) => s.t), W = Math.max(300, el.clientWidth - 2), Hh = 240, m = { t: 14, r: 14, b: 30, l: 54 };
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh).attr('role', 'img').attr('aria-label', H.t('cw_h'));
+    const x = d3.scaleTime().domain([d3.timeHour.offset(t0, -3), d3.timeHour.offset(end, 2)]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, D]).range([Hh - m.b, m.t]);
+    (X.flights || []).forEach((f) => svg.append('rect').attr('x', x(new Date(f.from))).attr('width', Math.max(2, x(new Date(f.to)) - x(new Date(f.from)))).attr('y', m.t).attr('height', Hh - m.b - m.t).attr('class', 'cw-flight').append('title').text(f.label));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).ticks(W > 560 ? 8 : 4).tickFormat((d) => d.toLocaleString(H.lang || 'en', { weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC' })));
+    svg.append('text').attr('x', W - m.r).attr('y', Hh - 2).attr('text-anchor', 'end').attr('class', 'cw-lab').text('UTC');
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => H.nf(v) + ' km'));
+    svg.append('text').attr('x', m.l + 4).attr('y', y(0) - 6).attr('class', 'cw-lab').text(X.from.name);
+    svg.append('text').attr('x', m.l + 4).attr('y', y(D) + 12).attr('class', 'cw-lab').text(X.to.name);
+    svg.append('line').attr('x1', x(end)).attr('x2', x(end)).attr('y1', m.t).attr('y2', Hh - m.b).attr('class', 'cw-end');
+    const cols = ['var(--accent)', 'var(--c-eastern)', 'var(--c-western)'];
+    starts.forEach((s, i) => { svg.append('line').attr('x1', x(s.t)).attr('y1', y(0)).attr('x2', x(end)).attr('y2', y(D)).style('stroke', cols[i % 3]).style('stroke-width', 2.2);
+      svg.append('circle').attr('cx', x(s.t)).attr('cy', y(0)).attr('r', 4).style('fill', cols[i % 3]); });
+    const tt = H.tip(el), guide = svg.append('line').attr('class', 'cw-guide').attr('y1', m.t).attr('y2', Hh - m.b).style('display', 'none');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', Hh - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev, el), t = x.invert(d3.pointer(ev)[0]); guide.attr('x1', x(t)).attr('x2', x(t)).style('display', null); tt.replaceChildren();
+        H.line(tt, t.toISOString().slice(0, 16).replace('T', ' ') + ' UTC').style.fontWeight = '600';
+        starts.forEach((s) => { const f = Math.max(0, Math.min(1, (t - s.t) / (end - s.t))); H.line(tt, s.label + ': ' + (t < s.t ? H.t('cw_notyet') : H.t('cw_at', { a: H.nf(f * D), b: H.nf((1 - f) * D) }))); });
+        (X.flights || []).filter((f) => t >= new Date(f.from) && t <= new Date(f.to)).forEach((f) => H.line(tt, '✈ ' + f.label, 'm'));
+        H.place(el, tt, px, py); })
+      .on('pointerleave', () => { tt.hidden = true; guide.style('display', 'none'); });
+    const leg = document.createElement('div'); leg.className = 'legend';
+    starts.forEach((s, i) => { const sp = document.createElement('span'), sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = cols[i % 3];
+      const hrs = (end - s.t) / 36e5, kmh = D / hrs; sp.append(sw, ' ' + s.label + ' · ' + H.t('cw_speed', { h: H.nf(hrs), k: H.nf1(kmh), n: H.nf1(kmh / 1.852) }));
+      (s.src || []).forEach(([l, u]) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = l; sp.append(' · ', a); }); leg.append(sp); });
+    el.after(leg);
+    return D;
+  };
+
   /* The numbers behind a chart, as a collapsed table right after it: for screen readers, copying and checking. */
   H.dataTable = (el, caption, head, rows) => {
     if (!el) return;
