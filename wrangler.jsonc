@@ -1,0 +1,10 @@
+// Cloudflare settings for the public site.
+// Only the folder web/public is published: the pipeline, the raw data and
+// everything else in this repository stays off the web.
+{
+  "name": "hope-atlas",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web/public"
+  }
+}
