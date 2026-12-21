@@ -2,9 +2,11 @@
 
 **Humanitarian Open Platform for Evidence on Mediterranean crossings**
 
-An open, non-commercial atlas of recorded migrant deaths in the Mediterranean since 2014: routes and corridors, hotspots, seasons, risk per crossing, data quality and unrecorded deaths, the law of rescue at sea, and emergency contacts. In English, Italian, French, Spanish and Arabic.
+An open, non-commercial atlas of recorded migrant deaths in the Mediterranean since 2014: routes and corridors, hotspots, seasons, data quality and unrecorded deaths, the law of rescue at sea, and emergency contacts. In English, Italian, French, Spanish and Arabic.
 
-The site is static: it runs on any static host (Cloudflare Pages, GitHub Pages) with no server, no cookies and no third-party services.
+Live at **https://hopeatlas.info**.
+
+The site is static: it is served by Cloudflare (Workers static assets, settings in `wrangler.jsonc`, which publishes only `web/public/`) and runs on any static host with no server, no cookies and no third-party services.
 
 | Folder | Contents |
 |---|---|
