@@ -266,3 +266,6 @@ ul.others{padding-inline-start:18px} ul.others li{margin:4px 0}
 
 code{overflow-wrap:anywhere}
 #explorer #ch-find{margin-top:14px}
+
+@media (max-width:700px){.sec.folded>:not(h2){display:none}.sec[data-fold]>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0}
+.sec[data-fold]>h2::after{content:'+';font-family:var(--sans);font-size:20px;color:var(--accent)}.sec[data-fold]:not(.folded)>h2::after{content:'−'}.sec[data-fold]:not(.folded)>h2{margin-bottom:10px}}

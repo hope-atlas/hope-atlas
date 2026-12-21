@@ -29,7 +29,7 @@
     const place = (r.location || '').split(/\s+-\s+|\.\s/)[0].replace(/\s*\(.*$/, '').slice(0, 90);
     $('#inc-title').textContent = H.date(r.date, { month: 'long' }) + (place ? ' · ' + place : '');
     $('#inc-sub').textContent = H.t('rec_id', { id: r.id }) + ' · ' + H.t('source_quality', { q: r.quality_max || '?' }) + (r.source ? ' · ' + r.source : '');
-    document.title = 'HOPE Atlas · ' + H.date(r.date) + (place ? ' · ' + place : '');
+    document.title = H.date(r.date, { month: 'long' }) + ': ' + H.nf(r.total) + ' ' + H.t('dead_missing') + (place ? ' · ' + place : '') + ' · HOPE Atlas';
     const st = $('#inc-stats'); st.replaceChildren();
     [[r.dead, 'dead'], [r.missing, 'missing'], [r.survivors, 'survivors'], [r.children, 'inc_children']].forEach(([v, k]) => {
       const d = el('div'); d.append(el('div', 'v', v == null ? '–' : H.nf(v)), el('div', 'l', H.t(k))); st.append(d); });
@@ -121,7 +121,7 @@
     const tot = d3.sum(D.around, (d) => d.r.total);
     $('#inc-place-sum').textContent = H.t('inc_place_sum', { n: H.nf(D.around.length), v: H.nf(tot), km: 25 });
     D.around.slice().sort((a, b) => b.r.total - a.r.total).slice(0, 12).forEach(({ r: x, km }) => {
-      const tr = el('tr'), a = el('a', null, H.date(x.date)); a.href = 'incident.html?id=' + encodeURIComponent(x.id);
+      const tr = el('tr'), a = el('a', null, H.date(x.date)); a.href = H.recUrl(x.id);
       const t1 = el('td'); t1.append(a); tr.append(t1, el('td', null, x.location || ''), el('td', 'n', H.nf(x.total)), el('td', 'n', H.nf(Math.round(km)))); tb.append(tr); });
   }
 
@@ -166,14 +166,30 @@
     const sh = $('#inc-sat-none'); if (sh) sh.hidden = D.sat.length > 0;
     const src = $('#inc-src'); src.replaceChildren(H.sourceLinks(D.r, D.links));
     setTimeout(() => H.markDown($('#inc'), D.srcSt), 0);
+    foldOnPhones();
     const rep = el('p', 'm'), a = el('a', null, H.t('report_err'));
     a.href = 'mailto:MissingMigrants@iom.int?subject=' + encodeURIComponent('Correction: record ' + D.r.id); rep.append(H.t('rec_id', { id: D.r.id }) + ' · ', a); src.append(rep);
+  }
+
+  /* On phones the record is long: keep the heading, the story and the map open, fold the other sections to their titles. */
+  function foldOnPhones() {
+    if (!matchMedia('(max-width: 700px)').matches) return;
+    document.querySelectorAll('#inc > section.sec').forEach((sec, i) => {
+      if (i < 2 || sec.dataset.fold) return;
+      const h = sec.querySelector(':scope > h2'); if (!h) return;
+      sec.dataset.fold = '1'; sec.classList.add('folded');
+      h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
+      const tog = () => { const open = sec.classList.toggle('folded') === false; h.setAttribute('aria-expanded', String(open)); };
+      h.addEventListener('click', tog); h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+    });
   }
 
   async function main() {
     const lang = H.initialLang(); $('#lang').value = lang; await H.setLang(lang);
     $('#lang').addEventListener('change', async (e) => { await H.setLang(e.target.value); render(); });
-    const id = new URLSearchParams(location.search).get('id');
+    const qid = new URLSearchParams(location.search).get('id'), id = document.body.dataset.id || qid;
+    // old links (incident.html?id=...) move to the record's own page
+    if (!document.body.dataset.id && qid && H.ownSite) { location.replace('i/' + encodeURIComponent(qid) + '.html' + location.hash); return; }
     const [inc, land, F] = await Promise.all([H.loadJSON('data/incidents.json'), H.loadJSON('data/land.json'), H.loadJSON('data/dossier_fields.json')]);
     const r = inc.rows.find((x) => x.id === id);
     if (!r) { const a = el('a', null, H.t('inc_back')); a.href = './#explore'; $('#inc').replaceChildren(el('h1', null, H.t('inc_notfound')), el('p', null, ''), a); return; }

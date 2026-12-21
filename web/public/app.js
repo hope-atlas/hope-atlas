@@ -69,7 +69,7 @@
     if (pin) {
       tt.append(H.sourceLinks(r, D.links));
       // the way into the full story comes first, before the long details
-      const op = document.createElement('a'); op.href = 'incident.html?id=' + encodeURIComponent(r.id); op.className = 'open-inc'; op.textContent = H.t('inc_open'); tt.append(op);
+      const op = document.createElement('a'); op.href = H.recUrl(r.id); op.className = 'open-inc'; op.textContent = H.t('inc_open'); tt.append(op);
       tt.append(H.dossier(D.tl && D.tl[r.id], r, D.dosF, { near: D.near && D.near[r.id], img: D.img && D.img[r.id], dep: D.dep && D.dep[r.id] }));
       tt.append(H.timeline(D.tl && D.tl[r.id]));
       tt.append(H.nearby(D.near && D.near[r.id]));
@@ -438,7 +438,7 @@
     D.inc.slice().sort((a, b) => b.total - a.total).slice(0, 25).forEach((r) => { const tr = document.createElement('tr'); tr.className = 'clk'; tr.tabIndex = 0;
       const go = () => { Object.assign(S, { routes: new Set(H.ROUTES), min: 1, q: 'all', from: '2014-01-01', to: d3.max(D.inc, (d) => d.date), mode: 'dots', focus: r.id, corridor: null, month: null, max: 1e9 }); showTab('overview', true); $('#map').scrollIntoView({ block: 'center' }); };
       tr.addEventListener('click', (ev) => { if (ev.target.tagName !== 'A') go(); }); tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
-      { const c = td(tr, ''), a = document.createElement('a'); a.href = 'incident.html?id=' + encodeURIComponent(r.id); a.textContent = H.date(r.date); c.append(a); } td(tr, H.t(r.route)); td(tr, r.location || r.country || ''); td(tr, H.nf(r.total), 'n'); td(tr, r.survivors != null ? H.nf(r.survivors) : '–', 'n');
+      { const c = td(tr, ''), a = document.createElement('a'); a.href = H.recUrl(r.id); a.textContent = H.date(r.date); c.append(a); } td(tr, H.t(r.route)); td(tr, r.location || r.country || ''); td(tr, H.nf(r.total), 'n'); td(tr, r.survivors != null ? H.nf(r.survivors) : '–', 'n');
       td(tr, '').append(H.sourceLinks(r, D.links));
       tb.append(tr); });
   }
@@ -535,7 +535,7 @@
     $('#fd-n').textContent = (rows.length ? H.t('fd_n', { n: H.nf(rows.length) }) : H.t('fd_none')) + (isAll() ? '' : ' ' + H.t('fd_filters'));
     ul.replaceChildren();
     rows.slice(0, fdShown).forEach((r) => {
-      const li = document.createElement('li'), a = document.createElement('a'); a.href = 'incident.html?id=' + encodeURIComponent(r.id);
+      const li = document.createElement('li'), a = document.createElement('a'); a.href = H.recUrl(r.id);
       const t = document.createElement('b'); t.textContent = H.date(r.date) + ' · ' + H.nf(r.total) + ' ' + H.t('dead_missing');
       const pl = document.createElement('span'); pl.textContent = r.location || H.tc(r.corridor);
       const m = document.createElement('span'); m.className = 'm'; m.textContent = H.t(r.route) + ' ' + H.t('route_suffix') + ' · ' + H.tc(r.corridor) + ' · IOM ' + r.id;
@@ -562,7 +562,7 @@
     const ids = new Set([...inv.keys(), ...full]), byId = new Map(D.inc.map((r) => [r.id, r]));
     const rows = [...ids].map((id) => byId.get(id)).filter(Boolean).sort((p, q) => (p.date < q.date ? 1 : -1));
     rows.forEach((r) => {
-      const a = document.createElement('a'); a.className = 'evcard'; a.href = 'incident.html?id=' + encodeURIComponent(r.id);
+      const a = document.createElement('a'); a.className = 'evcard'; a.href = H.recUrl(r.id);
       const th = document.createElement('div'); th.className = 'evthumb';
       if (r.lat != null && r.lon != null) th.append(locator(r)); else th.classList.add('none');
       const b = document.createElement('div'); b.className = 'evbody';
@@ -655,7 +655,15 @@
     $('#yfrom').addEventListener('change', (e) => { S.from = e.target.value + '-01-01'; if (S.to < S.from) S.to = e.target.value + '-12-31'; refilter(); });
     $('#yto').addEventListener('change', (e) => { S.to = e.target.value + '-12-31'; if (S.from > S.to) S.from = e.target.value + '-01-01'; refilter(); });
     $('#freset').addEventListener('click', () => { S.zoom = null; applyView({}); });
-    $('#lang').addEventListener('change', async (e) => { await H.setLang(e.target.value); renderAll(); });
+    $('#lang').addEventListener('change', async (e) => {
+      // each language has its own address (hopeatlas.info/it ...), which search engines and shared links use
+      const L = e.target.value, here = document.documentElement.dataset.lang || 'en';
+      if (L !== here && /(^|\/)(index|it|fr|es|ar)?(\.html)?$/.test(location.pathname) && H.ownSite) {
+        try { localStorage.setItem('hope-lang', L); } catch (x) { /* */ }
+        location.href = (L === 'en' ? './' : L + '.html') + location.hash; return;
+      }
+      await H.setLang(L); renderAll();
+    });
     document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab, true)));
     $('#tabs').addEventListener('keydown', (e) => { const bs = [...document.querySelectorAll('#tabs button')], i = bs.indexOf(document.activeElement); if (i < 0) return;
       const j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (j < 0 || j >= bs.length) return; bs[j].focus(); showTab(bs[j].dataset.tab, true); });

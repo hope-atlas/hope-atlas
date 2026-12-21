@@ -14,6 +14,9 @@
     return s.replace(/\{(\w+)\}/g, (m, k) => { const v = (vars || H.vars)[k]; return v === undefined ? m : String(v); });
   };
   H.tc = (corridor) => (H.dict.corr && H.dict.corr[corridor]) || corridor;
+  /* On hopeatlas.info (and a local test server) each record and language has its own page; elsewhere (previews) the query form is used. */
+  H.ownSite = /(^|\.)hopeatlas\.info$|^localhost$|^127\./.test(location.hostname);
+  H.recUrl = (id) => (H.ownSite ? 'i/' + encodeURIComponent(id) + '.html' : 'incident.html?id=' + encodeURIComponent(id));
   H.locale = () => (H.lang === 'ar' ? 'ar-u-nu-latn' : H.lang);
   H.nf = (n) => (n == null || isNaN(n) ? '–' : new Intl.NumberFormat(H.locale()).format(Math.round(n)));
   H.nf1 = (n) => new Intl.NumberFormat(H.locale(), { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(n);
@@ -417,6 +420,8 @@
   };
   H.initialLang = () => {
     const q = new URLSearchParams(location.search).get('lang');
+    const page = document.documentElement.dataset.lang;   // the Italian, French, Spanish and Arabic pages open in their language
+    if (!q && page) return page;
     let saved = null; try { saved = localStorage.getItem('hope-lang'); } catch (e) { /* */ }
     const nav = (navigator.language || 'en').slice(0, 2);
     return [q, saved, nav].find((c) => c && H.LANGS.includes(c)) || 'en';

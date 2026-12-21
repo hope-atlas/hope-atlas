@@ -627,5 +627,6 @@
  "fd_filters": "(within the filters above)",
  "fd_more": "Show more",
  "evd_full": "Full record",
- "evd_loc": "Locator map: {p}"
+ "evd_loc": "Locator map: {p}",
+ "nav_questions": "Questions and answers"
 }

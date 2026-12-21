@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HOPE Atlas</title>
+<title>HOPE Atlas: migrant deaths and shipwrecks in the Mediterranean since 2014</title>
+<link rel="canonical" href="https://hopeatlas.info/">
+<meta property="og:url" content="https://hopeatlas.info/">
+<link rel="alternate" hreflang="en" href="https://hopeatlas.info/">
+<link rel="alternate" hreflang="it" href="https://hopeatlas.info/it">
+<link rel="alternate" hreflang="fr" href="https://hopeatlas.info/fr">
+<link rel="alternate" hreflang="es" href="https://hopeatlas.info/es">
+<link rel="alternate" hreflang="ar" href="https://hopeatlas.info/ar">
+<link rel="alternate" hreflang="x-default" href="https://hopeatlas.info/">
 <meta property="og:image" content="https://hopeatlas.info/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -12,21 +20,20 @@
 <meta property="og:site_name" content="HOPE Atlas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive atlas of recorded migrant deaths in the Mediterranean since 2014, with tabs, a filterable map with linked charts, hotspots, corridors, seasons, data quality and the law of rescue at sea. Calm, sober design in five languages, similar to a data dashboard. Includes a demo of a responder console.">
-<meta name="description" content="Humanitarian Open Platform for Evidence on Mediterranean crossings: an open atlas of recorded migrant deaths, 2014 to today.">
+<meta name="description" content="Since January 2014, IOM has recorded 35,946 people dead or missing in 3,181 incidents in the Mediterranean. 64% of them were never found. These are minimum counts: many shipwrecks are never recorded.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://hopeatlas.info/">
-<link rel="canonical" href="https://hopeatlas.info/">
-<meta property="og:title" content="HOPE Atlas: lives lost in the Mediterranean">
-<meta property="og:description" content="An open, non-commercial atlas of recorded migrant deaths in the Mediterranean since 2014: routes, hotspots, data quality, the law of rescue at sea. In 5 languages.">
+<meta property="og:title" content="HOPE Atlas: migrant deaths and shipwrecks in the Mediterranean since 2014">
+<meta property="og:description" content="Since January 2014, IOM has recorded 35,946 people dead or missing in 3,181 incidents in the Mediterranean. 64% of them were never found. These are minimum counts: many shipwrecks are never recorded.">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@type": "Dataset", "name": "HOPE Atlas: Humanitarian Open Platform for Evidence on Mediterranean crossings", "description": "Since January 2014, IOM has recorded 35,946 people dead or missing in 3,181 incidents in the Mediterranean. 64% of them were never found. These are minimum counts: many shipwrecks are never recorded.", "url": "https://hopeatlas.info/", "sameAs": "https://doi.org/10.5281/zenodo.25502696", "identifier": "https://doi.org/10.5281/zenodo.25502696", "inLanguage": ["en", "it", "fr", "es", "ar"], "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "HOPE Atlas", "url": "https://hopeatlas.info/"}, "isBasedOn": "https://missingmigrants.iom.int/", "keywords": ["migrant deaths", "Mediterranean", "shipwrecks", "search and rescue", "missing migrants", "migration"], "temporalCoverage": "2014-01-01/2026-12-18", "spatialCoverage": {"@type": "Place", "name": "Mediterranean Sea"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hopeatlas.info/data/incidents.json"}]}</script>
 </head>
 <body>
 <a class="skip" href="#tabs">Skip to content</a>
 <header class="top" id="top">
   <div class="brand">
     <h1><span data-i18n="title">HOPE Atlas</span></h1>
-    <p class="sub"><b data-i18n="subtitle"></b> · <span data-t="tagline"></span></p>
-    <p class="ver" data-t="version"></p>
+    <p class="sub"><b data-i18n="subtitle">Humanitarian Open Platform for Evidence on Mediterranean crossings</b> · <span data-t="tagline">Lives lost in the Mediterranean, 2014–2026</span></p>
+    <p class="ver" data-t="version">Version 1.0 · data to December 18, 2026 · IOM Missing Migrants Project</p>
   </div>
   <label class="langsel"><span data-i18n="language">Language</span>
     <select id="lang" aria-label="Language">
@@ -35,28 +42,28 @@
     </select>
   </label>
 </header>
-<p class="trnote" id="trnote" data-i18n="translation_note" hidden></p>
-<p class="lede" data-t="lede"></p>
+<p class="trnote" id="trnote" data-i18n="translation_note" hidden>Machine-assisted translation awaiting review by a native speaker. The English text is authoritative.</p>
+<p class="lede" data-t="lede">Since January 2014, IOM has recorded 35,946 people dead or missing in 3,181 incidents in the Mediterranean. 64% of them were never found. These are minimum counts: many shipwrecks are never recorded.</p>
 
 <nav class="tabs" role="tablist" id="tabs">
-  <button role="tab" type="button" data-tab="overview" aria-selected="true" data-i18n="tab_overview"></button>
-  <button role="tab" type="button" data-tab="where" aria-selected="false" data-i18n="tab_where"></button>
-  <button role="tab" type="button" data-tab="why" aria-selected="false" data-i18n="tab_why"></button>
-  <button role="tab" type="button" data-tab="after" aria-selected="false" data-i18n="tab_after"></button>
-  <button role="tab" type="button" data-tab="planning" aria-selected="false" data-i18n="tab_responders"></button>
-  <a class="tablink" href="#data" data-i18n="tab_trust"></a>
+  <button role="tab" type="button" data-tab="overview" aria-selected="true" data-i18n="tab_overview">Overview</button>
+  <button role="tab" type="button" data-tab="where" aria-selected="false" data-i18n="tab_where">Where and when</button>
+  <button role="tab" type="button" data-tab="why" aria-selected="false" data-i18n="tab_why">Why so deadly</button>
+  <button role="tab" type="button" data-tab="after" aria-selected="false" data-i18n="tab_after">After the sea</button>
+  <button role="tab" type="button" data-tab="planning" aria-selected="false" data-i18n="tab_responders">Planning</button>
+  <a class="tablink" href="#data" data-i18n="tab_trust">How reliable is this?</a>
 </nav>
 <div class="fbar" id="fbar">
   <div class="filters">
-        <span class="lbl" data-i18n="f_route"></span>
-        <button class="chip" type="button" data-route="Central" aria-pressed="true"><i class="sw"></i><span data-i18n="Central"></span></button>
-        <button class="chip" type="button" data-route="Eastern" aria-pressed="true"><i class="sw"></i><span data-i18n="Eastern"></span></button>
-        <button class="chip" type="button" data-route="Western" aria-pressed="true"><i class="sw"></i><span data-i18n="Western"></span></button>
+        <span class="lbl" data-i18n="f_route">Route</span>
+        <button class="chip" type="button" data-route="Central" aria-pressed="true"><i class="sw"></i><span data-i18n="Central">Central</span></button>
+        <button class="chip" type="button" data-route="Eastern" aria-pressed="true"><i class="sw"></i><span data-i18n="Eastern">Eastern</span></button>
+        <button class="chip" type="button" data-route="Western" aria-pressed="true"><i class="sw"></i><span data-i18n="Western">Western</span></button>
       </div>
     <div class="filters">
-        <span class="lbl" data-i18n="f_from"></span><select id="yfrom"></select>
-        <span class="lbl" data-i18n="f_to"></span><select id="yto"></select>
-        <button class="chip" id="freset" type="button" data-i18n="f_reset"></button>
+        <span class="lbl" data-i18n="f_from">From</span><select id="yfrom"></select>
+        <span class="lbl" data-i18n="f_to">to</span><select id="yto"></select>
+        <button class="chip" id="freset" type="button" data-i18n="f_reset">Reset</button>
       </div>
   <div class="active" id="active" aria-live="polite"></div>
 </div>
@@ -65,96 +72,96 @@
   <div class="xgrid">
     <div class="xmap" id="explorer">
       <div class="filters">
-        <span class="lbl" data-i18n="f_layers"></span>
-        <button class="chip" type="button" data-mode="dots" aria-pressed="true" data-i18n="l_incidents"></button>
-        <button class="chip" type="button" data-mode="density" aria-pressed="false" data-i18n="l_density"></button>
-        <button class="chip" type="button" data-mode="hotspots" aria-pressed="false" data-i18n="l_hotspots"></button>
-        <button class="chip" type="button" data-mode="seastate" aria-pressed="false" data-i18n="l_seastate"></button>
-        <button class="chip" type="button" id="routesbtn" aria-pressed="false" data-i18n="l_routes"></button>
-        <select id="hotperiod" data-i18n-label="hot_period" hidden><option value="all" data-i18n="hot_all"></option><option value="recent" data-i18n="hot_recent"></option></select>
+        <span class="lbl" data-i18n="f_layers">Layers</span>
+        <button class="chip" type="button" data-mode="dots" aria-pressed="true" data-i18n="l_incidents">Incidents</button>
+        <button class="chip" type="button" data-mode="density" aria-pressed="false" data-i18n="l_density">Density</button>
+        <button class="chip" type="button" data-mode="hotspots" aria-pressed="false" data-i18n="l_hotspots">Hotspots</button>
+        <button class="chip" type="button" data-mode="seastate" aria-pressed="false" data-i18n="l_seastate">Sea state</button>
+        <button class="chip" type="button" id="routesbtn" aria-pressed="false" data-i18n="l_routes">Corridors</button>
+        <select id="hotperiod" data-i18n-label="hot_period" hidden><option value="all" data-i18n="hot_all">All years</option><option value="recent" data-i18n="hot_recent">Last 3 years</option></select>
       </div>
       <div class="card sel">
-        <div><div class="v" id="sel-n">—</div><div class="l" data-i18n="sel_incidents"></div></div>
-        <div><div class="v" id="sel-v">—</div><div class="l" data-i18n="sel_victims"></div></div>
-        <div><div class="v" id="sel-m">—</div><div class="l" data-i18n="sel_missing"></div></div>
-        <div><div class="v" id="sel-max">—</div><div class="l" data-i18n="sel_largest"></div></div>
+        <div><div class="v" id="sel-n">—</div><div class="l" data-i18n="sel_incidents">incidents in view</div></div>
+        <div><div class="v" id="sel-v">—</div><div class="l" data-i18n="sel_victims">dead and missing</div></div>
+        <div><div class="v" id="sel-m">—</div><div class="l" data-i18n="sel_missing">never found</div></div>
+        <div><div class="v" id="sel-max">—</div><div class="l" data-i18n="sel_largest">largest incident</div></div>
       </div>
       <div class="mapbox" id="map"></div>
       <p class="note" id="unplaced"></p>
       <div class="otl" id="timeline"></div>
-      <p class="note" data-i18n="map_note"></p>
+      <p class="note" data-i18n="map_note">Scroll or pinch to zoom, drag to pan, point or tap for details. Drag across the timeline to pick a period. Positions are where IOM records each incident; for a body found ashore, that is the beach.</p>
     <section class="sec card" id="ch-find">
-      <h2 data-i18n="fd_h"></h2>
+      <h2 data-i18n="fd_h">Find an incident</h2>
       <div class="fdbar">
         <input type="search" id="fd-q" autocomplete="off" data-i18n-label="fd_h">
-        <select id="fd-sort" data-i18n-label="fd_sort"><option value="toll" data-i18n="fd_s_toll"></option><option value="new" data-i18n="fd_s_new"></option><option value="old" data-i18n="fd_s_old"></option></select>
+        <select id="fd-sort" data-i18n-label="fd_sort"><option value="toll" data-i18n="fd_s_toll">Most dead and missing</option><option value="new" data-i18n="fd_s_new">Newest first</option><option value="old" data-i18n="fd_s_old">Oldest first</option></select>
       </div>
       <p class="m" id="fd-n" aria-live="polite"></p>
       <ol class="fdlist" id="fd-list"></ol>
-      <button type="button" class="chip" id="fd-more" hidden data-i18n="fd_more"></button>
+      <button type="button" class="chip" id="fd-more" hidden data-i18n="fd_more">Show more</button>
     </section>
     </div>
     <aside class="xside" aria-label="Linked charts">
-      <p class="hint" data-i18n="explore_hint"></p>
-      <div class="mini card"><h3 data-i18n="x_corr"></h3><div id="x-corr"></div></div>
-      <div class="mini card"><h3 data-i18n="x_years"></h3><div id="x-years"></div></div>
-      <div class="mini card"><h3 data-i18n="x_month"></h3><div id="x-month"></div></div>
-      <div class="mini card"><h3 data-i18n="x_size"></h3><div id="x-size"></div></div>
-      <div class="mini card"><h3 data-i18n="x_quality"></h3><div id="x-quality"></div></div>
+      <p class="hint" data-i18n="explore_hint">Every chart here is linked to the map. Click a bar to filter; click it again to clear. Each chart shows what the other filters leave.</p>
+      <div class="mini card"><h3 data-i18n="x_corr">Corridors</h3><div id="x-corr"></div></div>
+      <div class="mini card"><h3 data-i18n="x_years">Year</h3><div id="x-years"></div></div>
+      <div class="mini card"><h3 data-i18n="x_month">Month</h3><div id="x-month"></div></div>
+      <div class="mini card"><h3 data-i18n="x_size">Size of incident</h3><div id="x-size"></div></div>
+      <div class="mini card"><h3 data-i18n="x_quality">Source quality</h3><div id="x-quality"></div></div>
     </aside>
   </div>
   <section class="sec card evid" id="ch-evidence">
-    <h2 data-i18n="evd_h"></h2>
-    <p class="desc" data-i18n="evd_p"></p>
+    <h2 data-i18n="evd_h">Wrecks reconstructed in detail</h2>
+    <p class="desc" data-i18n="evd_p">Wrecks that an independent investigation rebuilt, or that this atlas has written up step by step from sources. Open a card for the full record, the sources and, where one exists, the satellite view.</p>
     <div class="evgrid" id="evd-grid"></div>
-    <p class="m" data-i18n="evd_note"></p>
+    <p class="m" data-i18n="evd_note">Investigations are linked as published by their authors; authorities may dispute them. Free satellite images (10 m pixels) rarely show a small boat, so they are not used here as evidence; each record page links the view for the sea area that day.</p>
   </section>
   <div class="guide">
-    <a class="gcard" href="#where"><b data-i18n="tab_where"></b><span data-i18n="g_where"></span></a>
-    <a class="gcard" href="#why"><b data-i18n="tab_why"></b><span data-i18n="g_why"></span></a>
-    <a class="gcard" href="#after"><b data-i18n="tab_after"></b><span data-i18n="g_after"></span></a>
-    <a class="gcard" href="#planning"><b data-i18n="tab_responders"></b><span data-i18n="g_planning"></span></a>
+    <a class="gcard" href="#where"><b data-i18n="tab_where">Where and when</b><span data-i18n="g_where">Where people die, in which season and year, and on which crossings.</span></a>
+    <a class="gcard" href="#why"><b data-i18n="tab_why">Why so deadly</b><span data-i18n="g_why">Weather, boats, mass wrecks, the people who cross and why.</span></a>
+    <a class="gcard" href="#after"><b data-i18n="tab_after">After the sea</b><span data-i18n="g_after">Rescue, returns, reception, and the law of the sea.</span></a>
+    <a class="gcard" href="#planning"><b data-i18n="tab_responders">Planning</b><span data-i18n="g_planning">Sea state, trends and context for planning rescue.</span></a>
   </div>
 </section>
 <section class="panel" id="tab-where" role="tabpanel" hidden>
   <div class="flow">
     <section class="sec card q" id="w-place">
-      <h2 data-i18n="wq_place"></h2>
+      <h2 data-i18n="wq_place">Where do people die?</h2>
       <p class="ans" id="w-place-ans"></p>
       <div class="chips" id="w-views" role="group"></div>
       <p class="desc" id="w-desc"></p>
       <div id="w-map"></div>
-      <p class="more"><a href="#ch-confidence" data-i18n="rel_link"></a></p>
+      <p class="more"><a href="#ch-confidence" data-i18n="rel_link">How reliable are these numbers?</a></p>
     </section>
     <section class="sec card q" id="w-time">
-      <h2 data-i18n="wq_time"></h2>
+      <h2 data-i18n="wq_time">When do people die?</h2>
       <p class="ans" id="w-time-ans"></p>
       <div class="chips" id="w-tviews" role="group"></div>
       <p class="desc" id="w-tdesc"></p>
       <div id="w-chart" class="chart"></div>
       <ol class="evlist" id="w-evlist"></ol>
-      <p class="more"><a href="#ch-confidence" data-i18n="rel_link"></a></p>
+      <p class="more"><a href="#ch-confidence" data-i18n="rel_link">How reliable are these numbers?</a></p>
     </section>
     <section class="sec card q" id="w-corr">
-      <h2 data-i18n="wq_corr"></h2>
+      <h2 data-i18n="wq_corr">Which crossings are deadliest?</h2>
       <p class="ans" id="w-corr-ans"></p>
-      <p class="desc" data-i18n="wc_desc"></p>
+      <p class="desc" data-i18n="wc_desc">Dead and missing per crossing (corridor), for the routes and years in the filter bar. The darker part of each bar is the people never found. Select a crossing to filter the whole site; select it again to clear.</p>
       <div id="w-corrbars"></div>
-      <p class="more"><a href="#ch-confidence" data-i18n="rel_link"></a></p>
+      <p class="more"><a href="#ch-confidence" data-i18n="rel_link">How reliable are these numbers?</a></p>
     </section>
   </div>
 </section>
 <section class="panel" id="tab-why" role="tabpanel" hidden>
   <div class="flow">
     <section class="sec card" id="ch-mass" data-view='{"mode":"dots","min":100}'>
-      <span class="tag" data-i18n="ch7_tag"></span><h2 data-i18n="ch7_h"></h2>
+      <span class="tag" data-i18n="ch7_tag">7 · Mass-casualty wrecks</span><h2 data-i18n="ch7_h">A few shipwrecks, most of the dead</h2>
       <p class="ans sel" id="why-mass" hidden></p>
       <p data-t="ch7_p"></p>
       <div class="chart card" id="chart-size"></div>
-      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
+      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map">Show on the map</button></p>
     </section>
     <section class="sec card" id="ch-weather">
-      <span class="tag" data-i18n="wx_tag"></span><h2 data-i18n="wx_h"></h2>
+      <span class="tag" data-i18n="wx_tag">Weather and sea</span><h2 data-i18n="wx_h">Most people died in ordinary seas</h2>
       <p data-t="wx_p1"></p>
       <div class="chart" id="chart-weather"></div>
       <div class="sel card" id="wx-stats"></div>
@@ -162,73 +169,73 @@
       <p class="note" data-md="wx_note"></p>
     </section>
     <section class="sec card" id="ch-invisible" data-view='{"mode":"dots"}'>
-      <span class="tag" data-i18n="ch8_tag"></span><h2 data-i18n="ch8_h"></h2>
+      <span class="tag" data-i18n="ch8_tag">8 · The invisible dead</span><h2 data-i18n="ch8_h">Two in three were never found</h2>
       <p class="ans sel" id="why-inv" hidden></p>
-      <p data-i18n="ch8_p"></p>
+      <p data-i18n="ch8_p">On the Central and Western routes, two in three victims are missing: their bodies were never recovered. Families have no body to bury, and survivors&#x27; testimony is often the only record that a boat existed.</p>
       <div class="chart card" id="chart-invisible"></div>
     </section>
     <section class="sec card" id="ch-who" data-view='{"mode":"dots"}'>
-      <span class="tag" data-i18n="ch9_tag"></span><h2 data-i18n="ch9_h"></h2>
+      <span class="tag" data-i18n="ch9_tag">9 · Who they were</span><h2 data-i18n="ch9_h">How little we know about the victims</h2>
       <p class="ans sel" id="why-who" hidden></p>
       <p data-t="ch9_p"></p>
       <div class="chart card" id="chart-origin"></div>
-      <p class="note" data-i18n="ch9_note"></p>
+      <p class="note" data-i18n="ch9_note">Incidents by the victims&#x27; recorded region of origin.</p>
     </section>
     <section class="sec card" id="ch-people">
-      <span class="tag" data-i18n="pp_tag"></span><h2 data-i18n="pp_h"></h2>
-      <p data-i18n="pp_p"></p>
-      <details class="card fold"><summary data-i18n="pp_how_h"></summary><ul id="pp-general"></ul></details>
+      <span class="tag" data-i18n="pp_tag">People and places</span><h2 data-i18n="pp_h">Where people come from, and where boats leave from</h2>
+      <p data-i18n="pp_p">For each country: the political, social and economic situation, why people leave, and how crossings are organised. Short summaries of public research and reporting, each with its sources.</p>
+      <details class="card fold"><summary data-i18n="pp_how_h">How crossings are organised</summary><ul id="pp-general"></ul></details>
       <div class="chips" id="pp-dep" role="group"></div>
       <div class="chips" id="pp-orig" role="group"></div>
       <div id="pp-card"></div>
-      <p class="m" data-i18n="pp_note"></p>
+      <p class="m" data-i18n="pp_note">These cards describe conditions and patterns, not individual people: every person on these boats has their own story. Not asylum or legal advice. Figures change quickly; the date of the last check is on each card.</p>
     </section>
   </div>
 </section>
 <section class="panel" id="tab-after" role="tabpanel" hidden>
-  <p class="review" data-i18n="rv_note"></p>
+  <p class="review" data-i18n="rv_note">Preview, under review: this section is being checked by independent organisations and may change before it is final.</p>
   <div class="flow">
     <section class="sec card" id="ch-outcomes">
-      <span class="tag" data-i18n="rs_tag"></span><h2 data-i18n="rs_out_h"></h2>
-      <p data-i18n="rs_out_p"></p>
+      <span class="tag" data-i18n="rs_tag">After the sea</span><h2 data-i18n="rs_out_h">What happens to people who set out: Central Mediterranean, per year</h2>
+      <p data-i18n="rs_out_p">For every death recorded, many more people arrive or are taken back. Arrivals in Italy, people intercepted and returned to Libya or Tunisia, and the dead and missing on the Central route.</p>
       <div id="rs-out" class="chart"></div>
       <div class="legend" id="rs-out-leg"></div>
       <div class="m rs-notes" id="rs-out-note"></div>
     </section>
     <section class="sec card" id="ch-actors">
-      <h2 data-i18n="rs_act_h"></h2>
-      <p data-i18n="rs_act_p"></p>
+      <h2 data-i18n="rs_act_h">Who does what, from departure to reception</h2>
+      <p data-i18n="rs_act_p">The main actors at each stage of the journey, what they do, and what the data say about it.</p>
       <div class="chips" id="rs-stage" role="group"></div>
       <div id="rs-actors" class="rs-grid"></div>
     </section>
     <section class="sec card" id="ch-arrival">
-      <h2 data-i18n="rs_arr_h"></h2>
-      <p data-i18n="rs_arr_p"></p>
+      <h2 data-i18n="rs_arr_h">Arrival countries: procedures, policies and laws</h2>
+      <p data-i18n="rs_arr_p">Each country of arrival applies EU law differently and has its own procedures and policies. Dated, so they can be compared with the time of each incident.</p>
       <div class="chips" id="rs-arr-chips" role="group"></div>
       <div id="rs-arr"></div>
     </section>
     <section class="sec card" id="ch-recognition">
-      <h2 data-i18n="rs_rec_h"></h2>
-      <p data-i18n="rs_rec_p"></p>
+      <h2 data-i18n="rs_rec_h">Who receives protection</h2>
+      <p data-i18n="rs_rec_p">Share of first-instance asylum decisions granting refugee status or subsidiary protection in EU+ countries, by nationality.</p>
       <div id="rs-rec" class="chart"></div>
       <p class="m" id="rs-rec-note"></p>
     </section>
     <section class="sec card" id="ch-emergency" data-view='{"mode":"dots","min":21}'>
-      <span class="tag" data-i18n="ch10_tag"></span><h2 data-i18n="ch10_h"></h2>
+      <span class="tag" data-i18n="ch10_tag">10 · Emergency support</span><h2 data-i18n="ch10_h">If you see a boat in distress</h2>
       <div class="card emergency"><ul>
         <li data-md="em_sea"></li><li data-md="em_rcc"></li><li data-md="em_ap"></li><li data-md="em_report"></li>
       </ul></div>
-      <p class="note" data-i18n="em_check"></p>
+      <p class="note" data-i18n="em_check">Numbers checked on the linked official pages on 19 December 2026. Check them again before relying on them.</p>
     </section>
     <section class="sec card" id="ch-law" data-view='{"mode":"dots"}'>
-      <span class="tag" data-i18n="ch11_tag"></span><h2 data-i18n="ch11_h"></h2>
-      <p data-i18n="ch11_p"></p>
-      <h3 data-i18n="law_who_h"></h3>
-      <p class="note" data-i18n="law_pick"></p>
+      <span class="tag" data-i18n="ch11_tag">11 · The law at sea</span><h2 data-i18n="ch11_h">Who must help, and where people must be taken</h2>
+      <p data-i18n="ch11_p">The duty to rescue binds ship masters and states whatever the nationality or legal status of the people in distress. The guide below summarises the main rules by actor and how disagreements are handled; the linked texts are authoritative. This is not legal advice.</p>
+      <h3 data-i18n="law_who_h">Who must do what</h3>
+      <p class="note" data-i18n="law_pick">Choose an actor to see what the rules require, allow and forbid. Each line links to its source. Summary for orientation, not legal advice.</p>
       <div class="filters" id="law-actors" role="tablist"></div>
       <p class="small" id="law-who"></p>
       <div class="law3" id="law-cols"></div>
-      <h3 data-i18n="law_conf_h"></h3>
+      <h3 data-i18n="law_conf_h">When they disagree</h3>
       <div id="law-conflicts"></div>
       <p class="note" id="law-note"></p>
       <p class="note" data-md="law_guide"></p>
@@ -238,52 +245,52 @@
 <section class="panel" id="tab-data" role="tabpanel" hidden>
   <div class="flow">
     <section class="sec card" id="ch-others">
-      <h2 data-i18n="oth_h"></h2>
-      <p data-i18n="oth_p"></p>
+      <h2 data-i18n="oth_h">Others working on this, and where to go first</h2>
+      <p data-i18n="oth_p">HOPE Atlas does not replace any of these. It brings their public work together in one place, adds sea, weather, law and context, and links back. For the official count, cases in progress or names, go to them.</p>
       <ul class="others">
-        <li><a href="https://missingmigrants.iom.int/" target="_blank" rel="noopener noreferrer">IOM Missing Migrants Project</a>: <span data-i18n="oth_iom"></span></li>
-        <li><a href="https://data.unhcr.org/en/situations/mediterranean" target="_blank" rel="noopener noreferrer">UNHCR Operational Data Portal</a>: <span data-i18n="oth_unhcr"></span></li>
-        <li><a href="https://civilmrcc.eu/" target="_blank" rel="noopener noreferrer">Civil MRCC</a>: <span data-i18n="oth_cmrcc"></span></li>
-        <li><a href="https://alarmphone.org/en/" target="_blank" rel="noopener noreferrer">Alarm Phone</a>: <span data-i18n="oth_ap"></span></li>
-        <li><a href="https://forensic-architecture.org/category/at-sea" target="_blank" rel="noopener noreferrer">Forensic Architecture / Forensis</a>: <span data-i18n="oth_fa"></span></li>
-        <li><a href="https://unitedagainstrefugeedeaths.eu/" target="_blank" rel="noopener noreferrer">UNITED List of Refugee Deaths</a>: <span data-i18n="oth_united"></span></li>
-        <li><a href="https://vu.nl/en/about-vu/more-about/human-costs-of-border-control" target="_blank" rel="noopener noreferrer">Deaths at the Borders Database (VU Amsterdam)</a>: <span data-i18n="oth_vu"></span></li>
+        <li><a href="https://missingmigrants.iom.int/" target="_blank" rel="noopener noreferrer">IOM Missing Migrants Project</a>: <span data-i18n="oth_iom">the source of every death record here; reports and downloads</span></li>
+        <li><a href="https://data.unhcr.org/en/situations/mediterranean" target="_blank" rel="noopener noreferrer">UNHCR Operational Data Portal</a>: <span data-i18n="oth_unhcr">arrivals, disembarkations and joint reports</span></li>
+        <li><a href="https://civilmrcc.eu/" target="_blank" rel="noopener noreferrer">Civil MRCC</a>: <span data-i18n="oth_cmrcc">documents distress cases reported by the civil fleet, with an interactive map</span></li>
+        <li><a href="https://alarmphone.org/en/" target="_blank" rel="noopener noreferrer">Alarm Phone</a>: <span data-i18n="oth_ap">hotline for people in distress at sea and case reports</span></li>
+        <li><a href="https://forensic-architecture.org/category/at-sea" target="_blank" rel="noopener noreferrer">Forensic Architecture / Forensis</a>: <span data-i18n="oth_fa">in-depth reconstructions of single wrecks</span></li>
+        <li><a href="https://unitedagainstrefugeedeaths.eu/" target="_blank" rel="noopener noreferrer">UNITED List of Refugee Deaths</a>: <span data-i18n="oth_united">a list of deaths linked to European border policies since 1993, with names where known</span></li>
+        <li><a href="https://vu.nl/en/about-vu/more-about/human-costs-of-border-control" target="_blank" rel="noopener noreferrer">Deaths at the Borders Database (VU Amsterdam)</a>: <span data-i18n="oth_vu">deaths recorded in official death registries of southern EU countries</span></li>
       </ul>
     </section>
     <section class="sec card" id="ch-confidence" data-view='{"mode":"dots","q":"low"}'>
-      <span class="tag" data-i18n="ch12_tag"></span><h2 data-i18n="ch12_h"></h2>
-      <p data-i18n="ch12_p1"></p>
+      <span class="tag" data-i18n="ch12_tag">12 · Data confidence</span><h2 data-i18n="ch12_h">How far to trust these numbers</h2>
+      <p data-i18n="ch12_p1">Every number here is a minimum. A boat that sinks with no survivors, no satellite-phone call and no body washed ashore leaves no record. These &quot;invisible shipwrecks&quot; are the main reason the true toll is higher.</p>
       <p data-md="ch12_p2"></p>
-      <p><b data-i18n="ch12_why"></b></p>
-      <ul><li data-i18n="why1"></li><li data-i18n="why2"></li><li data-i18n="why3"></li><li data-i18n="why4"></li><li data-i18n="why5"></li><li data-i18n="why6"></li></ul>
+      <p><b data-i18n="ch12_why">Why records are incomplete or inaccurate</b></p>
+      <ul><li data-i18n="why1">No passenger lists: the missing are estimated from what survivors say.</li><li data-i18n="why2">Bodies found far from the wreck are placed and dated where they were found.</li><li data-i18n="why3">Survivors may fear authorities or smugglers, and some deaths are covered up.</li><li data-i18n="why4">Few governments publish migrant death data; many cases are known only from media or NGOs.</li><li data-i18n="why5">Fewer independent observers off Libya and Tunisia mean more single-source records.</li><li data-i18n="why6">IOM adds and corrects incidents as it verifies them, so totals change over time.</li></ul>
       <p data-t="ch12_err"></p>
       <p data-t="ch12_q"></p>
       <div class="chart card" id="chart-quality"></div>
-      <p data-i18n="ch12_est"></p>
-      <div class="tblwrap card"><table class="tbl" id="tbl-estimates"><thead><tr><th data-i18n="est_th1"></th><th data-i18n="est_th2"></th><th class="n" data-i18n="est_th3"></th><th data-i18n="est_th4"></th><th class="n" data-i18n="est_th5"></th><th data-i18n="est_th6"></th></tr></thead><tbody></tbody></table></div>
-      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
+      <p data-i18n="ch12_est">Published totals differ because they are counted on different dates, over different areas, or rounded for the press.</p>
+      <div class="tblwrap card"><table class="tbl" id="tbl-estimates"><thead><tr><th data-i18n="est_th1">Period</th><th data-i18n="est_th2">Route</th><th class="n" data-i18n="est_th3">Published</th><th data-i18n="est_th4">Counted by</th><th class="n" data-i18n="est_th5">This site</th><th data-i18n="est_th6">Link</th></tr></thead><tbody></tbody></table></div>
+      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map">Show on the map</button></p>
     </section>
     <section class="sec card" id="ch-issues">
-      <span class="tag" data-i18n="iss_tag"></span><h2 data-i18n="iss_h"></h2>
-      <p data-i18n="iss_p"></p>
-      <div class="tblwrap"><table class="tbl" id="tbl-issues"><thead><tr><th data-i18n="iss_th1"></th><th class="n" data-i18n="th_incidents"></th><th class="n" data-i18n="th_victims"></th><th data-i18n="iss_th2"></th><th data-i18n="iss_th3"></th></tr></thead><tbody></tbody></table></div>
-      <div class="card emergency"><b data-i18n="rep_h"></b><p data-md="rep_p"></p></div>
+      <span class="tag" data-i18n="iss_tag">Data quality</span><h2 data-i18n="iss_h">Problems in the official records</h2>
+      <p data-i18n="iss_p">These are problems we find in the public IOM records each week. They are counted in every total; the table says how we handle each one and where to report it so the source can be corrected.</p>
+      <div class="tblwrap"><table class="tbl" id="tbl-issues"><thead><tr><th data-i18n="iss_th1">Problem</th><th class="n" data-i18n="th_incidents">Incidents</th><th class="n" data-i18n="th_victims">Dead and missing</th><th data-i18n="iss_th2">What we do</th><th data-i18n="iss_th3">Report to</th></tr></thead><tbody></tbody></table></div>
+      <div class="card emergency"><b data-i18n="rep_h">Found a mistake?</b><p data-md="rep_p"></p></div>
     </section>
 
     <section class="sec card" id="ch-gaps">
-      <span class="tag" data-i18n="gaps_tag"></span><h2 data-i18n="gaps_h"></h2>
-      <p data-i18n="gaps_p"></p>
+      <span class="tag" data-i18n="gaps_tag">Gaps</span><h2 data-i18n="gaps_h">What is known, and what is not</h2>
+      <p data-i18n="gaps_p">For incidents with a detailed record, how often each question can be answered from public sources. The gaps are themselves a finding: they show what is never made public after a shipwreck.</p>
       <p class="m" id="gaps-n"></p>
-      <div class="tblwrap"><table class="tbl" id="tbl-gaps"><thead><tr><th data-i18n="gaps_th1"></th><th data-i18n="gaps_th2"></th><th class="n" data-i18n="gaps_th3"></th></tr></thead><tbody></tbody></table></div>
+      <div class="tblwrap"><table class="tbl" id="tbl-gaps"><thead><tr><th data-i18n="gaps_th1">Stage</th><th data-i18n="gaps_th2">Question</th><th class="n" data-i18n="gaps_th3">Answered</th></tr></thead><tbody></tbody></table></div>
     </section>
 
     <section class="sec card" id="ch-deadliest" data-view='{"mode":"dots"}'>
-      <span class="tag" data-i18n="ch13_tag"></span><h2 data-i18n="ch13_h"></h2>
-      <p data-i18n="ch13_p"></p>
-      <div class="tblwrap card"><table class="tbl" id="tbl-deadliest"><thead><tr><th data-i18n="th_date"></th><th data-i18n="th_route"></th><th data-i18n="th_where"></th><th class="n" data-i18n="th_victims"></th><th class="n" data-i18n="th_survivors"></th><th data-i18n="th_source"></th></tr></thead><tbody></tbody></table></div>
+      <span class="tag" data-i18n="ch13_tag">13 · Incidents</span><h2 data-i18n="ch13_h">The deadliest incidents</h2>
+      <p data-i18n="ch13_p">The 25 incidents with the most dead and missing. Select a row to find it on the map. Source reports may contain distressing images.</p>
+      <div class="tblwrap card"><table class="tbl" id="tbl-deadliest"><thead><tr><th data-i18n="th_date">Date</th><th data-i18n="th_route">Route</th><th data-i18n="th_where">Where</th><th class="n" data-i18n="th_victims">Dead and missing</th><th class="n" data-i18n="th_survivors">Survivors</th><th data-i18n="th_source">Source</th></tr></thead><tbody></tbody></table></div>
     </section>
     <section class="sec card" id="ch-sources" data-view='{"mode":"dots"}'>
-      <h2 data-i18n="src_h"></h2>
+      <h2 data-i18n="src_h">Sources</h2>
       <ul class="sources">
         <li><a href="https://missingmigrants.iom.int/downloads" rel="noopener noreferrer" target="_blank">IOM Missing Migrants Project — data</a> · <a href="https://missingmigrants.iom.int/methodology" rel="noopener noreferrer" target="_blank">methodology</a> · <a href="https://missingmigrants.iom.int/mediterranean-data/xls" rel="noopener noreferrer" target="_blank">attempted crossings</a></li>
         <li><a href="https://data.unhcr.org/en/situations/europe-sea-arrivals" rel="noopener noreferrer" target="_blank">UNHCR Operational Data Portal — Europe sea arrivals</a></li>
@@ -291,93 +298,93 @@
         <li><a href="https://alarmphone.org/?p=173577" rel="noopener noreferrer" target="_blank">Alarm Phone reports</a> · <a href="https://civilmrcc.eu/sarchive/" rel="noopener noreferrer" target="_blank">Civil MRCC SARchive</a></li>
         <li><a href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">Open-Meteo</a> forecasts and historical weather (ERA5, ERA5-Ocean reanalysis) · <a href="https://github.com/topojson/world-atlas" rel="noopener noreferrer" target="_blank">Natural Earth via world-atlas</a></li>
       </ul>
-      <h2 data-i18n="cite_h"></h2>
+      <h2 data-i18n="cite_h">Cite this work</h2>
       <p class="cite" data-t="cite_text"></p>
-      <p class="note" data-i18n="cite_data"></p>
-      <h2 data-i18n="upd_h"></h2>
-      <p data-i18n="upd_p"></p>
+      <p class="note" data-i18n="cite_data">Please also cite the underlying data: IOM Missing Migrants Project, Missing Migrants global figures, all data.</p>
+      <h2 data-i18n="upd_h">Updates</h2>
+      <p data-i18n="upd_p">The data is refreshed weekly from IOM&#x27;s file by an open script that adds corridors and quality flags and lists every new, revised or removed record. Each release gets a version number and a DOI version.</p>
     </section>
   </div>
 </section>
 <section class="panel" id="tab-planning" role="tabpanel" hidden>
-  <p class="review" data-i18n="rv_note"></p>
+  <p class="review" data-i18n="rv_note">Preview, under review: this section is being checked by independent organisations and may change before it is final.</p>
   <div class="flow">
     <section class="sec card" id="ch-plan">
-      <span class="tag" data-i18n="pl_tag"></span><h2 data-i18n="pl_h"></h2>
-      <p data-i18n="pl_p"></p>
-      <ul class="plan-nav"><li><a href="#pl-now" data-i18n="pl_now"></a></li><li><a href="#pl-trends" data-i18n="pl_trends"></a></li><li><a href="#pl-context" data-i18n="pl_context"></a></li></ul>
-      <p class="note" data-i18n="pl_warn"></p>
+      <span class="tag" data-i18n="pl_tag">For planning</span><h2 data-i18n="pl_h">Planning: what is happening at sea, what is changing, and the context</h2>
+      <p data-i18n="pl_p">A tool to help plan rescue and resources. It puts the latest facts side by side: the sea and weather for the next days, where deaths have been recorded and how that is changing, how many people are arriving, and dated events. It gives no score and no forecast of incidents: weighing them is the reader&#x27;s call.</p>
+      <ul class="plan-nav"><li><a href="#pl-now" data-i18n="pl_now">Now</a></li><li><a href="#pl-trends" data-i18n="pl_trends">Trends</a></li><li><a href="#pl-context" data-i18n="pl_context">Context</a></li></ul>
+      <p class="note" data-i18n="pl_warn">An area without colour is not a safe area. Many deaths are never recorded, routes move, and the numbers here are counts of what was recorded, not chances of what will happen.</p>
     </section>
-    <h2 class="grp" id="pl-now" data-i18n="pl_now"></h2>
+    <h2 class="grp" id="pl-now" data-i18n="pl_now">Now</h2>
     <section class="sec card" id="ch-outlook" data-view='{"mode":"seastate"}'>
-      <span class="tag" data-i18n="out_tag"></span><h2 data-i18n="out_h"></h2>
-      <p data-i18n="out_p"></p>
+      <span class="tag" data-i18n="out_tag">Sea state now</span><h2 data-i18n="out_h">Hazard at sea, next 4 days</h2>
+      <p data-i18n="out_p">Forecast wave height, wind, gusts and cold along each corridor. Even calm seas are dangerous for overloaded rubber and metal boats, so there is no safe level. The map&#x27;s sea-state layer shows the same points.</p>
       <div class="tblwrap card"><table class="tbl" id="tbl-outlook"><thead></thead><tbody></tbody></table></div>
       <p class="note" id="out-issued"></p>
-      <p class="note" data-i18n="hz_rule"></p>
-      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
+      <p class="note" data-i18n="hz_rule">Extreme: waves ≥ 2.5 m or gusts ≥ 62 km/h. Severe: waves ≥ 1.25 m or wind ≥ 29 km/h. Hazardous: all other conditions. ❄ = night-time air ≤ 12 °C, hypothermia risk for wet people.</p>
+      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map">Show on the map</button></p>
     </section>
     <section class="sec card" id="ch-traffic">
-      <h2 data-i18n="tr_h"></h2>
-      <ul><li data-i18n="lv_ships"></li><li data-i18n="lv_sat"></li></ul>
+      <h2 data-i18n="tr_h">Ships and satellites</h2>
+      <ul><li data-i18n="lv_ships">Ships at sea: counts by type and flag near past incidents (Global Fishing Watch), once the data connection is set; names only in the console.</li><li data-i18n="lv_sat">Satellite images: some incident pages show a free Sentinel-1 radar or Sentinel-2 view around the position, linked from the open archive, only when something can be seen in it.</li></ul>
     </section>
-    <h2 class="grp" id="pl-trends" data-i18n="pl_trends"></h2>
+    <h2 class="grp" id="pl-trends" data-i18n="pl_trends">Trends</h2>
     <section class="sec card" id="ch-riskmap">
-      <span class="tag" data-i18n="pt_tag"></span><h2 data-i18n="pt_h"></h2>
-      <p data-i18n="pt_p"></p>
+      <span class="tag" data-i18n="pt_tag">Trends</span><h2 data-i18n="pt_h">Where deaths have been recorded: this month in past years, and recently</h2>
+      <p data-i18n="pt_p">A summary of the past, per 1° sea cell (about 100 km), from IOM records. &#x27;Same month&#x27; adds up the dead and missing recorded in this calendar month in all earlier years; &#x27;Last 12 months&#x27; shows the recent picture; &#x27;Change&#x27; compares the last 12 months with the average year before that. Hover or tap a cell for the numbers and the nearest main landing port.</p>
       <div class="chips" id="pt-mode" role="group">
-        <button class="chip" type="button" data-pt="same_month" aria-pressed="true" data-i18n="pt_same"></button>
-        <button class="chip" type="button" data-pt="last12" aria-pressed="false" data-i18n="pt_last12"></button>
-        <button class="chip" type="button" data-pt="trend" aria-pressed="false" data-i18n="pt_trend"></button>
+        <button class="chip" type="button" data-pt="same_month" aria-pressed="true" data-i18n="pt_same">Same month, earlier years</button>
+        <button class="chip" type="button" data-pt="last12" aria-pressed="false" data-i18n="pt_last12">Last 12 months</button>
+        <button class="chip" type="button" data-pt="trend" aria-pressed="false" data-i18n="pt_trend">Change</button>
       </div>
       <div id="rk-map" class="mapfig"></div>
       <div class="legend" id="rk-leg"></div>
       <p class="m" id="rk-issued"></p>
-      <p class="note" data-i18n="pt_warn"></p>
+      <p class="note" data-i18n="pt_warn">This shows where deaths were recorded, not where boats are or will be. A cell with no colour is not safe: many deaths are never recorded, and routes move. Read it with the sea outlook and the events below.</p>
     </section>
     <section class="sec card" id="ch-change">
-      <h2 data-i18n="ch_h"></h2>
-      <p data-i18n="ch_p"></p>
+      <h2 data-i18n="ch_h">Where deaths are rising or falling</h2>
+      <p data-i18n="ch_p">Sea areas of about 100 km where the dead and missing recorded in the last 12 months differ most from the yearly average of the three years before. Only areas with at least 5 in either period are listed. A change can mean more crossings, more danger, or more or less reporting. A single large wreck can dominate an area&#x27;s figure for years.</p>
       <div class="tblwrap"><table class="tbl" id="ch-table"></table></div>
     </section>
     <section class="sec card" id="ch-arrivals">
-      <h2 data-i18n="ar_h"></h2>
-      <p data-i18n="ar_p"></p>
+      <h2 data-i18n="ar_h">Sea arrivals</h2>
+      <p data-i18n="ar_p">How many people reached Italy, Greece, Cyprus and Spain by sea each month (three-month average). It shows how many are crossing on each route; people intercepted and returned are not included.</p>
       <div id="ar-chart" class="chart"></div>
       <p class="m" id="ar-src"></p>
     </section>
-    <h2 class="grp" id="pl-context" data-i18n="pl_context"></h2>
+    <h2 class="grp" id="pl-context" data-i18n="pl_context">Context</h2>
     <section class="sec card" id="ch-events">
-      <h2 data-i18n="ev_h"></h2>
-      <p data-i18n="ev_p"></p>
+      <h2 data-i18n="ev_h">Deaths per month and dated policy and enforcement events</h2>
+      <p data-i18n="ev_p">Recorded dead and missing per month on each route (three-month average), with numbered policy and enforcement events and their sources. The timing is shown for your own interpretation: a change after an event does not mean the event caused it.</p>
       <div id="ev-chart" class="chart"></div>
       <div class="legend" data-legend></div>
       <ol class="evlist" id="ev-list"></ol>
     </section>
     <section class="sec card" id="ch-conflict">
-      <h2 data-i18n="cf_h"></h2>
-      <p data-i18n="cf_p"></p>
+      <h2 data-i18n="cf_h">Violence in departure and origin countries</h2>
+      <p data-i18n="cf_p">Deaths in organised violence (war, fighting between armed groups, and attacks on civilians) in the countries that have a card in the atlas, over the latest 12 months and the 12 months before. Conflict is one of many reasons people leave; this is context, not a cause of any incident.</p>
       <div class="tblwrap"><table class="tbl" id="cf-table"></table></div>
       <p class="m" id="cf-src"></p>
     </section>
     <section class="sec card" id="ch-riskports">
-      <h2 data-i18n="rp_h"></h2>
-      <p data-i18n="rp_p"></p>
+      <h2 data-i18n="rp_h">How far the areas with recent deaths are from the main landing ports</h2>
+      <p data-i18n="rp_p">For cells with deaths recorded in the last 12 months, the nearest main landing port and the straight-line distance from the cell centre. A planning aid only: rescue assets, rescue centres and designated ports of safety are decided case by case.</p>
       <div class="tblwrap"><table class="tbl" id="rp-table"></table></div>
     </section>
     <section class="sec card" id="ch-responders" data-view='{"mode":"hotspots"}'>
-      <span class="tag" data-i18n="ch14_tag"></span><h2 data-i18n="ch14_h"></h2>
-      <p data-i18n="ch14_p"></p>
-      <ul><li data-i18n="cap1"></li><li data-i18n="cap2"></li><li data-i18n="cap3"></li><li data-i18n="cap4"></li></ul>
-      <h3 data-i18n="who_h"></h3>
-      <p data-i18n="who_p"></p>
-      <p class="note" data-i18n="pilot_note"></p>
-      <p class="actions"><a class="btn" href="demo/" data-i18n="demo_link"></a> <a class="btn primary" href="about.html#contact" data-i18n="apply_link"></a></p>
+      <span class="tag" data-i18n="ch14_tag">For responders: the console</span><h2 data-i18n="ch14_h">Tools for rescue coordinators and search-and-rescue teams</h2>
+      <p data-i18n="ch14_p">A protected console gives vetted responders planning and operational tools. Live boat positions are never shown on this public site, because they could be used to intercept or harm people.</p>
+      <ul><li data-i18n="cap1">Sea-state outlook: 4-day wave, wind, gust and cold forecast for each corridor, with hazard levels for small, overloaded boats.</li><li data-i18n="cap2">Drift forecast: from a last known position, where a drifting boat may be after 6 to 48 hours, with an uncertainty cloud, from forecast currents and wind.</li><li data-i18n="cap3">Hotspot maps and history: statistical hotspots, deaths by corridor and month, past incidents near a position.</li><li data-i18n="cap4">Case log: record alerts and actions in a shared timeline. Closed cases feed delayed, anonymised accountability statistics.</li></ul>
+      <h3 data-i18n="who_h">Who can get access</h3>
+      <p data-i18n="who_p">Staff of maritime rescue coordination centres, coast guards, search-and-rescue NGOs, UN agencies, and vetted researchers. Each request is checked with the organisation and a referee, and needs a signed data-use agreement. Access is reviewed every six months.</p>
+      <p class="note" data-i18n="pilot_note">The console is being tested with partner organisations and is not yet open for applications.</p>
+      <p class="actions"><a class="btn" href="demo/" data-i18n="demo_link">See the console&#x27;s tools with historical demo data</a> <a class="btn primary" href="about.html#contact" data-i18n="apply_link">Interested organisations: contact us</a></p>
     </section>
   </div>
 </section>
-<footer class="foot"><span data-i18n="title"></span> · <span data-i18n="subtitle"></span> ·
-  <a href="about.html" data-i18n="nav_about"></a> · <a href="methods.html" data-i18n="nav_methods"></a> · <a href="privacy.html" data-i18n="nav_privacy"></a> · <a href="demo/" data-i18n="demo_link"></a></footer>
+<footer class="foot"><span data-i18n="title">HOPE Atlas</span> · <span data-i18n="subtitle">Humanitarian Open Platform for Evidence on Mediterranean crossings</span> ·
+  <a href="about.html" data-i18n="nav_about">About</a> · <a href="methods.html" data-i18n="nav_methods">Methods</a> · <a href="privacy.html" data-i18n="nav_privacy">Privacy</a> · <a href="questions.html" data-i18n="nav_questions">Questions and answers</a> · <a href="demo/" data-i18n="demo_link">See the console&#x27;s tools with historical demo data</a></footer>
 <script src="vendor/d3.min.js"></script>
 <script src="site.js"></script>
 <script src="common.js"></script>

@@ -627,5 +627,6 @@
  "fd_filters": "(dans les filtres ci-dessus)",
  "fd_more": "Afficher plus",
  "evd_full": "Dossier complet",
- "evd_loc": "Carte de situation : {p}"
+ "evd_loc": "Carte de situation : {p}",
+ "nav_questions": "Questions et réponses"
 }

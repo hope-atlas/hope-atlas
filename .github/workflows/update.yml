@@ -31,8 +31,6 @@ jobs:
         run: python pipeline/check_imagery.py web/public/data
       - name: Check the alert-timeline register
         run: python pipeline/check_timelines.py web/public/data
-      - name: Sitemap for search engines
-        run: python pipeline/sitemap.py
       - name: Ships near incidents (weekly, Global Fishing Watch; counts only on the public site)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         continue-on-error: true   # an outage at Global Fishing Watch must not stop the rest of the update
@@ -71,11 +69,13 @@ jobs:
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         run: python pipeline/sat_crops.py --top 30 --max 40
+      - name: Pages for search engines (language pages, one page per incident, questions, sitemap)
+        run: python pipeline/build_pages.py
       - name: Commit
         run: |
           git config user.name "hope-atlas-bot"
           git config user.email "hope-atlas-bot@users.noreply.github.com"
-          git add web/public/data
+          git add web/public/data web/public/i web/public/*.html web/public/sitemap.xml
           git diff --cached --quiet || git commit -m "Data update $(date -u +%F)"
           git pull --rebase --autostash
           git push

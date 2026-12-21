@@ -627,5 +627,6 @@
  "fd_filters": "(entro i filtri sopra)",
  "fd_more": "Mostra altri",
  "evd_full": "Scheda completa",
- "evd_loc": "Mappa di localizzazione: {p}"
+ "evd_loc": "Mappa di localizzazione: {p}",
+ "nav_questions": "Domande e risposte"
 }
