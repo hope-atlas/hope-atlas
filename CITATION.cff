@@ -5,5 +5,7 @@ type: dataset
 authors:
   - name: "HOPE Atlas"
 license: CC-BY-4.0
-repository-code: "https://github.com/[account]/hope-atlas"
+repository-code: "https://github.com/hope-atlas/hope-atlas"
+url: "https://hopeatlas.info/"
+doi: 10.5281/zenodo.25502696
 keywords: [migration, Mediterranean, search and rescue, missing migrants, open data]

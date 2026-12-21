@@ -4,7 +4,7 @@
 
 An open, non-commercial atlas of recorded migrant deaths in the Mediterranean since 2014: routes and corridors, hotspots, seasons, data quality and unrecorded deaths, the law of rescue at sea, and emergency contacts. In English, Italian, French, Spanish and Arabic.
 
-Live at **https://hopeatlas.info**.
+Live at **https://hopeatlas.info**. [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25502696.svg)](https://doi.org/10.5281/zenodo.25502696)
 
 The site is static: it is served by Cloudflare (Workers static assets, settings in `wrangler.jsonc`, which publishes only `web/public/`) and runs on any static host with no server, no cookies and no third-party services.
 
@@ -37,4 +37,4 @@ Nothing on this site can locate a boat at sea today. No photos or videos of vict
 
 ## Licences and citation
 
-Code: MIT (`LICENSE`). Derived data and texts: CC BY 4.0 (`LICENSE-DATA.md`). Underlying records: IOM Missing Migrants Project. Citation: `CITATION.cff`; a DOI will be issued through Zenodo.
+Code: MIT (`LICENSE`). Derived data and texts: CC BY 4.0 (`LICENSE-DATA.md`). Underlying records: IOM Missing Migrants Project. Citation: `CITATION.cff`. DOI (all versions): [10.5281/zenodo.25502696](https://doi.org/10.5281/zenodo.25502696). Each GitHub release is archived on Zenodo with its own DOI by `.github/workflows/zenodo.yml`.
