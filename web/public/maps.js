@@ -213,6 +213,7 @@
     const rows = d3.rollups(R.cells.filter((c) => c.last12 > 0), (v) => ({ n: v.length, v: d3.sum(v, (c) => c.last12), far: d3.max(v, (c) => c.port_km), near: d3.min(v, (c) => c.port_km) }), (c) => c.port).sort((a, b) => b[1].v - a[1].v);
     const hr = t.createTHead().insertRow(); [H.t('rp_port'), H.t('rp_cells'), H.t('pt_last12'), H.t('rp_range')].forEach((s) => { const c = document.createElement('th'); c.textContent = s; hr.append(c); });
     const tb = t.createTBody(); rows.forEach(([p, o]) => { const tr = tb.insertRow(); [p, String(o.n), H.nf(o.v), `${H.nf(o.near)}–${H.nf(o.far)} km`].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i) c.className = 'n'; }); });
+    H.limitRows(t, 6);
   }
 
   // ---------------------------------------------------------------- planning: change by area, arrivals, conflict
@@ -258,6 +259,7 @@
     const rows = Object.entries(C.conflict).map(([k, v]) => ({ k, a: d3.sum(v.months.filter((m) => last.has(m[0])), (m) => m[1]), b: d3.sum(v.months.filter((m) => prev.has(m[0])), (m) => m[1]) })).sort((p, q) => q.a - p.a);
     const tb = th(t, [H.t('cf_country'), H.t('cf_last', { a: ym(11), b: ym(0) }), H.t('cf_prev'), H.t('ch_diff')]);
     rows.forEach((r) => { const tr = tb.insertRow(); [H.placeName ? H.placeName(r.k) : r.k, H.nf(r.a), H.nf(r.b), r.a === r.b ? '=' : (r.a > r.b ? '+' : '−') + H.nf(Math.abs(r.a - r.b))].forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i) c.className = 'n'; }); });
+    H.limitRows(t, 8);
     const src = $('#cf-src'); src.replaceChildren(H.t('cf_src', { f: C.conflict_meta.final_to, p: C.conflict_meta.prelim_to || '–' }) + ' ');
     const a = document.createElement('a'); a.href = C.conflict_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'UCDP'; src.append(a);
   }

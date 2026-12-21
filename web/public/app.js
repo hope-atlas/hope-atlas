@@ -41,7 +41,7 @@
     $('#yfrom').value = S.from.slice(0, 4); $('#yto').value = S.to.slice(0, 4);
   }
   function refilter() { S.zoom = null; S.focus = null; redrawExplorer(); }
-  function redrawExplorer() { syncControls(); drawActive(); if (!$('#tab-overview').hidden) { drawSelection(); drawMap(); drawTimeline(); drawLinked(); } if (window.HW && !$('#tab-where').hidden) HW.render(); }
+  function redrawExplorer() { syncControls(); drawActive(); if (!$('#tab-overview').hidden) { drawSelection(); drawMap(); drawTimeline(); drawLinked(); } if (window.HW && !$('#tab-where').hidden) HW.render(); if (!$('#tab-why').hidden) [chartSize, chartInvisible, chartOrigin].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } }); }
   function applyView(v) {
     const last = d3.max(D.inc, (d) => d.date);
     Object.assign(S, { from: '2014-01-01', to: last, routes: new Set(H.ROUTES), min: 1, max: 1e9, month: null, q: 'all', mode: 'dots', routesLayer: false, focus: null, corridor: null }, v || {});
@@ -187,7 +187,7 @@
     const lastY = +d3.max(D.inc, (d) => d.year);
     const months = d3.utcMonth.range(new Date(Date.UTC(2014, 0, 1)), new Date(Date.UTC(lastY + 1, 0, 1)));
     const fmt = d3.utcFormat('%Y-%m'), data = months.map((m) => ({ m, key: fmt(m), v: bym.get(fmt(m)) || 0 }));
-    const W = Math.max(280, el.clientWidth), Ht = 84, mg = { t: 4, r: 18, b: 18, l: 18 };
+    const W = Math.max(280, el.clientWidth), Ht = 110, mg = { t: 6, r: 18, b: 20, l: 18 };
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', Ht).attr('viewBox', `0 0 ${W} ${Ht}`).style('display', 'block').attr('role', 'img').attr('aria-label', H.t('tl_aria'));
     const x = d3.scaleUtc().domain([months[0], new Date(Date.UTC(lastY + 1, 0, 1))]).range([mg.l, W - mg.r]);
     const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.v) || 1]).range([Ht - mg.b, mg.t]);
@@ -328,9 +328,13 @@
       .attr('text-anchor', (d) => (inside(d) ? 'end' : 'start')).style('fill', (d) => (inside(d) ? '#fff' : 'var(--fg)')).text((d) => fmt(d));
     H.dataTable(el, aria, ['', ''], rows.map((d) => [String(label(d)), fmt(d)]));
   }
+  // a line under a Why heading, shown only when the filter bar narrows the data
+  const selLine = (id, key, vars) => { const el = $('#' + id); if (!el) return; const on = !isAll(); el.hidden = !on; el.textContent = on ? H.t('sel_prefix') + ' ' + H.t(key, vars) : ''; };
+  const isAll = () => S.routes.size === H.ROUTES.length && fullTime() && !S.corridor && !S.month && S.min <= 1 && S.q === 'all';
   function chartSize() {
-    const V = d3.sum(D.inc, (d) => d.total), N = D.inc.length;
-    const bands = [['1', 1, 1], ['2–5', 2, 5], ['6–20', 6, 20], ['21–99', 21, 99], ['100+', 100, 1e9]].map(([b, lo, hi]) => { const s = D.inc.filter((d) => d.total >= lo && d.total <= hi); return { b, i: s.length / N, v: d3.sum(s, (d) => d.total) / V }; });
+    const inc = filtered(), V = d3.sum(inc, (d) => d.total) || 1, N = inc.length || 1;
+    const big = inc.filter((d) => d.total >= 100); selLine('why-mass', 'ws_mass', { n: H.nf(big.length), p: H.pct(d3.sum(big, (d) => d.total) / V) });
+    const bands = [['1', 1, 1], ['2–5', 2, 5], ['6–20', 6, 20], ['21–99', 21, 99], ['100+', 100, 1e9]].map(([b, lo, hi]) => { const s = inc.filter((d) => d.total >= lo && d.total <= hi); return { b, i: s.length / N, v: d3.sum(s, (d) => d.total) / V }; });
     const el = $('#chart-size'), Hh = 250, { svg, W } = frame(el, Hh), m = { t: 28, r: 16, b: 10, l: 110 };
     svg.attr('role', 'img').attr('aria-label', H.t('ch7_h'));
     const y = d3.scaleBand().domain(bands.map((d) => d.b)).range([m.t, Hh - m.b]).padding(0.25), x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
@@ -367,10 +371,11 @@
     H.dataTable(el, H.t('wx_wave_lbl'), ['m', H.t('wx_incident'), H.t('wx_ordinary')], lab.map((l, i) => [l, H.pct(W_.wave_bins.inc[i]), H.pct(W_.wave_bins.ctrl[i])]));
   }
   function chartInvisible() {
-    const rows = H.ROUTES.map((r) => { const s = D.inc.filter((d) => d.route === r), dd = d3.sum(s, (d) => d.dead || 0), mm = d3.sum(s, (d) => d.missing || 0); return { r, share: mm / (dd + mm) }; });
+    const inc = filtered(), all = d3.sum(inc, (d) => (d.dead || 0) + (d.missing || 0)) || 1; selLine('why-inv', 'ws_inv', { p: H.pct(d3.sum(inc, (d) => d.missing || 0) / all) });
+    const rows = H.ROUTES.filter((r) => inc.some((d) => d.route === r)).map((r) => { const s = inc.filter((d) => d.route === r), dd = d3.sum(s, (d) => d.dead || 0), mm = d3.sum(s, (d) => d.missing || 0); return { r, share: mm / (dd + mm) }; });
     const el = $('#chart-invisible'), Hh = 170, { svg, W } = frame(el, Hh), m = { t: 26, r: 16, b: 6, l: 90 };
     svg.attr('role', 'img').attr('aria-label', H.t('ch8_h'));
-    const y = d3.scaleBand().domain(H.ROUTES).range([m.t, Hh - m.b]).padding(0.3), x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((d) => d.r)).range([m.t, Hh - m.b]).padding(0.3), x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
     svg.append('text').attr('x', m.l).attr('y', 14).text('■ ' + H.t('recovered')).style('fill', 'var(--muted)');
     svg.append('text').attr('x', m.l + Math.min(170, W / 3)).attr('y', 14).text('■ ' + H.t('missing')).style('fill', 'var(--accent)');
     svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickFormat((r) => H.t(r))).call((g) => g.select('.domain').remove());
@@ -381,7 +386,8 @@
     H.dataTable(el, H.t('ch8_h'), ['', H.t('missing')], rows.map((d) => [H.t(d.r), H.pct(d.share)]));
   }
   function chartOrigin() {
-    const rows = d3.rollups(D.inc, (v) => v.length, (d) => (String(d.origin || 'Unknown').includes(',') ? 'Mixed' : d.origin || 'Unknown')).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
+    const inc = filtered(); selLine('why-who', 'ws_who', { p: H.pct(inc.filter((d) => !d.origin || d.origin === 'Unknown').length / (inc.length || 1)) });
+    const rows = d3.rollups(inc, (v) => v.length, (d) => (String(d.origin || 'Unknown').includes(',') ? 'Mixed' : d.origin || 'Unknown')).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
     hbars($('#chart-origin'), rows, (d) => d.k, (d) => d.n, (d) => H.nf(d.n), 'var(--accent)', H.t('ch9_note'));
   }
   function chartQuality() {
@@ -459,6 +465,7 @@
 
   // ------------------------------------------------------------ rescue and reception
   let rsArr = 'IT';
+  let rsStage = 0;
   function renderRescue() {
     const R = D.resp; if (!R || !$('#rs-out')) return;
     const refs = (ids) => H.srcRefs(R.sources, ids);
@@ -491,7 +498,8 @@
     H.dataTable($('#rs-out-leg'), H.t('rs_out_h'), ['', ...O.years], series.map(([k, vals]) => [H.t(k), ...O.years.map((yy, i) => vals[i] == null ? 'n/a' : ((k === 'rs_returned_tn' && (O.tunisia_more_than || [])[i] ? '> ' : '') + H.nf(vals[i])))]));
     // actors along the journey
     const box = $('#rs-actors'); box.replaceChildren();
-    R.stages.forEach((st) => { const col = document.createElement('div'); col.className = 'rs-col';
+    const sc = $('#rs-stage'); if (sc) { sc.replaceChildren(...R.stages.map((st, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = st.name; b.setAttribute('aria-pressed', String(i === rsStage)); b.addEventListener('click', () => { rsStage = i; renderRescue(); }); return b; })); }
+    R.stages.filter((st, i) => !sc || i === rsStage).forEach((st) => { const col = document.createElement('div'); col.className = 'rs-col';
       const h = document.createElement('h3'); h.textContent = st.name; col.append(h);
       st.actors.forEach((a) => { const d = document.createElement('div'); d.className = 'rs-actor'; const b = document.createElement('b'); b.textContent = a.name;
         const p = document.createElement('p'); p.append(a.what, refs(a.src)); d.append(b, p); col.append(d); });
@@ -505,6 +513,29 @@
     const rec = R.recognition, rows = rec.rows.map(([n, v]) => ({ n, v }));
     hbars($('#rs-rec'), rows, (d) => d.n, (d) => d.v, (d) => d.v + '%', 'var(--accent)', H.t('rs_rec_h'));
     const rn = $('#rs-rec-note'); rn.replaceChildren(H.t('rs_rec_note', { eu: rec.eu_rate, y: rec.year }) + ' ' + rec.note, refs([...rec.src, ...rec.note_src, 'euaa_rr']));
+  }
+
+  // ------------------------------------------------------------ evidence: wrecks seen from space or rebuilt by independent investigations
+  function evidence() {
+    const g = $('#evd-grid'); if (!g || !D.inc) return; g.replaceChildren();
+    const sat = d3.group((D.satc && D.satc.entries) || [], (e) => e.incident_id), inv = new Map();
+    ((D.inv && D.inv.items) || []).forEach((it) => it.incidents.forEach((id) => inv.set(id, [...(inv.get(id) || []), it])));
+    const ids = new Set([...sat.keys(), ...inv.keys()]), byId = new Map(D.inc.map((r) => [r.id, r]));
+    const rows = [...ids].map((id) => byId.get(id)).filter(Boolean).sort((p, q) => (inv.has(q.id) - inv.has(p.id)) || q.total - p.total);
+    rows.forEach((r) => {
+      const a = document.createElement('a'); a.className = 'evcard'; a.href = 'incident.html?id=' + encodeURIComponent(r.id);
+      const s = (sat.get(r.id) || []).slice().sort((p, q) => (p.kind === 's2' ? -1 : 1));
+      const th = document.createElement('div'); th.className = 'evthumb';
+      if (s.length) { const im = document.createElement('img'); im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.alt = ''; im.src = s[0].url.replace(/max_size=\d+/, 'max_size=320'); im.addEventListener('error', () => im.remove()); th.append(im); }
+      else th.classList.add('none');
+      const b = document.createElement('div'); b.className = 'evbody';
+      const t = document.createElement('b'); t.textContent = H.date(r.date) + ' · ' + H.nf(r.total) + ' ' + H.t('dead_missing');
+      const p = document.createElement('span'); p.className = 'evplace'; p.textContent = r.location || H.tc(r.corridor);
+      const tags = document.createElement('span'); tags.className = 'evtags';
+      s.forEach((e) => { const k = document.createElement('i'); k.textContent = H.t(e.kind === 's1' ? 'evd_s1' : 'evd_s2') + ': ' + (e.visible || []).map((v) => (v === 'coast' ? H.t('sv_coast') : (v.split(':')[1] === '1' ? H.t('evd_pt') : H.t('evd_pts', { n: v.split(':')[1] })))).join(', '); tags.append(k); });
+      (inv.get(r.id) || []).forEach((it) => { const k = document.createElement('i'); k.className = 'inv'; k.textContent = H.t('evd_inv', { by: it.short || it.by }); tags.append(k); });
+      b.append(t, p, tags); a.append(th, b); g.append(a);
+    });
   }
 
   // ------------------------------------------------------------ people and places: country cards
@@ -576,7 +607,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartRisk, chartSize, chartInvisible, chartOrigin, chartQuality, chartCalendar, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer, () => window.HW && HW.render(), () => window.HM && HM.render(D, (document.querySelector('#tabs [aria-selected=true]') || {}).dataset?.tab)].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [evidence, renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartSize, chartInvisible, chartOrigin, chartQuality, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer, () => window.HW && HW.render(), () => window.HM && HM.render(D, (document.querySelector('#tabs [aria-selected=true]') || {}).dataset?.tab)].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -617,6 +648,7 @@
     H.loadJSON('data/source_status.json').then((x) => { D.srcSt = x; H.markDown(document.body, x); }).catch(() => {});
     H.loadJSON('data/response.json').then((x) => { D.resp = x; renderRescue(); }).catch(() => {});
     H.loadJSON('data/patterns.json').then((x) => { D.pat = x; window.HM && HM.render(D, 'planning'); window.HW && HW.render(); }).catch(() => {});
+    Promise.all([H.loadJSON('data/satcrops.json').catch(() => null), H.loadJSON('data/investigations.json').catch(() => null)]).then(([s, i]) => { D.satc = s; D.inv = i; evidence(); });
     H.loadJSON('data/context.json').then((x) => { D.ctx = x; window.HM && HM.render(D, 'planning'); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
     window.HA = { S, D, filtered, refilter, qmax };

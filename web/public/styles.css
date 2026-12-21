@@ -232,3 +232,23 @@ ul.plan-nav{list-style:none;padding:0;display:flex;gap:14px;flex-wrap:wrap}
 #w-map .minigrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){#w-map .minigrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cbar .cf{opacity:1}
+/* pass 2: compact pieces */
+#timeline{min-height:110px}
+details.fold{margin:8px 0} details.fold > summary{cursor:pointer;font-weight:600}
+.ans.sel{font-size:15px;color:var(--accent)}
+.rowsbtn{margin-top:6px}
+#rs-actors .rs-col{max-width:none}
+/* evidence gallery and investigations */
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.evcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg);color:var(--fg);text-decoration:none}
+.evcard:hover,.evcard:focus-visible{border-color:var(--accent)}
+.evthumb{height:110px;background:var(--sea);overflow:hidden}.evthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.evthumb.none{background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 6px,var(--bg) 6px,var(--bg) 12px)}
+.evbody{display:flex;flex-direction:column;gap:3px;padding:8px 10px;font-size:13.5px}
+.evplace{color:var(--muted);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.evtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.evtags i{font-style:normal;font-size:11.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1px 7px}
+.evtags i.inv{border-color:var(--accent);color:var(--accent)}
+.inv{border-inline-start:3px solid var(--accent);padding:4px 0 4px 12px;margin:10px 0}.inv-h{font-weight:600}.inv p{margin:4px 0}
+.satv-sws{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0}
+.satv-cite{font-size:12.5px;color:var(--muted);margin-top:6px}.satv-cite code{font-size:12px;white-space:normal}
+ul.others{padding-inline-start:18px} ul.others li{margin:4px 0}

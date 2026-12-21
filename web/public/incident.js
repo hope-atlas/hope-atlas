@@ -160,6 +160,8 @@
     const rec = H.dossier(D.tl, D.r, D.F, { near: D.near, img: D.img, dep: D.dep }); rec.open = true; $('#inc-record').replaceChildren(rec);
     const nb = H.nearby(D.near); nb.open = true; $('#inc-near').replaceChildren(D.near ? nb : el('p', 'm', H.t(D.r.date >= '2017-01-01' ? 'inc_near_pending' : 'inc_near_before')));
     $('#inc-sat').replaceChildren(H.satViewer(D.sat, D.r.date), H.satLinks(D.r)); $('#inc-img').replaceChildren(H.imagery(D.img));
+    const is = $('#inc-inv-sec'); if (is) { is.hidden = !(D.inv && D.inv.length); $('#inc-inv').replaceChildren(H.investigations(D.inv)); }
+    const sh = $('#inc-sat-none'); if (sh) sh.hidden = D.sat.length > 0;
     const src = $('#inc-src'); src.replaceChildren(H.sourceLinks(D.r, D.links));
     setTimeout(() => H.markDown($('#inc'), D.srcSt), 0);
     const rep = el('p', 'm'), a = el('a', null, H.t('report_err'));
@@ -174,9 +176,9 @@
     const r = inc.rows.find((x) => x.id === id);
     if (!r) { const a = el('a', null, H.t('inc_back')); a.href = './#explore'; $('#inc').replaceChildren(el('h1', null, H.t('inc_notfound')), el('p', null, ''), a); return; }
     const opt = (u) => H.loadJSON(u).catch(() => null);
-    const [tl, near, img, law, links, deps, countries, srcSt, resp, sat] = await Promise.all([opt('data/timelines.json'), opt('data/nearby_ships.json'), opt('data/imagery.json'), opt('data/law_actors.json'), opt('data/link_status.json'), opt('data/departures.json'), opt('data/countries.json'), opt('data/source_status.json'), opt('data/response.json'), opt('data/satcrops.json')]);
+    const [tl, near, img, law, links, deps, countries, srcSt, resp, sat, inv] = await Promise.all([opt('data/timelines.json'), opt('data/nearby_ships.json'), opt('data/imagery.json'), opt('data/law_actors.json'), opt('data/link_status.json'), opt('data/departures.json'), opt('data/countries.json'), opt('data/source_status.json'), opt('data/response.json'), opt('data/satcrops.json'), opt('data/investigations.json')]);
     const R = 6371, rad = Math.PI / 180, dist = (a, b) => 2 * R * Math.asin(Math.sqrt(Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2));
-    D = { r, land, F, law, links, countries, srcSt, resp, sat: ((sat && sat.entries) || []).filter((e) => e.incident_id === id), dep: deps && deps.incidents && deps.incidents[id],
+    D = { r, land, F, law, links, countries, srcSt, resp, sat: ((sat && sat.entries) || []).filter((e) => e.incident_id === id), inv: inv && (inv.items || []).filter((x) => x.incidents.includes(id)), invAbout: inv && inv.about, dep: deps && deps.incidents && deps.incidents[id],
       tl: tl && (tl.entries || []).find((e) => e.incident_id === id),
       near: near && near.incidents && near.incidents[id],
       img: img && (img.entries || []).filter((e) => e.incident_id === id),

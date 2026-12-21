@@ -73,7 +73,7 @@
       </div>
       <div class="mapbox" id="map"></div>
       <p class="note" id="unplaced"></p>
-      <div class="tl" id="timeline"></div>
+      <div class="otl" id="timeline"></div>
       <p class="note" data-i18n="map_note"></p>
     </div>
     <aside class="xside" aria-label="Linked charts">
@@ -85,6 +85,12 @@
       <div class="mini card"><h3 data-i18n="x_quality"></h3><div id="x-quality"></div></div>
     </aside>
   </div>
+  <section class="sec card evid" id="ch-evidence">
+    <h2 data-i18n="evd_h"></h2>
+    <p class="desc" data-i18n="evd_p"></p>
+    <div class="evgrid" id="evd-grid"></div>
+    <p class="m" data-i18n="evd_note"></p>
+  </section>
   <div class="guide">
     <a class="gcard" href="#where"><b data-i18n="tab_where"></b><span data-i18n="g_where"></span></a>
     <a class="gcard" href="#why"><b data-i18n="tab_why"></b><span data-i18n="g_why"></span></a>
@@ -122,16 +128,9 @@
 </section>
 <section class="panel" id="tab-why" role="tabpanel" hidden>
   <div class="flow">
-    <section class="sec card" id="ch-risk" data-view='{"mode":"dots","from":"2019-01-01","to":"2019-12-31","routes":["Central"]}'>
-      <span class="tag" data-i18n="ch5_tag"></span><h2 data-i18n="ch5_h"></h2>
-      <p data-t="ch5_p"></p>
-      <div class="legend" data-legend></div>
-      <div class="chart card" id="chart-risk"></div>
-      <p class="note" data-i18n="ch5_note"></p>
-      <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
-    </section>
     <section class="sec card" id="ch-mass" data-view='{"mode":"dots","min":100}'>
       <span class="tag" data-i18n="ch7_tag"></span><h2 data-i18n="ch7_h"></h2>
+      <p class="ans sel" id="why-mass" hidden></p>
       <p data-t="ch7_p"></p>
       <div class="chart card" id="chart-size"></div>
       <p class="actions"><button class="btn showmap" type="button" data-i18n="show_map"></button></p>
@@ -146,11 +145,13 @@
     </section>
     <section class="sec card" id="ch-invisible" data-view='{"mode":"dots"}'>
       <span class="tag" data-i18n="ch8_tag"></span><h2 data-i18n="ch8_h"></h2>
+      <p class="ans sel" id="why-inv" hidden></p>
       <p data-i18n="ch8_p"></p>
       <div class="chart card" id="chart-invisible"></div>
     </section>
     <section class="sec card" id="ch-who" data-view='{"mode":"dots"}'>
       <span class="tag" data-i18n="ch9_tag"></span><h2 data-i18n="ch9_h"></h2>
+      <p class="ans sel" id="why-who" hidden></p>
       <p data-t="ch9_p"></p>
       <div class="chart card" id="chart-origin"></div>
       <p class="note" data-i18n="ch9_note"></p>
@@ -158,7 +159,7 @@
     <section class="sec card" id="ch-people">
       <span class="tag" data-i18n="pp_tag"></span><h2 data-i18n="pp_h"></h2>
       <p data-i18n="pp_p"></p>
-      <div class="card"><b data-i18n="pp_how_h"></b><ul id="pp-general"></ul></div>
+      <details class="card fold"><summary data-i18n="pp_how_h"></summary><ul id="pp-general"></ul></details>
       <div class="chips" id="pp-dep" role="group"></div>
       <div class="chips" id="pp-orig" role="group"></div>
       <div id="pp-card"></div>
@@ -179,6 +180,7 @@
     <section class="sec card" id="ch-actors">
       <h2 data-i18n="rs_act_h"></h2>
       <p data-i18n="rs_act_p"></p>
+      <div class="chips" id="rs-stage" role="group"></div>
       <div id="rs-actors" class="rs-grid"></div>
     </section>
     <section class="sec card" id="ch-arrival">
@@ -199,9 +201,6 @@
         <li data-md="em_sea"></li><li data-md="em_rcc"></li><li data-md="em_ap"></li><li data-md="em_report"></li>
       </ul></div>
       <p class="note" data-i18n="em_check"></p>
-      <h3 data-i18n="cal_h"></h3>
-      <p data-i18n="cal_p"></p>
-      <div class="chart card" id="chart-calendar"></div>
     </section>
     <section class="sec card" id="ch-law" data-view='{"mode":"dots"}'>
       <span class="tag" data-i18n="ch11_tag"></span><h2 data-i18n="ch11_h"></h2>
@@ -220,6 +219,19 @@
 </section>
 <section class="panel" id="tab-data" role="tabpanel" hidden>
   <div class="flow">
+    <section class="sec card" id="ch-others">
+      <h2 data-i18n="oth_h"></h2>
+      <p data-i18n="oth_p"></p>
+      <ul class="others">
+        <li><a href="https://missingmigrants.iom.int/" target="_blank" rel="noopener noreferrer">IOM Missing Migrants Project</a>: <span data-i18n="oth_iom"></span></li>
+        <li><a href="https://data.unhcr.org/en/situations/mediterranean" target="_blank" rel="noopener noreferrer">UNHCR Operational Data Portal</a>: <span data-i18n="oth_unhcr"></span></li>
+        <li><a href="https://civilmrcc.eu/" target="_blank" rel="noopener noreferrer">Civil MRCC</a>: <span data-i18n="oth_cmrcc"></span></li>
+        <li><a href="https://alarmphone.org/en/" target="_blank" rel="noopener noreferrer">Alarm Phone</a>: <span data-i18n="oth_ap"></span></li>
+        <li><a href="https://forensic-architecture.org/category/at-sea" target="_blank" rel="noopener noreferrer">Forensic Architecture / Forensis</a>: <span data-i18n="oth_fa"></span></li>
+        <li><a href="https://unitedagainstrefugeedeaths.eu/" target="_blank" rel="noopener noreferrer">UNITED List of Refugee Deaths</a>: <span data-i18n="oth_united"></span></li>
+        <li><a href="https://vu.nl/en/about-vu/more-about/human-costs-of-border-control" target="_blank" rel="noopener noreferrer">Deaths at the Borders Database (VU Amsterdam)</a>: <span data-i18n="oth_vu"></span></li>
+      </ul>
+    </section>
     <section class="sec card" id="ch-confidence" data-view='{"mode":"dots","q":"low"}'>
       <span class="tag" data-i18n="ch12_tag"></span><h2 data-i18n="ch12_h"></h2>
       <p data-i18n="ch12_p1"></p>

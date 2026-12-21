@@ -237,9 +237,15 @@
     const sw = document.createElement('label'); sw.className = 'satv-sw';
     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true; sw.append(cb, ' ' + H.t('sv_overlay'));
     const cap = document.createElement('div'); cap.className = 'm';
+    const zw = document.createElement('label'); zw.className = 'satv-sw'; const zb = document.createElement('input'); zb.type = 'checkbox'; zw.append(zb, ' ' + H.t('sv_close'));
+    const cite = document.createElement('div'); cite.className = 'satv-cite';
+    // a close-up of about 6 km around the recorded position, rendered by the same open archive at full detail
+    const closeUp = (e) => { const km = Math.min(3, e.radius_km || 3), dy = km / 111.32, dx = km / (111.32 * Math.cos((e.centre[1] * Math.PI) / 180)), b = [e.centre[0] - dx, e.centre[1] - dy, e.centre[0] + dx, e.centre[1] + dy];
+      if (!/\/bbox\/[^/]+\.png/.test(e.url)) return e;
+      return { ...e, url: e.url.replace(/\/bbox\/[^/]+\.png/, '/bbox/' + b.map((v) => v.toFixed(5)).join(',') + '.png'), bounds: b, pixel_m: Math.round((2 * km * 1000) / 900) }; };
     let cur = 0;
     const draw = () => {
-      const e = list[cur]; stage.replaceChildren();
+      const e = zb.checked ? closeUp(list[cur]) : list[cur]; stage.replaceChildren();
       tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
       const img = document.createElement('img'); img.src = e.url; img.referrerPolicy = 'no-referrer';
       const failed = () => { if (img.isConnected && (!img.complete || !img.naturalWidth)) stage.replaceChildren(H.line(document.createElement('div'), H.t('sv_failed'), 'm')); };
@@ -273,14 +279,37 @@
         H.t(e.kind === 's1' ? 'sv_cap_s1' : e.kind === 's2' ? 'sv_cap_s2' : 'sv_cap_lic', { t: H.date(e.captured_utc.slice(0, 10)) + ' ' + e.captured_utc.slice(11, 16) + ' UTC', px: H.nf(e.pixel_m) }),
         ' ', (() => { if (!incDate) return ''; const dd = Math.round((Date.parse(e.captured_utc.slice(0, 10)) - Date.parse(incDate)) / 864e5);
           return dd === 0 ? H.t('sv_same_day') : H.t(dd < 0 ? 'sv_before' : 'sv_after', { n: Math.abs(dd) }); })(),
-        ' ', H.t('sv_seen', { s: (e.visible || []).map((v) => (v === 'coast' ? H.t('sv_coast') : H.t('sv_points', { n: v.split(':')[1] }))).join('; ') }),
+        ' ', H.t('sv_seen', { s: (e.visible || []).map((v) => (v === 'coast' ? H.t('sv_coast') : v.split(':')[1] === '1' ? H.t('sv_point1') : H.t('sv_points', { n: v.split(':')[1] }))).join('; ') }),
         ' ', H.t('sv_cap_boat', { b: H.t('sv_b_' + (e.boat || 'unknown')), L }), ' ', H.t('sv_cap_unc'), ' · ');
       const a = document.createElement('a'); a.href = e.licence[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.licence[0]; const v = document.createElement('a'); v.href = e.viewer; v.target = '_blank'; v.rel = 'noopener noreferrer'; v.textContent = H.t('sv_archive');
       cap.append(a, ' · ', v, ' · ' + e.scene);
+      // a ready-made credit line for anyone who reuses the view
+      const credit = e.kind === 'lic' ? (e.licence && e.licence[0]) || '' : H.t('sv_credit', { y: e.captured_utc.slice(0, 4), s: e.scene, t: e.captured_utc.slice(0, 16).replace('T', ' ') });
+      const cb2 = document.createElement('button'); cb2.type = 'button'; cb2.className = 'chip'; cb2.textContent = H.t('sv_copy');
+      cb2.addEventListener('click', () => { try { navigator.clipboard.writeText(credit); cb2.textContent = H.t('sv_copied'); } catch (err) { /* no clipboard: the text is on screen */ } });
+      const ct = document.createElement('code'); ct.textContent = credit; cite.replaceChildren(H.t('sv_cite') + ' ', ct, ' ', cb2);
     };
     list.forEach((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = H.t(e.kind === 's1' ? 'sat_s1' : e.kind === 's2' ? 'sat_s2' : 'lic_h'); b.addEventListener('click', () => { cur = i; draw(); }); tabs.append(b); });
     cb.addEventListener('change', () => stage.querySelector('img') && stage.querySelector('img').dispatchEvent(new Event('load')));
-    box.append(tabs, sw, stage, cap); draw();
+    zb.addEventListener('change', draw);
+    const sws = document.createElement('div'); sws.className = 'satv-sws'; sws.append(sw, zw);
+    box.append(tabs, sws, stage, cap, cite); draw();
+    return box;
+  };
+
+  /* Independent investigations of one wreck: linked, with who did it, how, and a one-line finding. */
+  H.investigations = (items) => {
+    const box = document.createElement('div'); if (!items || !items.length) return box;
+    items.forEach((it) => {
+      const d = document.createElement('div'); d.className = 'inv';
+      const a = document.createElement('a'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = it.title;
+      const h = document.createElement('div'); h.className = 'inv-h'; h.append(a, ' · ' + it.by + (it.published ? ' · ' + it.published : ''));
+      const f = document.createElement('p'); f.textContent = it.finding;
+      const m = document.createElement('p'); m.className = 'm'; m.textContent = H.t('inv_methods', { m: it.methods.join(', ') });
+      d.append(h, f, m);
+      if (it.also && it.also.length) { const ul = document.createElement('ul'); ul.className = 'm'; it.also.forEach(([t, u]) => { const li = document.createElement('li'), l = document.createElement('a'); l.href = u; l.target = '_blank'; l.rel = 'noopener noreferrer'; l.textContent = t; li.append(l); ul.append(li); }); d.append(ul); }
+      box.append(d);
+    });
     return box;
   };
 
@@ -533,4 +562,13 @@
 
   H.hazardColor = (h) => H.cssVar('--hz-' + String(h).toLowerCase());
   H.HZ = ['Hazardous', 'Severe', 'Extreme'];
+
+  // show the first n rows of a long table and a button for the rest
+  H.limitRows = (table, n = 8) => {
+    if (!table) return; const rows = [...table.querySelectorAll('tbody tr')]; const old = table.parentElement.querySelector(':scope > .rowsbtn'); if (old) old.remove();
+    if (rows.length <= n + 2) return; let open = false;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip rowsbtn';
+    const set = () => { rows.forEach((r, i) => { r.hidden = !open && i >= n; }); b.textContent = open ? H.t('wc_less') : H.t('rows_all', { n: rows.length }); b.setAttribute('aria-expanded', String(open)); };
+    b.addEventListener('click', () => { open = !open; set(); }); table.after(b); set();
+  };
 })();

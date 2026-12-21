@@ -1,0 +1,121 @@
+{
+ "about": "Independent investigations of single shipwrecks that rebuilt what happened from open or leaked sources (satellite and radar images, vessel and aircraft tracking, survivors' footage and testimony). Linked, never copied. Each finding is a short paraphrase of the linked source, which may be contested by the authorities concerned. Checked 2026-12-21.",
+ "checked": "2026-12-21",
+ "items": [
+  {
+   "incidents": [
+    "2015.MMP00099",
+    "2015.MMP00108"
+   ],
+   "title": "Death by Rescue: the lethal effects of the EU's policies of non-assistance",
+   "by": "Forensic Oceanography (Charles Heller, Lorenzo Pezzani), Forensic Architecture",
+   "published": "2016-04-18",
+   "url": "https://content.forensic-architecture.org/wp-content/uploads/2023/04/2016_Report_Death-By-Rescue.pdf",
+   "methods": [
+    "vessel tracking (AIS)",
+    "survivors' testimony",
+    "shipping and rescue records"
+   ],
+   "finding": "Rebuilds the wrecks of 12 and 18 April 2015 and argues that they followed the end of a state rescue operation, which left rescue to merchant ships.",
+   "short": "Forensic Oceanography"
+  },
+  {
+   "incidents": [
+    "2015.MMP00565"
+   ],
+   "title": "Shipwreck at the Threshold of Europe, Lesvos, Aegean Sea",
+   "by": "Forensic Architecture",
+   "published": null,
+   "url": "https://forensic-architecture.org/investigation/shipwreck-at-the-threshold-of-europe",
+   "also": [
+    [
+     "Goldsmiths, University of London: summary of the study",
+     "https://www.gold.ac.uk/news/shipwreck-at-the-threshold-of-europe/"
+    ]
+   ],
+   "methods": [
+    "a survivor's own video",
+    "thermal video",
+    "press, activist and coastguard material",
+    "satellite images",
+    "weather data"
+   ],
+   "finding": "Reconstructs the journey, the wreck of 28 October 2015 off Lesvos and the rescue that followed.",
+   "short": "Forensic Architecture"
+  },
+  {
+   "incidents": [
+    "2021.MMP00284"
+   ],
+   "title": "Facts reconstruction of the 22 April 2021 shipwreck off Libya",
+   "by": "Border Forensics with Alarm Phone",
+   "published": "2021-07",
+   "url": "https://www.arci.it/app/uploads/2021/07/Esposto_ricostruzione_border_forensics.pdf",
+   "also": [
+    [
+     "Alarm Phone: The many faces of a shipwreck",
+     "https://alarmphone.org/en/2021/07/29/the-many-faces-of-a-shipwreck/"
+    ],
+    [
+     "AP investigation, via Al Jazeera, 4 May 2021",
+     "https://www.aljazeera.com/news/2021/5/4/deaths-at-sea-highlight-failings-in-europe-migration-policy"
+    ]
+   ],
+   "methods": [
+    "positions reported by phone from the boat",
+    "aircraft sightings",
+    "ship movements"
+   ],
+   "finding": "Maps the boat's reported positions, the aircraft sightings and the search that found the wreck and bodies on 22 April; the reconstruction supported a legal complaint in Italy.",
+   "short": "Border Forensics"
+  },
+  {
+   "incidents": [
+    "2023.MMP0097"
+   ],
+   "title": "The Crotone Cover Up",
+   "by": "Lighthouse Reports with Domani, Sky News, Süddeutsche Zeitung, El País and Le Monde",
+   "published": "2023-06-02",
+   "url": "https://www.lighthousereports.com/investigation/the-crotone-cover-up/",
+   "methods": [
+    "leaked Frontex mission reports",
+    "aircraft observations",
+    "satellite-phone tracking",
+    "survivors' videos showing a navigation tablet"
+   ],
+   "finding": "Reports that, according to leaked documents, Italian authorities and Frontex knew of signs of distress about six hours before the wreck at Steccato di Cutro.",
+   "short": "Lighthouse Reports"
+  },
+  {
+   "incidents": [
+    "2023.MMP0412"
+   ],
+   "title": "The Pylos Shipwreck",
+   "by": "Forensis / Forensic Architecture, with Solomon, The Guardian and ARD",
+   "published": "2023-07-06",
+   "url": "https://forensic-architecture.org/investigation/the-pylos-shipwreck",
+   "also": [
+    [
+     "Solomon: Under the unwatchful eye of the authorities' deactivated cameras",
+     "https://wearesolomon.com/en/mag/format/investigation/under-the-unwatchful-eye-of-the-authorities-deactivated-cameras-dying-in-the-darkest-depths-of-the-mediterranean/"
+    ],
+    [
+     "GIJN: How they did it",
+     "https://gijn.org/stories/investigating-pylos-shipwreck/"
+    ],
+    [
+     "Human Rights Watch, 14 December 2023",
+     "https://www.hrw.org/news/2023/12/14/greece-6-months-no-justice-pylos-shipwreck"
+    ]
+   ],
+   "methods": [
+    "vessel tracking",
+    "satellite imagery",
+    "coastguard logs",
+    "survivors' testimony with 3D models"
+   ],
+   "finding": "Reconstructs the trawler's last hours; the partners report that coastguard cameras were not switched on, that logs were inconsistent and that earlier chances to rescue were missed.",
+   "short": "Forensis"
+  }
+ ]
+}
