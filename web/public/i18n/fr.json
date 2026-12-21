@@ -614,5 +614,6 @@
  "cw_speed": "{h} heures en mer, une moyenne d'au moins {k} km/h ({n} nœuds)",
  "cw_at": "{a} km du point de départ, {b} km du lieu du naufrage",
  "cw_notyet": "pas encore partie",
- "dos_disputed": "Les sources divergent"
+ "dos_disputed": "Les sources divergent",
+ "sv_retry": "Réessayer"
 }

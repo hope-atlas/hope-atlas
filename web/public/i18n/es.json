@@ -614,5 +614,6 @@
  "cw_speed": "{h} horas en el mar, una media de al menos {k} km/h ({n} nudos)",
  "cw_at": "a {a} km del punto de salida y a {b} km del lugar del naufragio",
  "cw_notyet": "aún no había salido",
- "dos_disputed": "Las fuentes no coinciden"
+ "dos_disputed": "Las fuentes no coinciden",
+ "sv_retry": "Reintentar"
 }

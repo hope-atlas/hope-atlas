@@ -614,5 +614,6 @@
  "cw_speed": "{h} ore in mare, una media di almeno {k} km/h ({n} nodi)",
  "cw_at": "{a} km dal punto di partenza, {b} km dal luogo del naufragio",
  "cw_notyet": "non ancora partita",
- "dos_disputed": "Le fonti non concordano"
+ "dos_disputed": "Le fonti non concordano",
+ "sv_retry": "Riprova"
 }

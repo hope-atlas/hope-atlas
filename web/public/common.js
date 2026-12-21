@@ -248,10 +248,15 @@
       const e = zb.checked ? closeUp(list[cur]) : list[cur]; stage.replaceChildren();
       tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
       const img = document.createElement('img'); img.src = e.url; img.referrerPolicy = 'no-referrer';
-      const failed = () => { if (img.isConnected && (!img.complete || !img.naturalWidth)) stage.replaceChildren(H.line(document.createElement('div'), H.t('sv_failed'), 'm')); };
-      img.addEventListener('error', () => { img.isConnected && stage.replaceChildren(H.line(document.createElement('div'), H.t('sv_failed'), 'm')); });
-      // the archive renders the view on request; give up after 30 s, once the picture has been asked for
-      new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); setTimeout(failed, 30000); } }).observe(stage); img.alt = H.t(e.kind === 's1' ? 'sv_alt_s1' : 'sv_alt_s2'); img.loading = 'lazy';
+      // a message on a plain background, with a button to ask the archive again
+      const showFail = () => { const d = document.createElement('div'); d.className = 'satv-fail'; d.append(H.t('sv_failed') + ' ');
+        const r = document.createElement('button'); r.type = 'button'; r.className = 'chip'; r.textContent = H.t('sv_retry'); r.addEventListener('click', draw); d.append(r); stage.classList.add('failed'); stage.replaceChildren(d); };
+      const failed = () => { if (img.isConnected && (!img.complete || !img.naturalWidth)) showFail(); };
+      img.addEventListener('error', () => { if (img.isConnected) showFail(); });
+      img.addEventListener('load', () => stage.classList.remove('failed'));
+      stage.classList.remove('failed');
+      // the archive renders the view on request, and a close-up can take a while; give up after 60 s, once the picture has been asked for
+      new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { o.disconnect(); setTimeout(failed, 60000); } }).observe(stage); img.alt = H.t(e.kind === 's1' ? 'sv_alt_s1' : 'sv_alt_s2'); img.loading = 'lazy';
       const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'satv-over'); svg.setAttribute('aria-hidden', 'true');
       stage.append(img, svg);
       const place = () => {

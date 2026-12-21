@@ -614,5 +614,6 @@
  "cw_speed": "{h} hours at sea, an average of at least {k} km/h ({n} knots)",
  "cw_at": "{a} km from the departure point, {b} km from the wreck site",
  "cw_notyet": "not yet departed",
- "dos_disputed": "Sources disagree"
+ "dos_disputed": "Sources disagree",
+ "sv_retry": "Try again"
 }
