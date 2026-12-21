@@ -33,6 +33,7 @@ jobs:
         run: python pipeline/check_timelines.py web/public/data
       - name: Ships near incidents (weekly, Global Fishing Watch; counts only on the public site)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true   # an outage at Global Fishing Watch must not stop the rest of the update
         env:
           GFW_API_ACCESS_TOKEN: ${{ secrets.GFW_API_TOKEN }}
         run: |
@@ -41,11 +42,14 @@ jobs:
         run: python pipeline/departures.py web/public/data
       - name: Check the atlas's own cited sources (weekly)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         run: python pipeline/check_sources.py web/public/data
       - name: Check incident source links (weekly)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         run: python pipeline/check_links.py web/public/data
       - name: Daily sea-state outlook (public file only; the hourly grid stays on the console server)
+        continue-on-error: true
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
@@ -59,9 +63,11 @@ jobs:
       - name: Historical patterns for this calendar month (public 1° cells; the 0.5° grid is built on the console server)
         run: python pipeline/patterns.py
       - name: Context for planning - sea arrivals (UNHCR) and deaths in organised violence (UCDP)
+        continue-on-error: true
         run: python pipeline/context.py --cache "$RUNNER_TEMP/ucdp"
       - name: Free satellite crops for new detailed and deadliest incidents (weekly)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         run: python pipeline/sat_crops.py --top 30 --max 40
       - name: Commit
         run: |

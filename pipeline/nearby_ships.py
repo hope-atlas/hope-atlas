@@ -104,8 +104,10 @@ async def main(a):
     inc = json.load(open(os.path.join(a.data, "incidents.json")))["rows"]
     pub_path = os.path.join(a.data, "nearby_ships.json")
     pub = json.load(open(pub_path)) if os.path.exists(pub_path) else {}
-    pub.setdefault("about", {"source": CREDIT, "radius_km": RADIUS_KM, "days_before": DAYS_BEFORE,
-                             "min_group": MIN_GROUP, "first_date": FIRST_DATE})
+    if not isinstance(pub.get("about"), dict):  # the placeholder file holds a sentence here
+        pub["about"] = {}
+    for k, v in {"source": CREDIT, "radius_km": RADIUS_KM, "days_before": DAYS_BEFORE, "min_group": MIN_GROUP, "first_date": FIRST_DATE}.items():
+        pub["about"].setdefault(k, v)
     done = pub.setdefault("incidents", {})
     priv = {}
     if a.private:
@@ -131,7 +133,8 @@ async def main(a):
         done[r["id"]] = p
         if a.private:
             priv[r["id"]] = {"window": p["window"], "vessels": vessels}
-    pub["about"]["updated"] = dt.date.today().isoformat()
+    if done:
+        pub["about"]["updated"] = dt.date.today().isoformat()
     json.dump(pub, open(pub_path, "w"), separators=(",", ":"))
     if a.private:
         json.dump(priv, open(os.path.join(a.private, "nearby_ships_private.json"), "w"), separators=(",", ":"))
