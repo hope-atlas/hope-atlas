@@ -1,5 +1,5 @@
 {
-"issued": "2026-12-20T21:30Z",
+"issued": "2026-12-21T17:25Z",
 "month": 12,
 "years": "2014–2025",
 "data_to": "2026-12-18",
@@ -309,8 +309,8 @@
 "route": "Western",
 "same_month": 9,
 "same_month_incidents": 8,
-"last12": 6,
-"prev_avg12": 5.3,
+"last12": 5,
+"prev_avg12": 5.7,
 "port": "Melilla",
 "port_km": 46
 },
@@ -1156,8 +1156,8 @@
 "route": "Central",
 "same_month": 1,
 "same_month_incidents": 1,
-"last12": 1,
-"prev_avg12": 0.7,
+"last12": 0,
+"prev_avg12": 1.0,
 "port": "Chania",
 "port_km": 408
 },

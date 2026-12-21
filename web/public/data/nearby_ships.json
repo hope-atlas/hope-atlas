@@ -1,1 +1,1 @@
-{"about": "Filled by pipeline/nearby_ships.py once a Global Fishing Watch token is set.", "incidents": {}}
+{"about":{"source":"Global Fishing Watch, www.globalfishingwatch.org","radius_km":30,"days_before":2,"min_group":3,"first_date":"2017-01-01"},"incidents":{}}
