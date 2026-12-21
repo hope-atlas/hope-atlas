@@ -5,6 +5,12 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HOPE Atlas</title>
+<meta property="og:image" content="https://hopeatlas.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of recorded migrant deaths in the Mediterranean since 2014, by route">
+<meta property="og:site_name" content="HOPE Atlas">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive atlas of recorded migrant deaths in the Mediterranean since 2014, with tabs, a filterable map with linked charts, hotspots, corridors, seasons, data quality and the law of rescue at sea. Calm, sober design in five languages, similar to a data dashboard. Includes a demo of a responder console.">
 <meta name="description" content="Humanitarian Open Platform for Evidence on Mediterranean crossings: an open atlas of recorded migrant deaths, 2014 to today.">
 <meta property="og:type" content="website">
@@ -77,6 +83,16 @@
       <p class="note" id="unplaced"></p>
       <div class="otl" id="timeline"></div>
       <p class="note" data-i18n="map_note"></p>
+    <section class="sec card" id="ch-find">
+      <h2 data-i18n="fd_h"></h2>
+      <div class="fdbar">
+        <input type="search" id="fd-q" autocomplete="off" data-i18n-label="fd_h">
+        <select id="fd-sort" data-i18n-label="fd_sort"><option value="toll" data-i18n="fd_s_toll"></option><option value="new" data-i18n="fd_s_new"></option><option value="old" data-i18n="fd_s_old"></option></select>
+      </div>
+      <p class="m" id="fd-n" aria-live="polite"></p>
+      <ol class="fdlist" id="fd-list"></ol>
+      <button type="button" class="chip" id="fd-more" hidden data-i18n="fd_more"></button>
+    </section>
     </div>
     <aside class="xside" aria-label="Linked charts">
       <p class="hint" data-i18n="explore_hint"></p>
@@ -87,16 +103,6 @@
       <div class="mini card"><h3 data-i18n="x_quality"></h3><div id="x-quality"></div></div>
     </aside>
   </div>
-  <section class="sec card" id="ch-find">
-    <h2 data-i18n="fd_h"></h2>
-    <div class="fdbar">
-      <input type="search" id="fd-q" autocomplete="off" data-i18n-label="fd_h">
-      <select id="fd-sort" data-i18n-label="fd_sort"><option value="toll" data-i18n="fd_s_toll"></option><option value="new" data-i18n="fd_s_new"></option><option value="old" data-i18n="fd_s_old"></option></select>
-    </div>
-    <p class="m" id="fd-n" aria-live="polite"></p>
-    <ol class="fdlist" id="fd-list"></ol>
-    <button type="button" class="chip" id="fd-more" hidden data-i18n="fd_more"></button>
-  </section>
   <section class="sec card evid" id="ch-evidence">
     <h2 data-i18n="evd_h"></h2>
     <p class="desc" data-i18n="evd_p"></p>

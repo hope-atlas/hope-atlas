@@ -518,15 +518,15 @@
   // ------------------------------------------------------------ evidence: wrecks seen from space or rebuilt by independent investigations
   // ------------------------------------------------------------ find an incident (search and list, within the filters)
   const fold = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  let fdShown = 15, fdKey = '';
+  let fdShown = 12, fdKey = '';
   function renderFind() {
     const ul = $('#fd-list'); if (!ul || !D.inc) return;
     const inp = $('#fd-q'); inp.placeholder = H.t('fd_ph');
     if (!inp.dataset.on) {
       inp.dataset.on = '1';
-      let tm; inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { fdShown = 15; renderFind(); }, 150); });
-      $('#fd-sort').addEventListener('change', () => { fdShown = 15; renderFind(); });
-      $('#fd-more').addEventListener('click', () => { fdShown += 30; renderFind(); });
+      let tm; inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { fdShown = 12; renderFind(); }, 150); });
+      $('#fd-sort').addEventListener('change', () => { fdShown = 12; renderFind(); });
+      $('#fd-more').addEventListener('click', () => { fdShown += 24; renderFind(); });
     }
     const toks = fold(inp.value).split(/\s+/).filter(Boolean), sort = $('#fd-sort').value;
     const hay = (r) => r._h || (r._h = fold([r.location, r.country, r.corridor, H.tc(r.corridor), r.route, H.t(r.route), r.id, r.date, H.date(r.date), r.cause, r.origin, r.source].join(' ')));
