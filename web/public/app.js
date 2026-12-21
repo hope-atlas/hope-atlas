@@ -41,7 +41,7 @@
     $('#yfrom').value = S.from.slice(0, 4); $('#yto').value = S.to.slice(0, 4);
   }
   function refilter() { S.zoom = null; S.focus = null; redrawExplorer(); }
-  function redrawExplorer() { syncControls(); drawActive(); if (!$('#tab-overview').hidden) { drawSelection(); drawMap(); drawTimeline(); drawLinked(); } if (window.HW && !$('#tab-where').hidden) HW.render(); if (!$('#tab-why').hidden) [chartSize, chartInvisible, chartOrigin].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } }); }
+  function redrawExplorer() { syncControls(); drawActive(); if (!$('#tab-overview').hidden) { drawSelection(); drawMap(); drawTimeline(); drawLinked(); renderFind(); } if (window.HW && !$('#tab-where').hidden) HW.render(); if (!$('#tab-why').hidden) [chartSize, chartInvisible, chartOrigin].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } }); }
   function applyView(v) {
     const last = d3.max(D.inc, (d) => d.date);
     Object.assign(S, { from: '2014-01-01', to: last, routes: new Set(H.ROUTES), min: 1, max: 1e9, month: null, q: 'all', mode: 'dots', routesLayer: false, focus: null, corridor: null }, v || {});
@@ -516,23 +516,60 @@
   }
 
   // ------------------------------------------------------------ evidence: wrecks seen from space or rebuilt by independent investigations
+  // ------------------------------------------------------------ find an incident (search and list, within the filters)
+  const fold = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let fdShown = 15, fdKey = '';
+  function renderFind() {
+    const ul = $('#fd-list'); if (!ul || !D.inc) return;
+    const inp = $('#fd-q'); inp.placeholder = H.t('fd_ph');
+    if (!inp.dataset.on) {
+      inp.dataset.on = '1';
+      let tm; inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { fdShown = 15; renderFind(); }, 150); });
+      $('#fd-sort').addEventListener('change', () => { fdShown = 15; renderFind(); });
+      $('#fd-more').addEventListener('click', () => { fdShown += 30; renderFind(); });
+    }
+    const toks = fold(inp.value).split(/\s+/).filter(Boolean), sort = $('#fd-sort').value;
+    const hay = (r) => r._h || (r._h = fold([r.location, r.country, r.corridor, H.tc(r.corridor), r.route, H.t(r.route), r.id, r.date, H.date(r.date), r.cause, r.origin, r.source].join(' ')));
+    let rows = filtered().filter((r) => toks.every((t) => hay(r).includes(t)));
+    rows = rows.slice().sort(sort === 'new' ? (a, b) => (a.date < b.date ? 1 : -1) : sort === 'old' ? (a, b) => (a.date > b.date ? 1 : -1) : (a, b) => b.total - a.total || (a.date < b.date ? 1 : -1));
+    $('#fd-n').textContent = (rows.length ? H.t('fd_n', { n: H.nf(rows.length) }) : H.t('fd_none')) + (isAll() ? '' : ' ' + H.t('fd_filters'));
+    ul.replaceChildren();
+    rows.slice(0, fdShown).forEach((r) => {
+      const li = document.createElement('li'), a = document.createElement('a'); a.href = 'incident.html?id=' + encodeURIComponent(r.id);
+      const t = document.createElement('b'); t.textContent = H.date(r.date) + ' · ' + H.nf(r.total) + ' ' + H.t('dead_missing');
+      const pl = document.createElement('span'); pl.textContent = r.location || H.tc(r.corridor);
+      const m = document.createElement('span'); m.className = 'm'; m.textContent = H.t(r.route) + ' ' + H.t('route_suffix') + ' · ' + H.tc(r.corridor) + ' · IOM ' + r.id;
+      a.append(t, pl, m); li.append(a); ul.append(li);
+    });
+    $('#fd-more').hidden = rows.length <= fdShown;
+  }
+
+  // ------------------------------------------------------------ wrecks reconstructed in detail (investigations and full records)
+  function locator(r) {
+    const W = 230, Hh = 110, svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${Hh}`).attr('role', 'img').attr('aria-label', H.t('evd_loc', { p: r.location || H.tc(r.corridor) }));
+    const d = 3.2, box = { type: 'MultiPoint', coordinates: [[r.lon - d * 2.1, r.lat - d], [r.lon + d * 2.1, r.lat + d]] };
+    const pr = d3.geoMercator().fitExtent([[0, 0], [W, Hh]], box), path = d3.geoPath(pr);
+    svg.append('rect').attr('width', W).attr('height', Hh).style('fill', 'var(--sea)');
+    if (D.land) svg.append('path').datum(D.land).attr('d', path).style('fill', 'var(--panel)').style('stroke', 'var(--axis)').style('stroke-width', 0.6);
+    const [x, y] = pr([r.lon, r.lat]);
+    svg.append('circle').attr('cx', x).attr('cy', y).attr('r', Math.max(4, Math.min(14, Math.sqrt(r.total) * 0.7))).style('fill', 'var(--accent)').style('fill-opacity', 0.35).style('stroke', 'var(--accent)').style('stroke-width', 1.5);
+    return svg.node();
+  }
   function evidence() {
     const g = $('#evd-grid'); if (!g || !D.inc) return; g.replaceChildren();
-    const sat = d3.group((D.satc && D.satc.entries) || [], (e) => e.incident_id), inv = new Map();
+    const inv = new Map(), full = new Set(Object.keys(D.tl || {}));
     ((D.inv && D.inv.items) || []).forEach((it) => it.incidents.forEach((id) => inv.set(id, [...(inv.get(id) || []), it])));
-    const ids = new Set([...sat.keys(), ...inv.keys()]), byId = new Map(D.inc.map((r) => [r.id, r]));
-    const rows = [...ids].map((id) => byId.get(id)).filter(Boolean).sort((p, q) => (inv.has(q.id) - inv.has(p.id)) || q.total - p.total);
+    const ids = new Set([...inv.keys(), ...full]), byId = new Map(D.inc.map((r) => [r.id, r]));
+    const rows = [...ids].map((id) => byId.get(id)).filter(Boolean).sort((p, q) => (p.date < q.date ? 1 : -1));
     rows.forEach((r) => {
       const a = document.createElement('a'); a.className = 'evcard'; a.href = 'incident.html?id=' + encodeURIComponent(r.id);
-      const s = (sat.get(r.id) || []).slice().sort((p, q) => (p.kind === 's2' ? -1 : 1));
       const th = document.createElement('div'); th.className = 'evthumb';
-      if (s.length) { const im = document.createElement('img'); im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.alt = ''; im.src = s[0].url.replace(/max_size=\d+/, 'max_size=320'); im.addEventListener('error', () => im.remove()); th.append(im); }
-      else th.classList.add('none');
+      if (r.lat != null && r.lon != null) th.append(locator(r)); else th.classList.add('none');
       const b = document.createElement('div'); b.className = 'evbody';
       const t = document.createElement('b'); t.textContent = H.date(r.date) + ' · ' + H.nf(r.total) + ' ' + H.t('dead_missing');
       const p = document.createElement('span'); p.className = 'evplace'; p.textContent = r.location || H.tc(r.corridor);
       const tags = document.createElement('span'); tags.className = 'evtags';
-      s.forEach((e) => { const k = document.createElement('i'); k.textContent = H.t(e.kind === 's1' ? 'evd_s1' : 'evd_s2') + ': ' + (e.visible || []).map((v) => (v === 'coast' ? H.t('sv_coast') : (v.split(':')[1] === '1' ? H.t('evd_pt') : H.t('evd_pts', { n: v.split(':')[1] })))).join(', '); tags.append(k); });
+      if (full.has(r.id)) { const k = document.createElement('i'); k.textContent = H.t('evd_full'); tags.append(k); }
       (inv.get(r.id) || []).forEach((it) => { const k = document.createElement('i'); k.className = 'inv'; k.textContent = H.t('evd_inv', { by: it.short || it.by }); tags.append(k); });
       b.append(t, p, tags); a.append(th, b); g.append(a);
     });
@@ -640,7 +677,7 @@
     H.loadJSON('data/weather_summary.json').then((x) => { D.wx = x; chartWeather(); }).catch(() => {});
     H.loadJSON('data/law_actors.json').then((l) => { D.law = l; renderLaw(); }).catch(() => {});
     H.loadJSON('data/imagery.json').then((x) => { D.img = {}; (x.entries || []).forEach((e) => { (D.img[e.incident_id] = D.img[e.incident_id] || []).push(e); }); }).catch(() => {});
-    H.loadJSON('data/timelines.json').then((x) => { D.tl = {}; (x.entries || []).forEach((e) => { D.tl[e.incident_id] = e; }); tableGaps(); }).catch(() => {});
+    H.loadJSON('data/timelines.json').then((x) => { D.tl = {}; (x.entries || []).forEach((e) => { D.tl[e.incident_id] = e; }); tableGaps(); evidence(); }).catch(() => {});
     H.loadJSON('data/nearby_ships.json').then((x) => { D.near = x.incidents || {}; }).catch(() => {});
     H.loadJSON('data/dossier_fields.json').then((x) => { D.dosF = x; tableGaps(); }).catch(() => {});
     H.loadJSON('data/departures.json').then((x) => { D.dep = x.incidents || {}; window.HW && HW.render(); }).catch(() => {});

@@ -87,6 +87,16 @@
       <div class="mini card"><h3 data-i18n="x_quality"></h3><div id="x-quality"></div></div>
     </aside>
   </div>
+  <section class="sec card" id="ch-find">
+    <h2 data-i18n="fd_h"></h2>
+    <div class="fdbar">
+      <input type="search" id="fd-q" autocomplete="off" data-i18n-label="fd_h">
+      <select id="fd-sort" data-i18n-label="fd_sort"><option value="toll" data-i18n="fd_s_toll"></option><option value="new" data-i18n="fd_s_new"></option><option value="old" data-i18n="fd_s_old"></option></select>
+    </div>
+    <p class="m" id="fd-n" aria-live="polite"></p>
+    <ol class="fdlist" id="fd-list"></ol>
+    <button type="button" class="chip" id="fd-more" hidden data-i18n="fd_more"></button>
+  </section>
   <section class="sec card evid" id="ch-evidence">
     <h2 data-i18n="evd_h"></h2>
     <p class="desc" data-i18n="evd_p"></p>
