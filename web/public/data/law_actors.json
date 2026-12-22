@@ -109,6 +109,18 @@
   "echr2": {
    "label": "ECtHR, Guide on Article 2 (right to life), incl. the duty to investigate deaths",
    "url": "https://ks.echr.coe.int/documents/d/echr-ks/guide_art_2_eng"
+  },
+  "cass39719": {
+   "label": "Court of Cassation, ruling 39719 of 1 October 2015 (via Doctrine)",
+   "url": "https://www.doctrine.it/decisions/itcassguudu67n4fwt4fr"
+  },
+  "cass2016_10bis": {
+   "label": "Court of Cassation, ruling of 17 March 2016 (via Doctrine)",
+   "url": "https://www.doctrine.it/decisions/itcasslld6ujrcczqmx2"
+  },
+  "rsi2013": {
+   "label": "RSI, 5 Oct 2013: Lampedusa survivors to be investigated",
+   "url": "https://www.rsi.ch/info/ticino-grigioni-e-insubria/Lampedusa-indagati-i-superstiti--760958.html"
   }
  },
  "actors": [
@@ -517,6 +529,15 @@
     "fstp2025h1",
     "cc120",
     "dmac"
+   ]
+  },
+  {
+   "q": "Survivors are heard as suspects, not only as witnesses",
+   "a": "In Italy, entering without authorisation is an offence (art. 10-bis of the Immigration Act, Legislative Decree 286/1998, a fine-only offence). Survivors can therefore be registered as suspects of a connected offence and heard with a lawyer, as after the Lampedusa wreck of October 2013; statements taken without those guarantees can be excluded at trial. The Court of Cassation has held that the offence does not apply to people brought to Italy after being rescued at sea. Not legal advice.",
+   "src": [
+    "rsi2013",
+    "cass2016_10bis",
+    "cass39719"
    ]
   }
  ]

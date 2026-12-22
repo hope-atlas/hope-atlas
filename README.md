@@ -15,6 +15,13 @@ The site is static: it is served by Cloudflare (Workers static assets, settings 
 | `pipeline/` | `weekly_update.py` (IOM records → corridors, flags, hotspots, with safety checks), `forecast.py` (Open-Meteo sea-state outlook), `make_demo.py` (demo data) |
 | `.github/workflows/update.yml` | Weekly data update and daily sea-state outlook, committed automatically |
 
+## What it contains
+
+- An interactive map and timeline of every incident recorded by the IOM Missing Migrants Project in the Mediterranean since 2014, with search, filters and a page for each incident (`/i/<IOM id>.html`).
+- Where and when people die, why crossings are so deadly, what happens after the sea (rescue, reception, the law of rescue at sea), where the chain of help broke down in reconstructed wrecks, and who else helps at sea.
+- A planning view of trends, sea conditions and context, and questions and answers in five languages.
+- `pipeline/build_pages.py` rebuilds the language pages, incident pages, questions pages and sitemap after each data update.
+
 ## Run it locally
 
 ```bash

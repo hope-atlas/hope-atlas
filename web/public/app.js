@@ -426,6 +426,7 @@
         const s = document.createElement('div'); s.className = 'note'; s.textContent = `${H.nf1(r.wave_max_m)} m · ${H.nf(r.wind_max_kmh)} km/h`; c.append(b, s); });
       tb.append(tr); });
     $('#out-issued').textContent = H.t('out_issued', { t: H.date(D.out.issued, { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }) });
+    H.limitRows($('#tbl-outlook'), 8);
   }
   function tableEstimates() {
     const tb = $('#tbl-estimates tbody'); tb.replaceChildren();

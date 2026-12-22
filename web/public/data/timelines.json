@@ -1261,6 +1261,305 @@
      ]
     }
    }
+  },
+  {
+   "incident_id": "2024.MMP0477",
+   "title": "Ionian Sea, off Calabria (Roccella Ionica), 16–17 June 2024",
+   "detected_before_landing": true,
+   "detected_note": "Found adrift and half-sunk on 17 June by a French sailboat; survivors say other vessels approached during the drift without helping.",
+   "alert_to_authorities": "yes",
+   "alert_note": "Alarm Phone says it alerted the Italian Coast Guard at 16:44 on 16 June, after a call from relatives.",
+   "updated": "2026-12-22",
+   "steps": [
+    {
+     "when": "2024-06-10",
+     "who": "People on board",
+     "what": "A sailboat leaves Bodrum, Türkiye, mostly with families from Iraq, Iran and Afghanistan.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    {
+     "when": "2024-06-13",
+     "who": "People on board",
+     "what": "Engine failure; the boat drifts. Survivors later say several vessels approached but none helped.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    {
+     "when": "2024-06-15/16",
+     "who": "People on board",
+     "what": "The boat overturns; some survivors cling to the wreck. Survivors told UN agencies it caught fire and overturned.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ],
+      [
+       "Al Jazeera, 17 Jun 2024",
+       "https://www.aljazeera.com/amp/news/2024/6/17/at-least-11-people-dead-after-two-shipwrecks-in-the-mediterranean-sea"
+      ]
+     ]
+    },
+    {
+     "when": "2024-06-16, 16:44",
+     "who": "Alarm Phone",
+     "what": "After a call from relatives, Alarm Phone says it alerts the Italian Coast Guard.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    {
+     "when": "2024-06-17",
+     "who": "French sailboat",
+     "what": "A French pleasure boat about 120 miles off Calabria finds the half-sunk sailboat, sends a mayday and takes 12 survivors on board.",
+     "src": [
+      [
+       "Euronews with AP, 17 Jun 2024",
+       "https://www.euronews.com/2024/06/17/roughly-a-dozen-dead-in-suspected-mediterranean-migration-accident"
+      ],
+      [
+       "Maritime Executive, Jun 2024",
+       "https://maritime-executive.com/article/italian-coast-guard-searching-for-missing-migrants-after-finding-two-boats"
+      ],
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    {
+     "when": "2024-06-17",
+     "who": "Italian Coast Guard",
+     "what": "The Coast Guard directs two merchant ships to the area and sends two patrol boats, an aircraft and the ship Dattilo. Survivors are moved to a merchant ship and then to patrol boat CP305; one woman dies; 11 are landed at Roccella Ionica.",
+     "src": [
+      [
+       "Maritime Executive, Jun 2024",
+       "https://maritime-executive.com/article/italian-coast-guard-searching-for-missing-migrants-after-finding-two-boats"
+      ],
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    {
+     "when": "2024-06-18",
+     "who": "Locri prosecutor's office",
+     "what": "Investigation opened, led by the Siderno police and Reggio Calabria flying squad.",
+     "src": [
+      [
+       "ANSA, 18 Jun 2024",
+       "https://www.ansa.it/sito/notizie/cronaca/2024/06/18/naufragio-mar-ionio-indagini-per-capire-cosa-e-successo_eae6054c-d196-4cf0-92ff-1c59ce9084a7.html"
+      ]
+     ]
+    },
+    {
+     "when": "2024-06-18 to 2024-06",
+     "who": "Italian Coast Guard",
+     "what": "Search and recovery; 36 bodies recovered in all.",
+     "src": [
+      [
+       "Domani, Jun 2025",
+       "https://www.editorialedomani.it/fatti/naufragio-roccella-jonica-migranti-soccorsi-mancati-familiari-b1z047gc"
+      ]
+     ]
+    }
+   ],
+   "facts": {
+    "departure_place": {
+     "status": "known",
+     "value": "Bodrum, Türkiye",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    "departure_time": {
+     "status": "known",
+     "value": "10 June 2024",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    "time_at_sea": {
+     "status": "known",
+     "value": "About a week (10 to 17 June)",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ],
+      [
+       "Maritime Executive, Jun 2024",
+       "https://maritime-executive.com/article/italian-coast-guard-searching-for-missing-migrants-after-finding-two-boats"
+      ]
+     ]
+    },
+    "boat": {
+     "status": "known",
+     "value": "Sailboat (yacht)",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ],
+      [
+       "Euronews with AP, 17 Jun 2024",
+       "https://www.euronews.com/2024/06/17/roughly-a-dozen-dead-in-suspected-mediterranean-migration-accident"
+      ]
+     ]
+    },
+    "people_on_board": {
+     "status": "known",
+     "value": "Reports differ: 67 including 26 minors (Domani); more than 60 (Treccani).",
+     "src": [
+      [
+       "Domani, Jun 2025",
+       "https://www.editorialedomani.it/fatti/naufragio-roccella-jonica-migranti-soccorsi-mancati-familiari-b1z047gc"
+      ],
+      [
+       "Treccani Atlante, 18 Jun 2024",
+       "https://www.treccani.it/magazine/atlante/notizie/naufragio-calabria.html"
+      ]
+     ]
+    },
+    "nationalities": {
+     "status": "known",
+     "value": "Mostly Iraqi, Iranian and Afghan families (Il Post); Iran, Syria and Iraq according to UN agencies.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ],
+      [
+       "Al Jazeera, 17 Jun 2024",
+       "https://www.aljazeera.com/amp/news/2024/6/17/at-least-11-people-dead-after-two-shipwrecks-in-the-mediterranean-sea"
+      ]
+     ]
+    },
+    "distress_call": {
+     "status": "known",
+     "value": "Relatives called Alarm Phone on 16 June.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    "alarm_phone": {
+     "status": "known",
+     "value": "Alerted the Italian Coast Guard at 16:44 on 16 June, according to Alarm Phone.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    "ships_seen": {
+     "status": "known",
+     "value": "Survivors say several vessels approached during the drift without helping; a French sailboat found them on 17 June; two merchant ships were directed to the area.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ],
+      [
+       "Maritime Executive, Jun 2024",
+       "https://maritime-executive.com/article/italian-coast-guard-searching-for-missing-migrants-after-finding-two-boats"
+      ]
+     ]
+    },
+    "detected": {
+     "status": "known",
+     "value": "Yes, on 17 June, by a French sailboat that sent a mayday.",
+     "src": [
+      [
+       "Euronews with AP, 17 Jun 2024",
+       "https://www.euronews.com/2024/06/17/roughly-a-dozen-dead-in-suspected-mediterranean-migration-accident"
+      ],
+      [
+       "Maritime Executive, Jun 2024",
+       "https://maritime-executive.com/article/italian-coast-guard-searching-for-missing-migrants-after-finding-two-boats"
+      ]
+     ]
+    },
+    "response_time": {
+     "status": "known",
+     "value": "The Coast Guard mobilised on 17 June, the day after Alarm Phone's alert and after the French boat's report.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    "dispatch": {
+     "status": "known",
+     "value": "Two Coast Guard patrol boats, an ATR42 aircraft and the ship Dattilo; two merchant ships directed to the area.",
+     "src": [
+      [
+       "Maritime Executive, Jun 2024",
+       "https://maritime-executive.com/article/italian-coast-guard-searching-for-missing-migrants-after-finding-two-boats"
+      ]
+     ]
+    },
+    "disembarkation": {
+     "status": "known",
+     "value": "11 survivors landed at Roccella Ionica, Calabria; one woman died after the rescue.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ],
+      [
+       "Euronews with AP, 17 Jun 2024",
+       "https://www.euronews.com/2024/06/17/roughly-a-dozen-dead-in-suspected-mediterranean-migration-accident"
+      ]
+     ]
+    },
+    "investigation": {
+     "status": "known",
+     "value": "Locri prosecutor's office (opened 18 June 2024). No public findings on the rescue response have been reported.",
+     "src": [
+      [
+       "ANSA, 18 Jun 2024",
+       "https://www.ansa.it/sito/notizie/cronaca/2024/06/18/naufragio-mar-ionio-indagini-per-capire-cosa-e-successo_eae6054c-d196-4cf0-92ff-1c59ce9084a7.html"
+      ]
+     ]
+    },
+    "toll": {
+     "status": "known",
+     "value": "36 bodies recovered and 11 survivors (Domani, 2025); survivors spoke of about 60 missing at the time.",
+     "src": [
+      [
+       "Domani, Jun 2025",
+       "https://www.editorialedomani.it/fatti/naufragio-roccella-jonica-migranti-soccorsi-mancati-familiari-b1z047gc"
+      ],
+      [
+       "ANSA, 18 Jun 2024",
+       "https://www.ansa.it/sito/notizie/cronaca/2024/06/18/naufragio-mar-ionio-indagini-per-capire-cosa-e-successo_eae6054c-d196-4cf0-92ff-1c59ce9084a7.html"
+      ]
+     ]
+    }
+   }
   }
  ]
 }

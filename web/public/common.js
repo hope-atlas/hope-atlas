@@ -645,6 +645,14 @@
   H.hazardColor = (h) => H.cssVar('--hz-' + String(h).toLowerCase());
   H.HZ = ['Hazardous', 'Severe', 'Extreme'];
 
+  // show the first n items of a long list and a button for the rest
+  H.limitList = (list, n = 6) => {
+    if (!list) return; const items = [...list.children]; const old = list.parentElement.querySelector(':scope > .rowsbtn.ll'); if (old) old.remove();
+    if (items.length <= n + 2) return; let open = false;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip rowsbtn ll';
+    const set = () => { items.forEach((r, i) => { r.hidden = !open && i >= n; }); b.textContent = open ? H.t('wc_less') : H.t('rows_all', { n: items.length }); b.setAttribute('aria-expanded', String(open)); };
+    b.addEventListener('click', () => { open = !open; set(); }); list.after(b); set();
+  };
   // show the first n rows of a long table and a button for the rest
   H.limitRows = (table, n = 8) => {
     if (!table) return; const rows = [...table.querySelectorAll('tbody tr')]; const old = table.parentElement.querySelector(':scope > .rowsbtn'); if (old) old.remove();

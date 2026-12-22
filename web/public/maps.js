@@ -206,6 +206,7 @@
       const li = document.createElement('li'); li.append(`${H.date(e.date)} · ${e.route === 'all' ? H.t('ev_all') : H.t(e.route)}: ${e.label} `);
       const a = document.createElement('a'); a.href = e.src[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.src[0]; li.append('(', a, ')'); list.append(li);
     });
+    H.limitList(list, 6);
     H.dataTable(el, H.t('ev_h'), ['', ...H.ROUTES.map((r) => H.t(r))], d3.range(2014, ms[ms.length - 1].getUTCFullYear() + 1).map((yy) => [String(yy), ...H.ROUTES.map((r) => H.nf(d3.sum(D.inc.filter((q) => q.route === r && q.year === yy), (q) => q.total)))]));
   }
   function patternPorts(D) {

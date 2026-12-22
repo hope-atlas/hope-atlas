@@ -258,6 +258,75 @@
    }
   },
   {
+   "id": "2024.MMP0477",
+   "title": "Ionian Sea, off Calabria, 17 Jun 2024",
+   "stages": {
+    "seen": {
+     "s": "late",
+     "t": "Survivors say several vessels approached during days of drifting without helping; a French sailboat found the half-sunk boat on 17 June.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ],
+      [
+       "Euronews with AP, 17 Jun 2024",
+       "https://www.euronews.com/2024/06/17/roughly-a-dozen-dead-in-suspected-mediterranean-migration-accident"
+      ]
+     ]
+    },
+    "alert": {
+     "s": "ok",
+     "t": "Alarm Phone says it alerted the Italian Coast Guard at 16:44 on 16 June, after a call from relatives.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ]
+     ]
+    },
+    "rescue": {
+     "s": "late",
+     "t": "The Coast Guard mobilised on 17 June, the day after Alarm Phone's alert and only after the French boat's mayday.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ],
+      [
+       "Maritime Executive, Jun 2024",
+       "https://maritime-executive.com/article/italian-coast-guard-searching-for-missing-migrants-after-finding-two-boats"
+      ]
+     ]
+    },
+    "reached": {
+     "s": "late",
+     "t": "12 people were taken aboard; one died after the rescue. 36 bodies were recovered; survivors spoke of about 60 missing.",
+     "src": [
+      [
+       "Il Post, 4 Jul 2024",
+       "https://www.ilpost.it/2024/07/04/naufragio-17-giugno/"
+      ],
+      [
+       "Domani, Jun 2025",
+       "https://www.editorialedomani.it/fatti/naufragio-roccella-jonica-migranti-soccorsi-mancati-familiari-b1z047gc"
+      ]
+     ]
+    },
+    "account": {
+     "s": "open",
+     "t": "Locri prosecutors opened an inquiry; no public findings on the rescue response have been reported.",
+     "src": [
+      [
+       "ANSA, 18 Jun 2024",
+       "https://www.ansa.it/sito/notizie/cronaca/2024/06/18/naufragio-mar-ionio-indagini-per-capire-cosa-e-successo_eae6054c-d196-4cf0-92ff-1c59ce9084a7.html"
+      ]
+     ]
+    }
+   },
+   "questions": "Why the rescue started only after the French boat's mayday, not after Alarm Phone's alert the day before; which vessels passed the drifting boat."
+  },
+  {
    "id": "2021.MMP00284",
    "title": "Off Libya, 22 Apr 2021",
    "stages": {
@@ -409,11 +478,12 @@
  "patterns": [
   {
    "k": "seen_not_rescued",
-   "t": "Seen, but not rescued. In three of these five cases the boat was seen by aircraft or coast guards hours before it sank (Pylos about 15 hours, Cutro several hours, Libya 2021 a day).",
+   "t": "Seen, but not rescued. In four of these six cases the boat was seen hours or days before help came: by aircraft or coast guards (Pylos about 15 hours, Cutro several hours, Libya 2021 a day) or, according to survivors, by passing vessels (Calabria 2024).",
    "ids": [
     "2023.MMP0412",
     "2023.MMP0097",
-    "2021.MMP00284"
+    "2021.MMP00284",
+    "2024.MMP0477"
    ]
   },
   {
@@ -426,9 +496,10 @@
   },
   {
    "k": "alerts",
-   "t": "Alerts that wait for an answer. In 2021, replies to Alarm Phone's alert took four to five hours, one centre never replied and the mayday came nine hours later.",
+   "t": "Alerts that wait for an answer. In 2021, replies to Alarm Phone's alert took four to five hours and one centre never replied; in 2024, the rescue off Calabria began the day after Alarm Phone's alert, once a passing sailboat raised a mayday.",
    "ids": [
-    "2021.MMP00284"
+    "2021.MMP00284",
+    "2024.MMP0477"
    ]
   },
   {
