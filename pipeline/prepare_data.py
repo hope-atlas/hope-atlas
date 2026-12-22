@@ -10,7 +10,7 @@ Reads:  https://missingmigrants.iom.int/sites/g/files/tmzbdl601/files/report-mig
 Writes: OUTDIR/incidents.json, OUTDIR/changes.json
 No other network access, no other files.
 """
-import json, math, os, sys, urllib.request, datetime as dt
+import json, math, os, sys, urllib.request, urllib.error, datetime as dt
 import pandas as pd
 
 IOM_URL = ("https://missingmigrants.iom.int/sites/g/files/tmzbdl601/files/"
@@ -83,7 +83,19 @@ def corridor(route, country, lat, lon, flagged):
 def build(outdir, previous=None):
     os.makedirs(outdir, exist_ok=True)
     raw_path = os.path.join(outdir, "_iom_raw.csv")
-    urllib.request.urlretrieve(IOM_URL, raw_path)
+    # an honest User-Agent and a few patient retries: the IOM site sometimes refuses a request (HTTP 403) for a while
+    import time
+    req = urllib.request.Request(IOM_URL, headers={"User-Agent": "HOPE-Atlas-data-update/1.1 (+https://hopeatlas.info; hopeatlas@proton.me)"})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r, open(raw_path, "wb") as fh:
+                fh.write(r.read())
+            break
+        except urllib.error.HTTPError as e:
+            if attempt == 3 or e.code not in (403, 429, 500, 502, 503, 504):
+                raise
+            print(f"IOM download refused (HTTP {e.code}); retrying in {60 * (attempt + 1)} s")
+            time.sleep(60 * (attempt + 1))
     raw = pd.read_csv(raw_path)
     med = raw[raw["Region of Incident"] == "Mediterranean"].copy()
     med["date"] = pd.to_datetime(med["Incident Date"], errors="coerce")
