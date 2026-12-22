@@ -823,7 +823,13 @@
    "kind": "s1",
    "skip": "nothing visible",
    "scene": "S1B_IW_GRDH_1SDV_20161114T050442_20161114T050507_002950_00501F"
+  },
+  {
+   "incident_id": "2024.MMP0477",
+   "kind": "s2",
+   "skip": "nothing visible",
+   "scene": "S2A_MSIL2A_20240614T093041_R136_T34SBG_20240614T141753"
   }
  ],
- "updated": "2026-12-21"
+ "updated": "2026-12-22"
 }
