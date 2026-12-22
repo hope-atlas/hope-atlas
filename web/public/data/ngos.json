@@ -1,0 +1,349 @@
+{
+ "checked": "2026-12-22",
+ "groups": [
+  {
+   "id": "ships",
+   "orgs": [
+    {
+     "name": "SOS Méditerranée",
+     "assets": "Ocean Viking",
+     "what": "Rescue ship in the Central Mediterranean since 2016; reports more than 42,700 people rescued.",
+     "url": "https://www.sosmediterranee.org/",
+     "src": [
+      [
+       "SOS Méditerranée",
+       "https://www.sosmediterranee.org/"
+      ]
+     ],
+     "iom": 23
+    },
+    {
+     "name": "Sea-Watch",
+     "assets": "Sea-Watch 5, Aurora; Seabird aircraft",
+     "what": "Rescue ships and spotter aircraft in the Central Mediterranean.",
+     "url": "https://sea-watch.org/en/",
+     "src": [
+      [
+       "Sea-Watch",
+       "https://sea-watch.org/en/"
+      ],
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 11
+    },
+    {
+     "name": "EMERGENCY",
+     "assets": "Life Support",
+     "what": "Rescue ship in the Central Mediterranean since December 2022; 3,588 people rescued by August 2026.",
+     "url": "https://en.emergency.it/",
+     "src": [
+      [
+       "La Sicilia, 17 Aug 2026",
+       "https://www.lasicilia.it/news/italia-mondo/3066651/evacuazione-medica-sulla-life-support-completata-naufraghi-costretti-a-viaggiare-verso-bari-sette-morti-a-bordo.html"
+      ],
+      [
+       "EMERGENCY press releases",
+       "https://en.emergency.it/press-releases/life-support-71-people-disembark-in-la-spezia/"
+      ]
+     ],
+     "iom": 1
+    },
+    {
+     "name": "Open Arms (ProActiva Open Arms)",
+     "assets": "Open Arms",
+     "what": "Rescue at sea, mainly in the Central Mediterranean, from Badalona.",
+     "url": "https://www.openarms.es/en",
+     "src": [
+      [
+       "Open Arms",
+       "https://www.openarms.es/en"
+      ],
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 12
+    },
+    {
+     "name": "Mediterranea Saving Humans",
+     "assets": "Mare Jonio, Mediterranea",
+     "what": "Italian civil rescue platform at sea, with volunteer crews also on land missions.",
+     "url": "https://mediterranearescue.org/en/",
+     "src": [
+      [
+       "Mediterranea",
+       "https://mediterranearescue.org/en/"
+      ],
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 6
+    },
+    {
+     "name": "SOS Humanity",
+     "assets": "Humanity 1",
+     "what": "Rescue ship; also documents and advocates.",
+     "url": "https://sos-humanity.org/en/",
+     "src": [
+      [
+       "SOS Humanity",
+       "https://sos-humanity.org/en/"
+      ],
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 9
+    },
+    {
+     "name": "Sea-Eye",
+     "assets": "Sea-Eye 5",
+     "what": "German civil rescue group at sea since 2015.",
+     "url": "https://sea-eye.org/en/",
+     "src": [
+      [
+       "Sea-Eye",
+       "https://sea-eye.org/en/"
+      ],
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 4
+    },
+    {
+     "name": "RESQSHIP",
+     "assets": "Nadir (sailing ship)",
+     "what": "Rescue and observation missions in the Central Mediterranean.",
+     "url": "https://resqship.org/en/",
+     "src": [
+      [
+       "RESQSHIP",
+       "https://resqship.org/en/"
+      ],
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 10
+    },
+    {
+     "name": "M.V. Louise Michel",
+     "assets": "Louise Michel",
+     "what": "Privately run fast rescue boat patrolling the Central Mediterranean.",
+     "url": "https://mvlouisemichel.org/",
+     "src": [
+      [
+       "Louise Michel",
+       "https://mvlouisemichel.org/"
+      ],
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 1
+    },
+    {
+     "name": "Salvamento Marítimo Humanitario",
+     "assets": "Aita Mari",
+     "what": "Basque rescue ship.",
+     "url": null,
+     "src": [
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 0
+    },
+    {
+     "name": "CompassCollective",
+     "assets": "Trotamar III (sailing boat)",
+     "what": "Volunteer crew searching for boats in distress and documenting rights violations.",
+     "url": "https://compass-collective.org/",
+     "src": [
+      [
+       "CompassCollective",
+       "https://compass-collective.org/"
+      ],
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 2
+    },
+    {
+     "name": "ResQ – People Saving People",
+     "assets": "ResQ People (out of service since January 2026)",
+     "what": "Milan-based rescue group; its ship was put out of service by a cyclone and a replacement is being raised.",
+     "url": "https://resq.it/",
+     "src": [
+      [
+       "ResQ",
+       "https://resq.it/"
+      ]
+     ],
+     "iom": 0
+    }
+   ]
+  },
+  {
+   "id": "air",
+   "orgs": [
+    {
+     "name": "Sea-Watch (with Humanitarian Pilots Initiative)",
+     "assets": "Seabird, Moonbird",
+     "what": "Spotter aircraft that look for boats in distress and alert rescue centres. In May 2024 Italy's civil aviation authority issued five decisions banning NGO reconnaissance aircraft from taking off for search operations.",
+     "url": "https://sea-watch.org/en/",
+     "src": [
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ],
+      [
+       "FRA, June 2026 update: legal proceedings",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=3"
+      ]
+     ],
+     "iom": 4
+    },
+    {
+     "name": "Pilotes Volontaires",
+     "assets": "Colibri 2",
+     "what": "Volunteer pilots flying over the Central Mediterranean to find boats in distress and alert rescuers.",
+     "url": "https://www.pilotes-volontaires.org/",
+     "src": [
+      [
+       "Pilotes Volontaires",
+       "https://www.pilotes-volontaires.org/"
+      ],
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 3
+    }
+   ]
+  },
+  {
+   "id": "hotline",
+   "orgs": [
+    {
+     "name": "Alarm Phone",
+     "assets": "Hotline",
+     "what": "Volunteer hotline since October 2014: people in distress call it; it alerts coast guards and rescue ships and documents cases. It is not a rescue service.",
+     "url": "https://alarmphone.org/en/about/",
+     "src": [
+      [
+       "Alarm Phone",
+       "https://alarmphone.org/en/about/"
+      ]
+     ],
+     "iom": 131
+    }
+   ]
+  },
+  {
+   "id": "past",
+   "orgs": [
+    {
+     "name": "Médecins Sans Frontières (MSF)",
+     "assets": "Geo Barents, Vos Prudence; Aquarius with SOS Méditerranée",
+     "what": "Ran rescue ships for several years; these ships are no longer operational.",
+     "url": null,
+     "src": [
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 26
+    },
+    {
+     "name": "Save the Children",
+     "assets": "Vos Hestia",
+     "what": "Ran a rescue ship, no longer operational.",
+     "url": null,
+     "src": [
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 5
+    },
+    {
+     "name": "Jugend Rettet",
+     "assets": "Iuventa",
+     "what": "Rescue ship, no longer operational.",
+     "url": null,
+     "src": [
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 2
+    },
+    {
+     "name": "Mission Lifeline",
+     "assets": "Lifeline, Eleonore",
+     "what": "Rescue ships, no longer operational.",
+     "url": null,
+     "src": [
+      [
+       "EU Agency for Fundamental Rights (FRA), June 2026 update",
+       "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+      ]
+     ],
+     "iom": 0
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "t": "Since August 2014, civil society groups have deployed 49 rescue vessels and seven spotter aircraft. On 30 June 2026, 21 vessels (one under maintenance) and five aircraft were operational.",
+   "src": [
+    [
+     "EU Agency for Fundamental Rights (FRA), June 2026 update",
+     "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=2"
+    ]
+   ]
+  },
+  {
+   "t": "Since 2017, Germany, Italy, Malta, the Netherlands and Spain have opened 105 administrative or criminal proceedings affecting civil rescue; almost two in three vessels deployed have faced legal proceedings. Since 2023 most measures are based on Italy's Decree-Law 1/2023.",
+   "src": [
+    [
+     "FRA, June 2026 update: legal proceedings",
+     "https://fra.europa.eu/en/publication/2026/search-and-rescue-operations-central-mediterranean-and-fundamental-rights-june?page=3"
+    ]
+   ]
+  },
+  {
+   "t": "Rescue ships are often assigned distant ports: for example, 640 miles and three days from the rescue (La Spezia, April 2026) or more than 600 miles (Bari, August 2026).",
+   "src": [
+    [
+     "Avvenire, 10 Apr 2026",
+     "https://www.avvenire.it/attualita/la-nave-di-emergency-verso-la-spezia-con-71-migranti_107007"
+    ],
+    [
+     "askanews via Libero, 18 Aug 2026",
+     "https://www.libero.it/tv/nave-di-emergency-verso-bari-a-bordo-naufraghi-con-ustioni-e-stremati_bc6403649047112"
+    ]
+   ]
+  }
+ ]
+}

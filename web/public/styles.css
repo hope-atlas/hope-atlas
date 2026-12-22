@@ -283,3 +283,7 @@ code{overflow-wrap:anywhere}
 .hc-txt{margin:6px 0;padding-left:18px;font-size:14px}.hc-txt li{margin:4px 0}
 .hc-pat li{margin:6px 0}
 @media (max-width:700px){.hc-steps{grid-template-columns:1fr 1fr}}
+
+.ng-list{list-style:none;padding:0;margin:4px 0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.ng-list li{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.35}
+.ng-list li>div{margin-top:3px}.ng-facts li{margin:5px 0}

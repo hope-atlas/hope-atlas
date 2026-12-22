@@ -645,5 +645,14 @@
  "hc_s_disp": "Contestato",
  "hc_s_open": "In indagine",
  "hc_detail": "Cosa dicono le fonti, passo per passo",
- "hc_q": "Domande aperte:"
+ "hc_q": "Domande aperte:",
+ "ng_tag": "Soccorso civile",
+ "ng_h": "Chi altro aiuta in mare",
+ "ng_p": "Accanto alle guardie costiere e alle navi mercantili, organizzazioni di volontari gestiscono navi di soccorso, aerei di ricognizione e un numero d'emergenza. Ecco chi sono, cosa gestiscono e quante volte le cita il registro dell'OIM.",
+ "ng_g_ships": "Navi di soccorso",
+ "ng_g_air": "Aerei di ricognizione",
+ "ng_g_hotline": "Numero d'emergenza",
+ "ng_g_past": "Navi di soccorso del passato, non più in mare",
+ "ng_iom": "Citata come fonte in {n} registrazioni OIM",
+ "ng_note": "\"Citata come fonte\" conta le registrazioni OIM che nominano l'organizzazione tra le fonti; non significa che abbia effettuato ogni soccorso. Organizzazioni e cifre come pubblicate da ciascuna e dall'Agenzia UE per i diritti fondamentali; verificate il 22 dicembre 2026."
 }

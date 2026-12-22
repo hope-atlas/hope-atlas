@@ -645,5 +645,14 @@
  "hc_s_disp": "Contesté",
  "hc_s_open": "Sous enquête",
  "hc_detail": "Ce que disent les sources, étape par étape",
- "hc_q": "Questions ouvertes :"
+ "hc_q": "Questions ouvertes :",
+ "ng_tag": "Sauvetage civil",
+ "ng_h": "Qui d'autre aide en mer",
+ "ng_p": "Aux côtés des garde-côtes et des navires marchands, des organisations bénévoles font naviguer des navires de sauvetage, voler des avions de repérage et fonctionner une ligne d'alerte. Voici qui elles sont, ce qu'elles opèrent et combien de fois les fiches de l'OIM les citent.",
+ "ng_g_ships": "Navires de sauvetage",
+ "ng_g_air": "Avions de repérage",
+ "ng_g_hotline": "Ligne d'alerte",
+ "ng_g_past": "Anciens navires de sauvetage, plus en mer",
+ "ng_iom": "Citée comme source dans {n} fiches de l'OIM",
+ "ng_note": "« Citée comme source » compte les fiches de l'OIM qui nomment l'organisation parmi leurs sources ; cela ne veut pas dire qu'elle a effectué chaque sauvetage. Organisations et chiffres tels que publiés par chacune et par l'Agence des droits fondamentaux de l'UE ; vérifiés le 22 décembre 2026."
 }

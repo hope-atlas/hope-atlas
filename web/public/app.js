@@ -532,6 +532,29 @@
     });
   }
 
+  // ------------------------------------------------------------ civil rescue: who they are (After the sea)
+  function renderNgos() {
+    const g = $('#ng-groups'); if (!g || !D.ngo) return;
+    const link = (t, u) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t; return a; };
+    const fl = $('#ng-facts'); fl.replaceChildren(...D.ngo.facts.map((f) => { const li = document.createElement('li'); li.append(f.t + ' '); const m = document.createElement('span'); m.className = 'm'; f.src.forEach(([t, u], i) => m.append(i ? ' · ' : '', link(t, u))); li.append(m); return li; }));
+    g.replaceChildren();
+    D.ngo.groups.forEach((grp) => {
+      const h = document.createElement('h3'); h.textContent = H.t('ng_g_' + grp.id);
+      const ul = document.createElement('ul'); ul.className = 'ng-list';
+      grp.orgs.forEach((o) => {
+        const li = document.createElement('li'), b = document.createElement('b');
+        if (o.url) b.append(link(o.name, o.url)); else b.textContent = o.name;
+        const as = document.createElement('span'); as.className = 'm'; as.textContent = ' · ' + o.assets;
+        const p = document.createElement('div'); p.textContent = o.what;
+        const m = document.createElement('div'); m.className = 'm';
+        if (o.iom) m.append(H.t('ng_iom', { n: H.nf(o.iom) }) + ' · ');
+        o.src.forEach(([t, u], i) => m.append(i ? ' · ' : '', link(t, u)));
+        li.append(b, as, p, m); ul.append(li);
+      });
+      g.append(h, ul);
+    });
+  }
+
   // ------------------------------------------------------------ find an incident (search and list, within the filters)
   const fold = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let fdShown = 12, fdKey = '';
@@ -660,7 +683,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [evidence, helpChain, renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartSize, chartInvisible, chartOrigin, chartQuality, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer, () => window.HW && HW.render(), () => window.HM && HM.render(D, (document.querySelector('#tabs [aria-selected=true]') || {}).dataset?.tab)].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [evidence, helpChain, renderNgos, renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartSize, chartInvisible, chartOrigin, chartQuality, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer, () => window.HW && HW.render(), () => window.HM && HM.render(D, (document.querySelector('#tabs [aria-selected=true]') || {}).dataset?.tab)].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -709,6 +732,7 @@
     H.loadJSON('data/source_status.json').then((x) => { D.srcSt = x; H.markDown(document.body, x); }).catch(() => {});
     H.loadJSON('data/response.json').then((x) => { D.resp = x; renderRescue(); }).catch(() => {});
     H.loadJSON('data/patterns.json').then((x) => { D.pat = x; window.HM && HM.render(D, 'planning'); window.HW && HW.render(); }).catch(() => {});
+    H.loadJSON('data/ngos.json').then((x) => { D.ngo = x; renderNgos(); }).catch(() => {});
     H.loadJSON('data/help_chain.json').then((x) => { D.hc = x; helpChain(); }).catch(() => {});
     Promise.all([H.loadJSON('data/satcrops.json').catch(() => null), H.loadJSON('data/investigations.json').catch(() => null)]).then(([s, i]) => { D.satc = s; D.inv = i; evidence(); });
     H.loadJSON('data/context.json').then((x) => { D.ctx = x; window.HM && HM.render(D, 'planning'); }).catch(() => {});

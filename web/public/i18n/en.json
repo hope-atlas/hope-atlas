@@ -645,5 +645,14 @@
  "hc_s_disp": "Disputed",
  "hc_s_open": "Under investigation",
  "hc_detail": "What the sources say, step by step",
- "hc_q": "Open questions:"
+ "hc_q": "Open questions:",
+ "ng_tag": "Civil rescue",
+ "ng_h": "Who else helps at sea",
+ "ng_p": "Alongside coast guards and merchant ships, volunteer organisations run rescue ships, spotter aircraft and a distress hotline. This is who they are, what they run, and how often the IOM records cite them.",
+ "ng_g_ships": "Rescue ships",
+ "ng_g_air": "Spotter aircraft",
+ "ng_g_hotline": "Distress hotline",
+ "ng_g_past": "Earlier rescue ships, no longer at sea",
+ "ng_iom": "Cited as a source in {n} IOM records",
+ "ng_note": "\"Cited as a source\" counts the IOM records that name the organisation among their sources; it does not mean the organisation carried out every rescue. Organisations and figures as published by each one and by the EU Agency for Fundamental Rights; checked 22 December 2026."
 }
