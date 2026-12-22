@@ -628,5 +628,22 @@
  "fd_more": "Afficher plus",
  "evd_full": "Dossier complet",
  "evd_loc": "Carte de situation : {p}",
- "nav_questions": "Questions et réponses"
+ "nav_questions": "Questions et réponses",
+ "hc_tag": "Où l'aide a failli",
+ "hc_h": "La chaîne des secours, étape par étape",
+ "hc_p": "Pour les naufrages reconstitués par des enquêtes, des tribunaux ou des investigations indépendantes : le bateau a-t-il été vu, l'alerte donnée, un sauvetage ordonné, l'aide est-elle arrivée jusqu'aux personnes, quelqu'un a-t-il eu à en répondre. Voir où la chaîne s'est rompue montre où les décisions pourraient changer.",
+ "hc_pat_h": "Ce que ces cas ont en commun",
+ "hc_note": "Chaque statut reprend ce que disent les enquêtes, tribunaux, investigations ou récits cités, et non un jugement de l'atlas. Les cas encore sous enquête sont signalés comme tels et mis à jour chaque semaine. Les détails sont en anglais.",
+ "hc_seen": "Repéré",
+ "hc_alert": "Alerte donnée",
+ "hc_rescue": "Sauvetage ordonné",
+ "hc_reached": "Aide parvenue",
+ "hc_account": "Responsabilités",
+ "hc_s_ok": "A eu lieu",
+ "hc_s_late": "Tardif ou partiel",
+ "hc_s_fail": "N'a pas eu lieu",
+ "hc_s_disp": "Contesté",
+ "hc_s_open": "Sous enquête",
+ "hc_detail": "Ce que disent les sources, étape par étape",
+ "hc_q": "Questions ouvertes :"
 }

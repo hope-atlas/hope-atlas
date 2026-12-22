@@ -321,6 +321,43 @@
     return box;
   };
 
+  /* The chain of help, stage by stage, for wrecks where inquiries, courts, investigations or reporting say what happened.
+     Each step shows its status in words and a shape (not colour alone), what the sources say, and the sources. */
+  const HC_ICON = { ok: '●', late: '!', fail: '✕', disp: '?', open: '…' };
+  H.helpChain = (cases, opts = {}) => {
+    const box = document.createElement('div'); box.className = 'hc';
+    (cases || []).forEach((c) => {
+      const row = document.createElement('div'); row.className = 'hc-case';
+      if (!opts.single) {
+        const h = document.createElement('h3'), a = document.createElement('a'); a.href = H.recUrl(c.id); a.textContent = c.title; h.append(a); row.append(h);
+      }
+      const steps = document.createElement('ol'); steps.className = 'hc-steps';
+      ['seen', 'alert', 'rescue', 'reached', 'account'].forEach((k) => {
+        const st = c.stages[k]; if (!st) return;
+        const li = document.createElement('li'); li.className = 'hc-st hc-' + st.s;
+        const ic = document.createElement('span'); ic.className = 'hc-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = HC_ICON[st.s] || '·';
+        const lab = document.createElement('span'); lab.className = 'hc-lab'; lab.textContent = H.t('hc_' + k);
+        const sv = document.createElement('span'); sv.className = 'hc-sv'; sv.textContent = H.t('hc_s_' + st.s);
+        li.append(ic, lab, sv); steps.append(li);
+      });
+      row.append(steps);
+      const det = document.createElement('details'); if (opts.single) det.open = true;
+      const sum = document.createElement('summary'); sum.textContent = H.t('hc_detail'); det.append(sum);
+      const ul = document.createElement('ul'); ul.className = 'hc-txt';
+      ['seen', 'alert', 'rescue', 'reached', 'account'].forEach((k) => {
+        const st = c.stages[k]; if (!st) return;
+        const li = document.createElement('li'), b = document.createElement('b'); b.textContent = H.t('hc_' + k) + ' (' + H.t('hc_s_' + st.s).toLowerCase() + '): ';
+        li.append(b, st.t + ' ');
+        (st.src || []).forEach(([t, u], i) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t; li.append(i ? ' · ' : '', a); });
+        ul.append(li);
+      });
+      det.append(ul);
+      if (c.questions) { const q = document.createElement('p'); q.className = 'm'; q.textContent = H.t('hc_q') + ' ' + c.questions; det.append(q); }
+      row.append(det); box.append(row);
+    });
+    return box;
+  };
+
   /* Crossing window: where along the straight line from departure to wreck the boat would have been, hour by hour,
      for each sourced departure time, if it had moved at a steady speed. An illustration of the timing, not a route. */
   H.crossing = (el, X) => {

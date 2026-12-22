@@ -1,0 +1,452 @@
+{
+ "note": "Stage by stage, what public inquiries, courts, investigations and reporting say happened. 'Failed' or 'late' is the finding or account of the sources cited, not the atlas's own judgement; cases still under investigation are marked as such.",
+ "stages": [
+  "seen",
+  "alert",
+  "rescue",
+  "reached",
+  "account"
+ ],
+ "cases": [
+  {
+   "id": "2026.MMP1564",
+   "title": "Cala Maluk, Lampedusa, 18 Dec 2026",
+   "stages": {
+    "seen": {
+     "s": "fail",
+     "t": "Not seen before it hit the rocks, according to reports: the alarm came from a police patrol that saw survivors on the shore.",
+     "src": [
+      [
+       "L'Espresso, 18 Dec 2026",
+       "https://lespresso.it/c/attualita/2026/12/18/naufragio-lampedusa-oggi-18-dicembre-2026/66543"
+      ]
+     ]
+    },
+    "alert": {
+     "s": "open",
+     "t": "Whether any distress call or alert reached a rescue centre is part of the inquiry.",
+     "src": [
+      [
+       "La Sicilia, 19 Dec 2026",
+       "https://www.lasicilia.it/news/cronaca/3099398/naufragio-di-cala-maluk-i-cinque-nodi-dell-inchiesta-cosa-vuole-chiarire-la-procura-di-agrigento.html"
+      ]
+     ]
+    },
+    "rescue": {
+     "s": "fail",
+     "t": "No rescue at sea before the wreck; search and recovery began after the alarm.",
+     "src": [
+      [
+       "L'Espresso, 18 Dec 2026",
+       "https://lespresso.it/c/attualita/2026/12/18/naufragio-lampedusa-oggi-18-dicembre-2026/66543"
+      ]
+     ]
+    },
+    "reached": {
+     "s": "late",
+     "t": "Help reached the survivors on the rocks after the wreck; bodies recovered over the following days.",
+     "src": [
+      [
+       "Adnkronos, 22 Dec 2026",
+       "https://www.adnkronos.com/cronaca/naufragio-a-lampedusa-recuperato-corpo-bimbo_6PWz9SjnFo8t3gLBnaN1t3"
+      ],
+      [
+       "LiveSicilia, 22 Dec 2026",
+       "https://livesicilia.it/naufragio-a-lampedusa-recuperato-corpo-bambino/"
+      ]
+     ]
+    },
+    "account": {
+     "s": "open",
+     "t": "Agrigento prosecutors opened an inquiry for negligent shipwreck against persons unknown; survivors heard from 21 December.",
+     "src": [
+      [
+       "Risoluto, 18 Dec 2026",
+       "https://risoluto.it/lampedusa/naufragio-di-lampedusa-la-procura-di-agrigento-apre-uninchiesta-per-naufragio-colposo"
+      ],
+      [
+       "Calabria News (Adnkronos), 22 Dec 2026",
+       "https://www.calabrianews.it/naufragio-a-lampedusa-recuperato-un-altro-corpo-e-un-bimbo-di-tre-anni/"
+      ]
+     ]
+    }
+   },
+   "questions": "Why the boat was not detected after about 42 hours at sea; whether any alert was sent; how the approach to a rocky shore at night went unseen. Under investigation."
+  },
+  {
+   "id": "2023.MMP0412",
+   "title": "Pylos, Greece, 14 Jun 2023",
+   "stages": {
+    "seen": {
+     "s": "ok",
+     "t": "Seen: monitored by the Greek Coast Guard and a Frontex aircraft for about 15 hours before it sank.",
+     "src": [
+      [
+       "Reuters, 23 May 2025",
+       "https://www.yahoo.com/news/greek-court-charges-17-coast-095100534.html"
+      ],
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ],
+      [
+       "Frontex Serious Incident Report, Dec 2023",
+       "https://rsaegean.org/wp-content/uploads/2024/02/Pylos-Frontex-Incident-Report.pdf"
+      ]
+     ]
+    },
+    "alert": {
+     "s": "ok",
+     "t": "Alerts sent: by Italy's Coast Guard, by Alarm Phone and relayed by Frontex to the Greek authorities.",
+     "src": [
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ],
+      [
+       "Refugee Support Aegean: timeline",
+       "https://rsaegean.org/en/pylos-timeline-archive/"
+      ]
+     ]
+    },
+    "rescue": {
+     "s": "fail",
+     "t": "No rescue operation for about 15 hours after the first alert; two tankers supplied food and water.",
+     "src": [
+      [
+       "Reuters, 23 May 2025",
+       "https://www.yahoo.com/news/greek-court-charges-17-coast-095100534.html"
+      ],
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ],
+      [
+       "Frontex Serious Incident Report, Dec 2023",
+       "https://rsaegean.org/wp-content/uploads/2024/02/Pylos-Frontex-Incident-Report.pdf"
+      ]
+     ]
+    },
+    "reached": {
+     "s": "fail",
+     "t": "The trawler capsized and sank with about 750 people on board; IOM records 104 survivors.",
+     "src": [
+      [
+       "Refugee Support Aegean: Justice for Pylos",
+       "https://rsaegean.org/en/justice-for-the-crime-in-pylos/"
+      ],
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ]
+     ]
+    },
+    "account": {
+     "s": "open",
+     "t": "The Greek Ombudsman (Feb 2025) found indications of criminal offences by coast guard officers; the Piraeus naval court charged 17 officers (May 2025). Key communications were reported missing from the court file.",
+     "src": [
+      [
+       "Govwatch on the Ombudsman's report",
+       "https://govwatch.gr/en/finds/synigoros-toy-politi-endeixeis-diapraxis-toy-egklimatos-tis-ekthesis-apo-stelechi-toy-limenikoy/"
+      ],
+      [
+       "Reuters, 23 May 2025",
+       "https://www.yahoo.com/news/greek-court-charges-17-coast-095100534.html"
+      ],
+      [
+       "Mada Masr, 27 May 2025",
+       "https://www.madamasr.com/en/2025/05/27/news/u/greek-coast-guard-officials-face-criminal-investigation-2-years-after-deadly-shipwreck/"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "2023.MMP0097",
+   "title": "Steccato di Cutro, Calabria, 26 Feb 2023",
+   "stages": {
+    "seen": {
+     "s": "ok",
+     "t": "Seen: a Frontex aircraft sighted the boat at 23:03, hours before the wreck; a satellite call was known to the authorities.",
+     "src": [
+      [
+       "ANSA, 17 Feb 2026",
+       "https://www.ansa.it/calabria/notizie/2026/02/17/processo-sul-naufragio-di-cutro-gli-eventi-ricostruiti-minuto-per-minuto_ceaae860-320c-4f16-b466-3de47fa767e9.html"
+      ],
+      [
+       "CN24TV, Dec 2026",
+       "https://cn24tv.it/news/naufragio-di-cutro-ritardi-meteo-e-soccorsi-mancati-parlano-i-consulenti-delle-ong"
+      ]
+     ]
+    },
+    "alert": {
+     "s": "disp",
+     "t": "Frontex reported the sighting; whether it showed distress is disputed. Leaked documents reported signs of distress about six hours before the wreck.",
+     "src": [
+      [
+       "ANSA, 17 Feb 2026",
+       "https://www.ansa.it/calabria/notizie/2026/02/17/processo-sul-naufragio-di-cutro-gli-eventi-ricostruiti-minuto-per-minuto_ceaae860-320c-4f16-b466-3de47fa767e9.html"
+      ],
+      [
+       "Lighthouse Reports, The Crotone Cover Up, 2 Jun 2023",
+       "https://www.lighthousereports.com/investigation/the-crotone-cover-up/"
+      ]
+     ]
+    },
+    "rescue": {
+     "s": "fail",
+     "t": "Handled as a police interception, not a rescue: the Guardia di Finanza sent two patrol boats to intercept; the event was never classified as search and rescue before the wreck.",
+     "src": [
+      [
+       "Il Post, 30 Jan 2026",
+       "https://www.ilpost.it/2026/01/30/inizia-processo-naufragio-cutro/"
+      ],
+      [
+       "Il Foglio, 2 Mar 2023",
+       "https://www.ilfoglio.it/cronaca/2023/03/02/news/la-strage-di-cutro-e-solo-lultimo-caso-in-cui-al-salvataggio-si-preferisce-lintervento-di-polizia--162346"
+      ],
+      [
+       "Il Post, 30 Jan 2026",
+       "https://www.ilpost.it/2026/01/30/inizia-processo-naufragio-cutro/"
+      ],
+      [
+       "CN24TV, Dec 2026",
+       "https://cn24tv.it/news/naufragio-di-cutro-ritardi-meteo-e-soccorsi-mancati-parlano-i-consulenti-delle-ong"
+      ]
+     ]
+    },
+    "reached": {
+     "s": "fail",
+     "t": "The patrol boats gave up the interception because of the rough sea; according to prosecutors, they neither told the Coast Guard nor kept watch on the boat, which broke up near the shore.",
+     "src": [
+      [
+       "Il Post, 30 Jan 2026",
+       "https://www.ilpost.it/2026/01/30/inizia-processo-naufragio-cutro/"
+      ]
+     ]
+    },
+    "account": {
+     "s": "open",
+     "t": "Six officers (four Guardia di Finanza, two Coast Guard) are on trial in Crotone for manslaughter and culpable shipwreck; prosecutors allege poor coordination and errors in exchanging information. Trial opened in January 2026.",
+     "src": [
+      [
+       "Il Post, 30 Jan 2026",
+       "https://www.ilpost.it/2026/01/30/inizia-processo-naufragio-cutro/"
+      ],
+      [
+       "Il Sole 24 Ore, Dec 2026",
+       "https://ilsole24ore.com/art/migranti-mediterraneo-12-anni-oltre-35mila-vittime-AJbH1XqC"
+      ],
+      [
+       "Pressenza, Dec 2026",
+       "https://www.pressenza.com/it/2026/12/processo-naufragio-cutro-i-non-ricordo-di-ligas-sulla-chat-di-frontex/"
+      ],
+      [
+       "Il Crotonese, 18 Sep 2026",
+       "https://www.ilcrotonese.it/2026/09/18/naufragio-cutro-lequipaggio-il-radar-non-ha-battuto-nulla/1738030/"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "2021.MMP00284",
+   "title": "Off Libya, 22 Apr 2021",
+   "stages": {
+    "seen": {
+     "s": "ok",
+     "t": "Seen: a Frontex plane, deployed at Italy's request, spotted the boat in distress on 21 April.",
+     "src": [
+      [
+       "AP investigation, via Al Jazeera, 4 May 2021",
+       "https://www.aljazeera.com/news/2021/5/4/deaths-at-sea-highlight-failings-in-europe-migration-policy"
+      ],
+      [
+       "Border Forensics with Alarm Phone, Jul 2021",
+       "https://www.arci.it/app/uploads/2021/07/Esposto_ricostruzione_border_forensics.pdf"
+      ]
+     ]
+    },
+    "alert": {
+     "s": "late",
+     "t": "Alarm Phone alerted the Libyan, Italian and Maltese rescue centres; Italy replied more than four hours later, Libya was reached five hours after the first alert, Malta never replied.",
+     "src": [
+      [
+       "AP investigation, via Al Jazeera, 4 May 2021",
+       "https://www.aljazeera.com/news/2021/5/4/deaths-at-sea-highlight-failings-in-europe-migration-policy"
+      ]
+     ]
+    },
+    "rescue": {
+     "s": "fail",
+     "t": "No rescue came on 21 April; the Libyan coast guard searched with one vessel and turned back. A Frontex mayday went out more than nine hours after the first alerts.",
+     "src": [
+      [
+       "AP investigation, via Al Jazeera, 4 May 2021",
+       "https://www.aljazeera.com/news/2021/5/4/deaths-at-sea-highlight-failings-in-europe-migration-policy"
+      ]
+     ]
+    },
+    "reached": {
+     "s": "fail",
+     "t": "Merchant ships and the Ocean Viking found the wreck on 22 April with at least 10 bodies; authorities never recovered them.",
+     "src": [
+      [
+       "AP investigation, via Al Jazeera, 4 May 2021",
+       "https://www.aljazeera.com/news/2021/5/4/deaths-at-sea-highlight-failings-in-europe-migration-policy"
+      ]
+     ]
+    },
+    "account": {
+     "s": "open",
+     "t": "The reconstruction by Border Forensics and Alarm Phone supported a legal complaint in Italy.",
+     "src": [
+      [
+       "Border Forensics with Alarm Phone, Jul 2021",
+       "https://www.arci.it/app/uploads/2021/07/Esposto_ricostruzione_border_forensics.pdf"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "2015.MMP00108",
+   "title": "Channel of Sicily, 18 Apr 2015",
+   "stages": {
+    "seen": {
+     "s": "ok",
+     "t": "Located by the Italian Coast Guard after a distress call.",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ],
+      [
+       "AP, 21 Apr 2015",
+       "https://www.mississippifreepress.org/?p=111955"
+      ]
+     ]
+    },
+    "alert": {
+     "s": "ok",
+     "t": "The Coast Guard relayed the call to the nearest ship, the container ship King Jacob.",
+     "src": [
+      [
+       "AP, 21 Apr 2015",
+       "https://www.mississippifreepress.org/?p=111955"
+      ],
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ]
+     ]
+    },
+    "rescue": {
+     "s": "late",
+     "t": "Rescue was left to a merchant ship: the overcrowded fishing boat collided with it and capsized. An investigation argues the end of the state rescue operation left rescue to merchant ships.",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ],
+      [
+       "Reuters, 21 Apr 2015",
+       "https://jordantimes.com/node/263878"
+      ],
+      [
+       "Forensic Oceanography, Death by Rescue, 18 Apr 2016",
+       "https://content.forensic-architecture.org/wp-content/uploads/2023/04/2016_Report_Death-By-Rescue.pdf"
+      ]
+     ]
+    },
+    "reached": {
+     "s": "fail",
+     "t": "About 850 to 1,100 people were on board; IOM records 28 survivors.",
+     "src": [
+      [
+       "UNHCR, 21 Apr 2015",
+       "https://www.unhcr.org/mt/?p=3250"
+      ],
+      [
+       "AP via VOA, Jan 2019",
+       "https://www.voanews.com/a/mediterranean-africa-italy-deadliest-shipwreck-just-got-deadlier/4709033.html"
+      ]
+     ]
+    },
+    "account": {
+     "s": "late",
+     "t": "Catania prosecutors investigated; two survivors who had steered the boat were convicted in 2016 (both said they had been made to steer).",
+     "src": [
+      [
+       "Associated Press, 19 Apr 2015",
+       "https://www.washingtontimes.com/news/2015/apr/19/survivor-smugglers-locked-hundreds-in-hold-of-caps/"
+      ],
+      [
+       "Reuters, 21 Apr 2015",
+       "https://jordantimes.com/node/263878"
+      ],
+      [
+       "Al Jazeera, 14 Dec 2016",
+       "https://www.aljazeera.com/news/2016/12/14/italy-jails-boat-captain-for-2015-refugee-deaths"
+      ],
+      [
+       "CBS News, Dec 2016",
+       "https://cbsnews.com/news/italy-migrant-ship-captain-crew-prison-mediterranean-sinking"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "patterns": [
+  {
+   "k": "seen_not_rescued",
+   "t": "Seen, but not rescued. In three of these five cases the boat was seen by aircraft or coast guards hours before it sank (Pylos about 15 hours, Cutro several hours, Libya 2021 a day).",
+   "ids": [
+    "2023.MMP0412",
+    "2023.MMP0097",
+    "2021.MMP00284"
+   ]
+  },
+  {
+   "k": "classification",
+   "t": "How a sighting is classified decides the response. At Cutro the boat was handled as a police interception and never as a search and rescue case; at Pylos no rescue operation was launched while the boat was being monitored.",
+   "ids": [
+    "2023.MMP0097",
+    "2023.MMP0412"
+   ]
+  },
+  {
+   "k": "alerts",
+   "t": "Alerts that wait for an answer. In 2021, replies to Alarm Phone's alert took four to five hours, one centre never replied and the mayday came nine hours later.",
+   "ids": [
+    "2021.MMP00284"
+   ]
+  },
+  {
+   "k": "means",
+   "t": "Who is sent, and whether they can reach the boat. Rescue left to a merchant ship (2015); patrol boats that gave up in rough sea (Cutro); a single coast guard vessel that turned back (2021).",
+   "ids": [
+    "2015.MMP00108",
+    "2023.MMP0097",
+    "2021.MMP00284"
+   ]
+  },
+  {
+   "k": "unseen",
+   "t": "Boats that are never seen. Cala Maluk arrived at a rocky shore at night after about 42 hours at sea without being detected; how is under investigation.",
+   "ids": [
+    "2026.MMP1564"
+   ]
+  },
+  {
+   "k": "accountability",
+   "t": "Slow accountability. Charges against officers came two to three years after Pylos and Cutro; boat drivers are usually the first prosecuted.",
+   "ids": [
+    "2023.MMP0412",
+    "2023.MMP0097",
+    "2015.MMP00108"
+   ]
+  }
+ ]
+}

@@ -628,5 +628,22 @@
  "fd_more": "Show more",
  "evd_full": "Full record",
  "evd_loc": "Locator map: {p}",
- "nav_questions": "Questions and answers"
+ "nav_questions": "Questions and answers",
+ "hc_tag": "Where help broke down",
+ "hc_h": "The chain of help, step by step",
+ "hc_p": "For the wrecks that inquiries, courts or investigations have reconstructed: was the boat seen, was an alert raised, was a rescue ordered, did help reach the people, and has anyone been held to account. Seeing where the chain broke shows where decisions could change.",
+ "hc_pat_h": "What these cases have in common",
+ "hc_note": "Each status is what the cited inquiries, courts, investigations or reports say, not the atlas's own judgement. Cases under investigation are marked as such and updated weekly.",
+ "hc_seen": "Seen",
+ "hc_alert": "Alert raised",
+ "hc_rescue": "Rescue ordered",
+ "hc_reached": "Help reached them",
+ "hc_account": "Accountability",
+ "hc_s_ok": "Happened",
+ "hc_s_late": "Late or partial",
+ "hc_s_fail": "Did not happen",
+ "hc_s_disp": "Disputed",
+ "hc_s_open": "Under investigation",
+ "hc_detail": "What the sources say, step by step",
+ "hc_q": "Open questions:"
 }

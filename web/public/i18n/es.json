@@ -628,5 +628,22 @@
  "fd_more": "Mostrar más",
  "evd_full": "Registro completo",
  "evd_loc": "Mapa de ubicación: {p}",
- "nav_questions": "Preguntas y respuestas"
+ "nav_questions": "Preguntas y respuestas",
+ "hc_tag": "Dónde falló la ayuda",
+ "hc_h": "La cadena del rescate, paso a paso",
+ "hc_p": "Para los naufragios reconstruidos por investigaciones oficiales, tribunales o investigaciones independientes: se vio la embarcación, se dio la alerta, se ordenó un rescate, llegó la ayuda a las personas, alguien ha rendido cuentas. Ver dónde se rompió la cadena muestra dónde podrían cambiar las decisiones.",
+ "hc_pat_h": "Qué tienen en común estos casos",
+ "hc_note": "Cada estado recoge lo que dicen las investigaciones, tribunales o informes citados, no un juicio del atlas. Los casos aún en investigación se marcan como tales y se actualizan cada semana. Los detalles están en inglés.",
+ "hc_seen": "Avistada",
+ "hc_alert": "Alerta dada",
+ "hc_rescue": "Rescate ordenado",
+ "hc_reached": "Llegó la ayuda",
+ "hc_account": "Responsabilidades",
+ "hc_s_ok": "Ocurrió",
+ "hc_s_late": "Tarde o parcial",
+ "hc_s_fail": "No ocurrió",
+ "hc_s_disp": "Disputado",
+ "hc_s_open": "En investigación",
+ "hc_detail": "Qué dicen las fuentes, paso a paso",
+ "hc_q": "Preguntas abiertas:"
 }

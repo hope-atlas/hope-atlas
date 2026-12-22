@@ -628,5 +628,22 @@
  "fd_more": "Mostra altri",
  "evd_full": "Scheda completa",
  "evd_loc": "Mappa di localizzazione: {p}",
- "nav_questions": "Domande e risposte"
+ "nav_questions": "Domande e risposte",
+ "hc_tag": "Dove si è rotto l'aiuto",
+ "hc_h": "La catena dei soccorsi, passo per passo",
+ "hc_p": "Per i naufragi ricostruiti da inchieste, tribunali o indagini indipendenti: la barca è stata vista, è stato dato l'allarme, è stato ordinato un soccorso, l'aiuto è arrivato alle persone, qualcuno ne ha risposto. Vedere dove la catena si è rotta mostra dove le decisioni potrebbero cambiare.",
+ "hc_pat_h": "Cosa hanno in comune questi casi",
+ "hc_note": "Ogni stato riporta ciò che dicono le inchieste, i tribunali, le indagini o i resoconti citati, non un giudizio dell'atlante. I casi ancora in indagine sono indicati come tali e aggiornati ogni settimana. I dettagli sono in inglese.",
+ "hc_seen": "Avvistata",
+ "hc_alert": "Allarme dato",
+ "hc_rescue": "Soccorso ordinato",
+ "hc_reached": "Aiuto arrivato",
+ "hc_account": "Responsabilità",
+ "hc_s_ok": "Avvenuto",
+ "hc_s_late": "In ritardo o parziale",
+ "hc_s_fail": "Non avvenuto",
+ "hc_s_disp": "Contestato",
+ "hc_s_open": "In indagine",
+ "hc_detail": "Cosa dicono le fonti, passo per passo",
+ "hc_q": "Domande aperte:"
 }

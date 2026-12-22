@@ -162,6 +162,7 @@
     $('#inc-sat').replaceChildren(H.satViewer(D.sat, D.r.date), H.satLinks(D.r)); $('#inc-img').replaceChildren(H.imagery(D.img));
     const cw = $('#inc-cw-sec'); if (cw) { const X = D.tl && D.tl.crossing; cw.hidden = !X; if (X) { const box = $('#inc-cw'); const old = box.nextElementSibling; if (old && old.classList.contains('legend')) old.remove();
       requestAnimationFrame(() => { const km = H.crossing(box, X); $('#inc-cw-note').textContent = H.t('cw_note', { km: H.nf(km || 0) }) + (X.flights && X.flights.length ? '' : ' ' + H.t('cw_noflights')) + (X.note ? ' ' + X.note : ''); }); } }
+    const hs = $('#inc-hc-sec'); if (hs) { hs.hidden = !D.hc; if (D.hc) $('#inc-hc').replaceChildren(H.helpChain([D.hc], { single: true })); }
     const is = $('#inc-inv-sec'); if (is) { is.hidden = !(D.inv && D.inv.length); $('#inc-inv').replaceChildren(H.investigations(D.inv)); }
     const sh = $('#inc-sat-none'); if (sh) sh.hidden = D.sat.length > 0;
     const src = $('#inc-src'); src.replaceChildren(H.sourceLinks(D.r, D.links));
@@ -194,10 +195,10 @@
     const r = inc.rows.find((x) => x.id === id);
     if (!r) { const a = el('a', null, H.t('inc_back')); a.href = './#explore'; $('#inc').replaceChildren(el('h1', null, H.t('inc_notfound')), el('p', null, ''), a); return; }
     const opt = (u) => H.loadJSON(u).catch(() => null);
-    const [tl, near, img, law, links, deps, countries, srcSt, resp, sat, inv] = await Promise.all([opt('data/timelines.json'), opt('data/nearby_ships.json'), opt('data/imagery.json'), opt('data/law_actors.json'), opt('data/link_status.json'), opt('data/departures.json'), opt('data/countries.json'), opt('data/source_status.json'), opt('data/response.json'), opt('data/satcrops.json'), opt('data/investigations.json')]);
+    const [tl, near, img, law, links, deps, countries, srcSt, resp, sat, inv, hc] = await Promise.all([opt('data/timelines.json'), opt('data/nearby_ships.json'), opt('data/imagery.json'), opt('data/law_actors.json'), opt('data/link_status.json'), opt('data/departures.json'), opt('data/countries.json'), opt('data/source_status.json'), opt('data/response.json'), opt('data/satcrops.json'), opt('data/investigations.json'), opt('data/help_chain.json')]);
     const R = 6371, rad = Math.PI / 180, dist = (a, b) => 2 * R * Math.asin(Math.sqrt(Math.sin((b.lat - a.lat) * rad / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2));
     D = { r, land, F, law, links, countries, srcSt, resp, sat: ((sat && sat.entries) || []).filter((e) => e.incident_id === id), inv: inv && (inv.items || []).filter((x) => x.incidents.includes(id)), invAbout: inv && inv.about, dep: deps && deps.incidents && deps.incidents[id],
-      tl: tl && (tl.entries || []).find((e) => e.incident_id === id),
+      tl: tl && (tl.entries || []).find((e) => e.incident_id === id), hc: hc && (hc.cases || []).find((c) => c.id === id),
       near: near && near.incidents && near.incidents[id],
       img: img && (img.entries || []).filter((e) => e.incident_id === id),
       around: r.lat == null || r.coord_flag ? [] : inc.rows.filter((x) => x.id !== id && x.lat != null && !x.coord_flag).map((x) => ({ r: x, km: dist(r, x) })).filter((d) => d.km <= 25) };

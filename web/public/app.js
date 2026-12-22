@@ -516,6 +516,22 @@
   }
 
   // ------------------------------------------------------------ evidence: wrecks seen from space or rebuilt by independent investigations
+  // ------------------------------------------------------------ where the chain of help broke (After the sea)
+  function helpChain() {
+    const el = $('#hc-cases'); if (!el || !D.hc) return;
+    el.replaceChildren(H.helpChain(D.hc.cases));
+    const lg = $('#hc-legend'); lg.replaceChildren();
+    ['ok', 'late', 'fail', 'disp', 'open'].forEach((s) => { const sp = document.createElement('span'); sp.className = 'hc-st hc-' + s; sp.textContent = { ok: '●', late: '!', fail: '✕', disp: '?', open: '…' }[s] + ' ' + H.t('hc_s_' + s); lg.append(sp); });
+    const ul = $('#hc-pat'); ul.replaceChildren();
+    const byId = new Map(D.hc.cases.map((c) => [c.id, c]));
+    D.hc.patterns.forEach((p) => {
+      const li = document.createElement('li'); li.append(p.t + ' ');
+      const m = document.createElement('span'); m.className = 'm';
+      p.ids.forEach((id, i) => { const a = document.createElement('a'); a.href = H.recUrl(id); a.textContent = (byId.get(id) || { title: id }).title.split(',')[0]; m.append(i ? ' · ' : '', a); });
+      li.append(m); ul.append(li);
+    });
+  }
+
   // ------------------------------------------------------------ find an incident (search and list, within the filters)
   const fold = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let fdShown = 12, fdKey = '';
@@ -644,7 +660,7 @@
     document.querySelectorAll('.chip[data-route] .sw').forEach((s) => (s.style.background = H.col(s.parentElement.dataset.route)));
     const years = [...new Set(D.inc.map((d) => d.year))].sort();
     ['#yfrom', '#yto'].forEach((id) => { const s = $(id); s.replaceChildren(...years.map((yy) => new Option(String(yy), String(yy)))); });
-    [evidence, renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartSize, chartInvisible, chartOrigin, chartQuality, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer, () => window.HW && HW.render(), () => window.HM && HM.render(D, (document.querySelector('#tabs [aria-selected=true]') || {}).dataset?.tab)].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
+    [evidence, helpChain, renderLaw, renderPeople, renderRescue, () => H.markDown(document.body, D.srcSt), tableIssues, tableGaps, chartWeather, chartSize, chartInvisible, chartOrigin, chartQuality, tableOutlook, tableEstimates, tableDeadliest, redrawExplorer, () => window.HW && HW.render(), () => window.HM && HM.render(D, (document.querySelector('#tabs [aria-selected=true]') || {}).dataset?.tab)].forEach((f) => { try { f(); } catch (e) { console.error(f.name, e); } });
   }
 
   function wire() {
@@ -693,6 +709,7 @@
     H.loadJSON('data/source_status.json').then((x) => { D.srcSt = x; H.markDown(document.body, x); }).catch(() => {});
     H.loadJSON('data/response.json').then((x) => { D.resp = x; renderRescue(); }).catch(() => {});
     H.loadJSON('data/patterns.json').then((x) => { D.pat = x; window.HM && HM.render(D, 'planning'); window.HW && HW.render(); }).catch(() => {});
+    H.loadJSON('data/help_chain.json').then((x) => { D.hc = x; helpChain(); }).catch(() => {});
     Promise.all([H.loadJSON('data/satcrops.json').catch(() => null), H.loadJSON('data/investigations.json').catch(() => null)]).then(([s, i]) => { D.satc = s; D.inv = i; evidence(); });
     H.loadJSON('data/context.json').then((x) => { D.ctx = x; window.HM && HM.render(D, 'planning'); }).catch(() => {});
     H.loadJSON('data/changes.json').then((c) => { D.changes = c; tableIssues(); }).catch(() => {});
