@@ -100,6 +100,21 @@
      ]
     },
     {
+     "when": "2026-12-16/17",
+     "who": "Frontex aircraft Eagle 3 and Eagle 6",
+     "what": "Flight-tracking analysis by JL Project (ADS-B data) shows the two Frontex aircraft flying repeatedly over areas and at times compatible with the boat's route; it cannot say whether they saw this boat, and aircraft with transponders off do not appear.",
+     "src": [
+      [
+       "Valigia Blu, 22 Dec 2026",
+       "https://www.valigiablu.it/cala-maluk-naufragio-piantedosi-lampedusa/"
+      ],
+      [
+       "Fanpage, Dec 2026",
+       "https://fanpage.it/attualita/cosa-e-successo-vicino-cala-maluk-a-lampedusa-e-di-chi-e-la-competenza-del-soccorso-migranti-in-mare"
+      ]
+     ]
+    },
+    {
      "when": "2026-12-21",
      "who": "Agrigento prosecutor's office",
      "what": "The first survivors are heard by the prosecutors.",
@@ -130,6 +145,29 @@
       [
        "La Sintesi, 22 Dec 2026",
        "https://lasintesi.online/naufragio-a-lampedusa-sale-a-20-il-bilancio-delle-vittime-recuperato-il-corpo-di-un-bimbo-di-tre-anni/"
+      ]
+     ]
+    },
+    {
+     "when": "2026-12-20/21",
+     "who": "Frontex",
+     "what": "Frontex tells Corriere della Sera that its aircraft spotted about 348 people in nine events in the Lampedusa area on 17–18 December and passed the information to the Italian rescue coordination centre, stressing it has no mandate to coordinate rescues. It does not say whether this boat was one of them. The Agrigento prosecutors will request the Eagle 3 and Eagle 6 mission logs for 16–17 December.",
+     "src": [
+      [
+       "FRV News (reporting Corriere della Sera), Dec 2026",
+       "https://www.frvnewsmagazine.com/lampedusa-frontex-segnalati-immediatamente-348-migranti-in-mare-ma-il-coordinamento-dei-soccorsi-spetta-allitalia"
+      ],
+      [
+       "Il Fatto Quotidiano, 22 Dec 2026",
+       "https://www.ilfattoquotidiano.it/2026/12/22/naufragio-lampedusa-scandura-pattugliamenti-libici-notizie/8609858/"
+      ],
+      [
+       "Vita, Dec 2026",
+       "https://vita.it/lampedusa-nei-giorni-di-cala-maluk-le-ong-hanno-salvato-362-persone"
+      ],
+      [
+       "Valigia Blu, 22 Dec 2026",
+       "https://www.valigiablu.it/cala-maluk-naufragio-piantedosi-lampedusa/"
       ]
      ]
     }
@@ -214,16 +252,34 @@
      "note": "Not yet public."
     },
     "ships_seen": {
-     "status": "unknown",
-     "note": "Not yet public."
+     "status": "known",
+     "value": "Frontex aircraft Eagle 3 and Eagle 6 flew over areas compatible with the route (flight tracking); Frontex reports nine sightings (about 348 people) on 17–18 December without saying whether this boat was among them. Under investigation.",
+     "src": [
+      [
+       "Valigia Blu, 22 Dec 2026",
+       "https://www.valigiablu.it/cala-maluk-naufragio-piantedosi-lampedusa/"
+      ],
+      [
+       "FRV News (reporting Corriere della Sera), Dec 2026",
+       "https://www.frvnewsmagazine.com/lampedusa-frontex-segnalati-immediatamente-348-migranti-in-mare-ma-il-coordinamento-dei-soccorsi-spetta-allitalia"
+      ],
+      [
+       "Fanpage, Dec 2026",
+       "https://fanpage.it/attualita/cosa-e-successo-vicino-cala-maluk-a-lampedusa-e-di-chi-e-la-competenza-del-soccorso-migranti-in-mare"
+      ]
+     ]
     },
     "investigation": {
      "status": "known",
-     "value": "Agrigento prosecutor's office: negligent shipwreck, against persons unknown",
+     "value": "Agrigento prosecutor's office: culpable shipwreck and facilitation of illegal immigration, against persons unknown; Frontex mission logs for Eagle 3 and Eagle 6 requested.",
      "src": [
       [
        "Risoluto, 18 Dec 2026",
        "https://risoluto.it/lampedusa/naufragio-di-lampedusa-la-procura-di-agrigento-apre-uninchiesta-per-naufragio-colposo"
+      ],
+      [
+       "Valigia Blu, 22 Dec 2026",
+       "https://www.valigiablu.it/cala-maluk-naufragio-piantedosi-lampedusa/"
       ]
      ]
     },
@@ -253,7 +309,7 @@
     },
     "people_on_board": {
      "status": "known",
-     "value": "About 50 according to survivors (N+); 49 according to Domani. Reported dead, missing and survivors (20 + 2 + 32 = 54) do not yet add up to either figure.",
+     "value": "Reports differ: about 50 according to survivors (N+); 49 (Domani); 55 in early reconstructions (Valigia Blu). Reported dead, missing and survivors (20 + 2 + 32 = 54) do not yet match all of them.",
      "src": [
       [
        "N+ (Mexico), 18 Dec 2026",
@@ -266,6 +322,10 @@
       [
        "Adnkronos, 22 Dec 2026",
        "https://www.adnkronos.com/cronaca/naufragio-a-lampedusa-recuperato-corpo-bimbo_6PWz9SjnFo8t3gLBnaN1t3"
+      ],
+      [
+       "Valigia Blu, 22 Dec 2026",
+       "https://www.valigiablu.it/cala-maluk-naufragio-piantedosi-lampedusa/"
       ]
      ]
     },
@@ -358,7 +418,7 @@
      }
     ],
     "flights": [],
-    "note": "Only versions with a public source are drawn. Other versions reported in the press will be added once a public source is available."
+    "note": "Only versions with a public source are drawn. Other versions reported in the press will be added once a public source is available. Flight tracking (JL Project, reported by Valigia Blu) places Frontex aircraft Eagle 3 and Eagle 6 over areas compatible with the route on 16–17 December; exact times are not published, so they are not drawn."
    }
   },
   {

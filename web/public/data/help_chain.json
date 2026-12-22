@@ -13,12 +13,20 @@
    "title": "Cala Maluk, Lampedusa, 18 Dec 2026",
    "stages": {
     "seen": {
-     "s": "fail",
-     "t": "Not seen before it hit the rocks, according to reports: the alarm came from a police patrol that saw survivors on the shore.",
+     "s": "open",
+     "t": "Not seen from the shore before the wreck: the alarm came from a police patrol. Frontex aircraft flew over areas compatible with the route and report nine sightings (about 348 people) on 17–18 December, without saying whether this boat was among them; prosecutors have requested the Eagle 3 and Eagle 6 logs.",
      "src": [
       [
        "L'Espresso, 18 Dec 2026",
        "https://lespresso.it/c/attualita/2026/12/18/naufragio-lampedusa-oggi-18-dicembre-2026/66543"
+      ],
+      [
+       "FRV News (reporting Corriere della Sera), Dec 2026",
+       "https://www.frvnewsmagazine.com/lampedusa-frontex-segnalati-immediatamente-348-migranti-in-mare-ma-il-coordinamento-dei-soccorsi-spetta-allitalia"
+      ],
+      [
+       "Valigia Blu, 22 Dec 2026",
+       "https://www.valigiablu.it/cala-maluk-naufragio-piantedosi-lampedusa/"
       ]
      ]
     },
@@ -71,7 +79,7 @@
      ]
     }
    },
-   "questions": "Why the boat was not detected after about 42 hours at sea; whether any alert was sent; how the approach to a rocky shore at night went unseen. Under investigation."
+   "questions": "Whether Frontex aircraft or anyone else saw this boat during about 40 hours at sea, and who was told; whether any alert was sent; how it reached a rocky shore at night unseen. Under investigation."
   },
   {
    "id": "2023.MMP0412",
