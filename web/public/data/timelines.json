@@ -9,7 +9,7 @@
    "detected_note": "Reported as not intercepted before it hit the rocks; the Agrigento prosecutor's inquiry is examining how.",
    "alert_to_authorities": "unknown",
    "alert_note": "Whether any distress call reached Alarm Phone or a rescue centre is part of the investigation.",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "steps": [
     {
      "when": "2026-12-16 (dawn)",
@@ -81,6 +81,55 @@
       [
        "Risoluto, 18 Dec 2026",
        "https://risoluto.it/lampedusa/naufragio-di-lampedusa-la-procura-di-agrigento-apre-uninchiesta-per-naufragio-colposo"
+      ]
+     ]
+    },
+    {
+     "when": "2026-12-19",
+     "who": "Fire brigade divers, Coast Guard",
+     "what": "Four more bodies recovered (a boy, a girl, a man and a woman): 19 dead, 3 still missing according to survivors.",
+     "src": [
+      [
+       "ANSA via L'Adige, 19 Dec 2026",
+       "https://www.ladige.it/attualita/naufragio-lampedusa-tre-migranti-mancano-allappello-bs6sijq8"
+      ],
+      [
+       "Euronews, 19 Dec 2026",
+       "https://it.euronews.com/2026/12/19/tragedia-a-lampedusa-numero-dei-migranti-morti-sale-a-19-ancora-tre-dispersi"
+      ]
+     ]
+    },
+    {
+     "when": "2026-12-21",
+     "who": "Agrigento prosecutor's office",
+     "what": "The first survivors are heard by the prosecutors.",
+     "src": [
+      [
+       "Calabria News (Adnkronos), 22 Dec 2026",
+       "https://www.calabrianews.it/naufragio-a-lampedusa-recuperato-un-altro-corpo-e-un-bimbo-di-tre-anni/"
+      ]
+     ]
+    },
+    {
+     "when": "2026-12-22, about 11:00",
+     "who": "Coast Guard",
+     "what": "A Coast Guard patrol boat recovers the body of a child of about three, between Cala Maluk and Grottacce: 20 dead. The 32 survivors have been moved to Porto Empedocle. One outlet reported a 21st body; another reports that sighting as negative.",
+     "src": [
+      [
+       "Adnkronos, 22 Dec 2026",
+       "https://www.adnkronos.com/cronaca/naufragio-a-lampedusa-recuperato-corpo-bimbo_6PWz9SjnFo8t3gLBnaN1t3"
+      ],
+      [
+       "Italpress via Radio Time, 22 Dec 2026",
+       "https://www.radiotime.it/2026/12/22/recuperato-il-corpo-di-un-altro-bimbo-a-lampedusa-le-vittime-del-naufragio-di-migranti-salgono-a-20/"
+      ],
+      [
+       "NewSicilia, 22 Dec 2026",
+       "https://newsicilia.it/cala-maluk/cronaca/naufragio-di-cala-maluk-salgono-a-21-le-vittime-recuperati-altri-due-corpi-a-lampedusa-uno-e-un-bambino-di-3-anni/1132344/"
+      ],
+      [
+       "La Sintesi, 22 Dec 2026",
+       "https://lasintesi.online/naufragio-a-lampedusa-sale-a-20-il-bilancio-delle-vittime-recuperato-il-corpo-di-un-bimbo-di-tre-anni/"
       ]
      ]
     }
@@ -180,11 +229,15 @@
     },
     "testimony": {
      "status": "known",
-     "value": "Police began questioning the 32 survivors on Lampedusa",
+     "value": "Police began questioning the 32 survivors on Lampedusa; the prosecutors heard the first survivors on 21 December. Survivors moved to Porto Empedocle.",
      "src": [
       [
        "Beloud, 19 Dec 2026",
        "https://beloud.com/news/153257058"
+      ],
+      [
+       "Calabria News (Adnkronos), 22 Dec 2026",
+       "https://www.calabrianews.it/naufragio-a-lampedusa-recuperato-un-altro-corpo-e-un-bimbo-di-tre-anni/"
       ]
      ]
     },
@@ -200,11 +253,19 @@
     },
     "people_on_board": {
      "status": "known",
-     "value": "About 50, according to survivors",
+     "value": "About 50 according to survivors (N+); 49 according to Domani. Reported dead, missing and survivors (20 + 2 + 32 = 54) do not yet add up to either figure.",
      "src": [
       [
        "N+ (Mexico), 18 Dec 2026",
        "https://www.nmas.com.mx/sociedad/migracion/mueren-14-migrantes-al-encallar-su-embarcacion-frente-a-lampedusa-italia/"
+      ],
+      [
+       "Domani, Dec 2026",
+       "https://www.editorialedomani.it/fatti/la-strage-dei-bambini-giorno-di-lutto-a-lampedusa-nella-notte-soccorse-133-persone-rrwj3qma"
+      ],
+      [
+       "Adnkronos, 22 Dec 2026",
+       "https://www.adnkronos.com/cronaca/naufragio-a-lampedusa-recuperato-corpo-bimbo_6PWz9SjnFo8t3gLBnaN1t3"
       ]
      ]
     },
@@ -234,15 +295,31 @@
     },
     "toll": {
      "status": "known",
-     "value": "14 dead (8 women and 6 children aged 5 to 10) and 2 or 3 missing; 32 survivors. Later reports give higher totals.",
+     "value": "20 dead and 2 missing as of 22 December (child of about three recovered that morning); 32 survivors. Earlier: 14 dead on 18 December, 19 dead and 3 missing on 19 December. One outlet reported 21 dead on 22 December; another reports the second sighting as negative.",
      "src": [
       [
-       "L'Espresso, 18 Dec 2026",
-       "https://lespresso.it/c/attualita/2026/12/18/naufragio-lampedusa-oggi-18-dicembre-2026/66543"
+       "Adnkronos, 22 Dec 2026",
+       "https://www.adnkronos.com/cronaca/naufragio-a-lampedusa-recuperato-corpo-bimbo_6PWz9SjnFo8t3gLBnaN1t3"
       ],
       [
-       "N+ (Mexico), 18 Dec 2026",
-       "https://www.nmas.com.mx/sociedad/migracion/mueren-14-migrantes-al-encallar-su-embarcacion-frente-a-lampedusa-italia/"
+       "LiveSicilia, 22 Dec 2026",
+       "https://livesicilia.it/naufragio-a-lampedusa-recuperato-corpo-bambino/"
+      ],
+      [
+       "Italpress via Radio Time, 22 Dec 2026",
+       "https://www.radiotime.it/2026/12/22/recuperato-il-corpo-di-un-altro-bimbo-a-lampedusa-le-vittime-del-naufragio-di-migranti-salgono-a-20/"
+      ],
+      [
+       "NewSicilia, 22 Dec 2026",
+       "https://newsicilia.it/cala-maluk/cronaca/naufragio-di-cala-maluk-salgono-a-21-le-vittime-recuperati-altri-due-corpi-a-lampedusa-uno-e-un-bambino-di-3-anni/1132344/"
+      ],
+      [
+       "La Sintesi, 22 Dec 2026",
+       "https://lasintesi.online/naufragio-a-lampedusa-sale-a-20-il-bilancio-delle-vittime-recuperato-il-corpo-di-un-bimbo-di-tre-anni/"
+      ],
+      [
+       "ANSA via L'Adige, 19 Dec 2026",
+       "https://www.ladige.it/attualita/naufragio-lampedusa-tre-migranti-mancano-allappello-bs6sijq8"
       ]
      ]
     }
