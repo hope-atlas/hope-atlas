@@ -248,7 +248,7 @@ def main():
     inc = json.loads((PUB / "data/incidents.json").read_text())["rows"]
     dicts = {L: json.loads((PUB / f"i18n/{L}.json").read_text()) for L in LANGS}
     ver = "1.0"
-    m = re.search(r'"version":\s*"v?([\d.]+)"', (PUB.parent.parent / ".zenodo.json").read_text())
+    m = re.search(r"version:\s*'([\d.]+)'", (PUB / "site.js").read_text())
     if m:
         ver = m.group(1)
     st = stats(inc)

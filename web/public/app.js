@@ -1,6 +1,6 @@
 /* HOPE Atlas public site. Data: data/*.json produced by the open pipeline. */
 (function () {
-  const VERSION = '1.0';
+  const VERSION = (window.HOPE_SITE && window.HOPE_SITE.version) || '';
   const S = { from: '2014-01-01', to: '2099-12-31', routes: new Set(H.ROUTES), min: 1, q: 'all', mode: 'dots', routesLayer: false, hot: 'all', links: true, focus: null, zoom: null, corridor: null, max: 1e9, month: null };
   let D = null; // loaded data
   const qmax = (q) => Math.max(...String(q).split(',').map(Number).filter((n) => !isNaN(n)));
