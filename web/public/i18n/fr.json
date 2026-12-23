@@ -654,5 +654,6 @@
  "ng_g_hotline": "Ligne d'alerte",
  "ng_g_past": "Anciens navires de sauvetage, plus en mer",
  "ng_iom": "Citée comme source dans {n} fiches de l'OIM",
- "ng_note": "« Citée comme source » compte les fiches de l'OIM qui nomment l'organisation parmi leurs sources ; cela ne veut pas dire qu'elle a effectué chaque sauvetage. Organisations et chiffres tels que publiés par chacune et par l'Agence des droits fondamentaux de l'UE ; vérifiés le 22 décembre 2026."
+ "ng_note": "« Citée comme source » compte les fiches de l'OIM qui nomment l'organisation parmi leurs sources ; cela ne veut pas dire qu'elle a effectué chaque sauvetage. Organisations et chiffres tels que publiés par chacune et par l'Agence des droits fondamentaux de l'UE ; vérifiés le 22 décembre 2026.",
+ "xen_note": "Certaines parties de cette section ne sont disponibles qu'en anglais."
 }

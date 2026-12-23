@@ -654,5 +654,6 @@
  "ng_g_hotline": "Línea de alerta",
  "ng_g_past": "Antiguos barcos de rescate, ya fuera del mar",
  "ng_iom": "Citada como fuente en {n} registros de la OIM",
- "ng_note": "«Citada como fuente» cuenta los registros de la OIM que nombran a la organización entre sus fuentes; no significa que realizara cada rescate. Organizaciones y cifras tal como las publican cada una y la Agencia de Derechos Fundamentales de la UE; verificado el 22 de diciembre de 2026."
+ "ng_note": "«Citada como fuente» cuenta los registros de la OIM que nombran a la organización entre sus fuentes; no significa que realizara cada rescate. Organizaciones y cifras tal como las publican cada una y la Agencia de Derechos Fundamentales de la UE; verificado el 22 de diciembre de 2026.",
+ "xen_note": "Algunas partes de esta sección solo están en inglés."
 }

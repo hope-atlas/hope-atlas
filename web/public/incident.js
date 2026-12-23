@@ -186,7 +186,7 @@
   }
 
   async function main() {
-    const lang = H.initialLang(); $('#lang').value = lang; await H.setLang(lang);
+    const lang = H.initialLang(); $('#lang').value = lang; await H.setLang(lang); H.langNav(); H.suggestLang(); H.watchTr();
     $('#lang').addEventListener('change', async (e) => { await H.setLang(e.target.value); render(); });
     const qid = new URLSearchParams(location.search).get('id'), id = document.body.dataset.id || qid;
     // old links (incident.html?id=...) move to the record's own page

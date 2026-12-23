@@ -654,5 +654,6 @@
  "ng_g_hotline": "Numero d'emergenza",
  "ng_g_past": "Navi di soccorso del passato, non più in mare",
  "ng_iom": "Citata come fonte in {n} registrazioni OIM",
- "ng_note": "\"Citata come fonte\" conta le registrazioni OIM che nominano l'organizzazione tra le fonti; non significa che abbia effettuato ogni soccorso. Organizzazioni e cifre come pubblicate da ciascuna e dall'Agenzia UE per i diritti fondamentali; verificate il 22 dicembre 2026."
+ "ng_note": "\"Citata come fonte\" conta le registrazioni OIM che nominano l'organizzazione tra le fonti; non significa che abbia effettuato ogni soccorso. Organizzazioni e cifre come pubblicate da ciascuna e dall'Agenzia UE per i diritti fondamentali; verificate il 22 dicembre 2026.",
+ "xen_note": "Alcune parti di questa sezione sono disponibili solo in inglese."
 }

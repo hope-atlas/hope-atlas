@@ -713,7 +713,7 @@
   }
 
   async function main() {
-    const lang = H.initialLang(); $('#lang').value = lang; await H.setLang(lang);
+    const lang = H.initialLang(); $('#lang').value = lang; await H.setLang(lang); H.langNav(); H.suggestLang(); H.watchTr();
     const [inc, cross, est, land, hot, out] = await Promise.all([
       H.loadJSON('data/incidents.json'), H.loadJSON('data/crossings.json'), H.loadJSON('data/estimates.json'), H.loadJSON('data/land.json'),
       H.loadJSON('data/hotspots.json').catch(() => null), H.loadJSON('data/outlook.json').catch(() => null)]);

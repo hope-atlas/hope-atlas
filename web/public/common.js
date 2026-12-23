@@ -352,7 +352,7 @@
         ul.append(li);
       });
       det.append(ul);
-      if (c.questions) { const q = document.createElement('p'); q.className = 'm'; q.textContent = H.t('hc_q') + ' ' + c.questions; det.append(q); }
+      if (c.questions) { const q = document.createElement('p'); q.className = 'm'; const qb = document.createElement('b'); qb.textContent = H.t('hc_q') + ' '; const qs = document.createElement('span'); qs.textContent = c.questions; q.append(qb, qs); det.append(q); }
       row.append(det); box.append(row);
     });
     return box;
@@ -454,11 +454,91 @@
     try { localStorage.setItem('hope-lang', code); } catch (e) { /* storage off */ }
     const note = document.getElementById('trnote'); if (note) note.hidden = code === 'en';
     H.applyI18n();
+    await H.loadTr(); H.markLang();
+    document.querySelectorAll('.xen-note').forEach((x) => x.remove());
   };
+  H.isMainPage = () => /(^|\/)(index|it|fr|es|ar)?(\.html)?$/.test(location.pathname);
+  H.LANG_NAMES = { en: 'English', it: 'Italiano', fr: 'Français', es: 'Español', ar: 'العربية' };
+  H.LANG_PAGE = { en: './', it: 'it.html', fr: 'fr.html', es: 'es.html', ar: 'ar.html' };
+  const SUGGEST = { it: 'Questa pagina è disponibile in italiano', fr: 'Cette page existe en français', es: 'Esta página está disponible en español', ar: 'هذه الصفحة متاحة بالعربية' };
+  /* A row of language links in place of the drop-down: each language opens its own edition. On record pages
+     (one page for all languages) the link switches the language in place. */
+  H.langNav = () => {
+    document.querySelectorAll('.langsel').forEach((box) => {
+      const sel = box.querySelector('select'); if (!sel || box.querySelector('.langnav')) return;
+      const nav = document.createElement('nav'); nav.className = 'langnav'; nav.setAttribute('aria-label', 'Language / Lingua / Langue / Idioma / اللغة');
+      H.LANGS.forEach((c) => {
+        const a = document.createElement('a'); a.lang = c; a.hreflang = c; a.textContent = H.LANG_NAMES[c];
+        if (H.ownSite && H.isMainPage()) a.href = H.LANG_PAGE[c] + location.hash;
+        else { a.href = '?lang=' + c + location.hash; }
+        a.addEventListener('click', (e) => {
+          try { localStorage.setItem('hope-lang', c); } catch (x) { /* */ }
+          if (!(H.ownSite && H.isMainPage())) { e.preventDefault(); sel.value = c; sel.dispatchEvent(new Event('change')); }
+        });
+        nav.append(a);
+      });
+      box.querySelector(':scope > span')?.setAttribute('hidden', '');
+      sel.hidden = true; box.append(nav);
+    });
+    H.markLang();
+  };
+  H.markLang = () => document.querySelectorAll('.langnav a').forEach((a) => { const on = a.lang === H.lang; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  /* English home page, visitor whose browser or earlier choice is another language: offer that edition once. */
+  H.suggestLang = () => {
+    if (!H.ownSite || !H.isMainPage() || document.documentElement.dataset.lang) return;
+    let saved = null; try { saved = localStorage.getItem('hope-lang'); } catch (e) { /* */ }
+    const want = saved || (navigator.language || 'en').slice(0, 2);
+    if (!SUGGEST[want] || saved === 'en') return;
+    const b = document.createElement('p'); b.className = 'langsuggest'; b.lang = want; b.dir = want === 'ar' ? 'rtl' : 'ltr';
+    const a = document.createElement('a'); a.href = H.LANG_PAGE[want] + location.hash; a.textContent = SUGGEST[want] + ' →';
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Close');
+    x.addEventListener('click', () => { b.remove(); try { localStorage.setItem('hope-lang', 'en'); } catch (e) { /* */ } });
+    b.append(a, x); document.body.prepend(b);
+  };
+
+  /* Texts that come from the data files (records, chain of help, organisations...) are written in English.
+     data/tr/<lang>.json holds reviewed-draft translations, keyed by the English text; data/tr/en.json lists every
+     data text. After each render, translated texts are swapped in; texts still in English are marked lang="en",
+     and their section gets one short note, so the reader knows which parts are English. */
+  H.tr = { map: {}, en: null };
+  H.loadTr = async () => {
+    if (!H.tr.en) H.tr.en = new Set(await H.loadJSON(H.base + 'data/tr/en.json').catch(() => []));
+    H.tr.map = H.lang === 'en' ? {} : await H.loadJSON(H.base + 'data/tr/' + H.lang + '.json').catch(() => ({}));
+  };
+  let trBusy = false;
+  H.trPass = (root = document.body) => {
+    if (H.lang === 'en' || !H.tr.en || trBusy) return;
+    trBusy = true;
+    try {
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const secs = new Set();
+      while ((n = w.nextNode())) {
+        const raw = n.nodeValue, t = raw.trim(); if (t.length < 4) continue;
+        const el = n.parentElement; if (!el || el.closest('script,style,code,.langnav,.xen-note')) continue;
+        const tr = H.tr.map[t];
+        if (tr) { n.nodeValue = raw.replace(t, tr); continue; }
+        if (H.tr.en.has(t) || H.tr.en.has(t.replace(/\s*[·:]\s*$/, ''))) {
+          el.lang = 'en'; el.dir = 'ltr'; el.classList.add('xen');
+          const sec = el.closest('section.sec, .card, details'); if (sec) secs.add(sec);
+        }
+      }
+      secs.forEach((sec) => {
+        if (sec.querySelector(':scope > .xen-note')) return;
+        const p = document.createElement('p'); p.className = 'xen-note'; p.textContent = H.t('xen_note');
+        const h = sec.querySelector(':scope > h2, :scope > h3, :scope > summary'); if (h) h.after(p); else sec.prepend(p);
+      });
+    } finally { trBusy = false; }
+  };
+  let trTimer;
+  H.watchTr = () => {
+    new MutationObserver(() => { clearTimeout(trTimer); trTimer = setTimeout(() => H.trPass(), 120); }).observe(document.body, { childList: true, subtree: true, characterData: false });
+  };
+
   H.initialLang = () => {
     const q = new URLSearchParams(location.search).get('lang');
     const page = document.documentElement.dataset.lang;   // the Italian, French, Spanish and Arabic pages open in their language
     if (!q && page) return page;
+    // on hopeatlas.info the home page is the English edition; other languages have their own address (/it, /fr, /es, /ar)
+    if (!q && H.ownSite && H.isMainPage()) return 'en';
     let saved = null; try { saved = localStorage.getItem('hope-lang'); } catch (e) { /* */ }
     const nav = (navigator.language || 'en').slice(0, 2);
     return [q, saved, nav].find((c) => c && H.LANGS.includes(c)) || 'en';

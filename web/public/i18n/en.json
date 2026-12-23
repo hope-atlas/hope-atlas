@@ -654,5 +654,6 @@
  "ng_g_hotline": "Distress hotline",
  "ng_g_past": "Earlier rescue ships, no longer at sea",
  "ng_iom": "Cited as a source in {n} IOM records",
- "ng_note": "\"Cited as a source\" counts the IOM records that name the organisation among their sources; it does not mean the organisation carried out every rescue. Organisations and figures as published by each one and by the EU Agency for Fundamental Rights; checked 22 December 2026."
+ "ng_note": "\"Cited as a source\" counts the IOM records that name the organisation among their sources; it does not mean the organisation carried out every rescue. Organisations and figures as published by each one and by the EU Agency for Fundamental Rights; checked 22 December 2026.",
+ "xen_note": "Parts of this section are only in English."
 }

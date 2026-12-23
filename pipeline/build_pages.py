@@ -235,6 +235,33 @@ def question_pages(inc, st, dicts):
         (PUB / f"{QPAGE[L]}.html").write_text(page)
 
 
+def data_texts(inc):
+    """data/tr/en.json: every English text shown from the data files, so pages in other languages can
+    mark the ones that are not translated yet (see H.trPass in common.js)."""
+    skip = {"src", "url", "sources", "id", "ids", "incident_id", "re", "k", "s", "label", "when", "date"}
+    out = []
+    def walk(o):
+        if isinstance(o, str):
+            t = o.strip()
+            if len(t) >= 4 and " " in t and not t.startswith("http"):
+                out.append(t)
+        elif isinstance(o, list):
+            for x in o: walk(x)
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                if k not in skip: walk(v)
+    for f in ("help_chain", "ngos", "response", "law_actors", "countries", "investigations", "timelines", "departures"):
+        p = PUB / "data" / f"{f}.json"
+        if p.exists(): walk(json.loads(p.read_text()))
+    for r in inc:
+        for k in ("location", "cause"):
+            if r.get(k): walk(r[k])
+    (PUB / "data" / "tr").mkdir(exist_ok=True)
+    texts = sorted(set(out))
+    (PUB / "data" / "tr" / "en.json").write_text(json.dumps(texts, ensure_ascii=False))
+    return len(texts)
+
+
 def sitemap(inc):
     urls = [SITE + PAGE[L] for L in LANGS] + [SITE + QPAGE[L] for L in LANGS]
     urls += [SITE + p for p in ("about.html", "methods.html", "privacy.html")]
@@ -256,7 +283,8 @@ def main():
     n = incident_pages(inc, dicts)
     question_pages(inc, st, dicts)
     u = sitemap(inc)
-    print(f"pages: 5 main, {n} incidents, 5 question pages; sitemap {u} addresses")
+    nt = data_texts(inc)
+    print(f"pages: 5 main, {n} incidents, 5 question pages; sitemap {u} addresses; {nt} data texts listed")
 
 
 if __name__ == "__main__":
