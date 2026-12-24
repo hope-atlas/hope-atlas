@@ -655,5 +655,16 @@
  "ng_g_past": "Anciens navires de sauvetage, plus en mer",
  "ng_iom": "Citée comme source dans {n} fiches de l'OIM",
  "ng_note": "« Citée comme source » compte les fiches de l'OIM qui nomment l'organisation parmi leurs sources ; cela ne veut pas dire qu'elle a effectué chaque sauvetage. Organisations et chiffres tels que publiés par chacune et par l'Agence des droits fondamentaux de l'UE ; vérifiés le 22 décembre 2026.",
- "xen_note": "Certaines parties de cette section ne sont disponibles qu'en anglais."
+ "xen_note": "Certaines parties de cette section ne sont disponibles qu'en anglais.",
+ "air_h": "Avions au-dessus de la mer à proximité",
+ "air_note": "D'après les archives d'OpenSky Network, au moins 14 jours après l'événement : avions volant bas au-dessus de la mer dans un rayon d'environ 165 km, pendant les deux jours précédents. Les avions sont anonymisés ; les noms d'avions de patrouille dans cette fiche viennent uniquement des rapports cités.",
+ "air_window": "Recherche du {from} au {to}, avions sous {alt} m.",
+ "air_cov0": "Aucun avion à basse altitude n'a été capté dans cette zone et cette période. La couverture des récepteurs en haute mer est limitée : cela ne dit rien sur l'existence de vols.",
+ "air_none": "{n} avions à basse altitude ont été captés, mais aucun n'a suivi un schéma de patrouille ou de recherche au-dessus de la mer.",
+ "air_row": "{label} : du {from} au {to}, environ {h} h dans la zone, au plus près à environ {km} km de la position enregistrée ({basis}).",
+ "air_basis_pattern": "schéma de patrouille ou de recherche",
+ "air_basis_list": "aéronef d'État figurant sur une liste publique",
+ "air_limits": "Un avion absent ne signifie pas qu'il n'y a pas eu de vol : la couverture en haute mer est limitée et les aéronefs d'État peuvent ne pas émettre leur position. Être dans la zone ne signifie pas avoir vu le bateau. Heures arrondies à 15 minutes, distances à 5 km.",
+ "air_credit": "Données :",
+ "air_label": "Avion {x}"
 }

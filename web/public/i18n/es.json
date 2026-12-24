@@ -655,5 +655,16 @@
  "ng_g_past": "Antiguos barcos de rescate, ya fuera del mar",
  "ng_iom": "Citada como fuente en {n} registros de la OIM",
  "ng_note": "«Citada como fuente» cuenta los registros de la OIM que nombran a la organización entre sus fuentes; no significa que realizara cada rescate. Organizaciones y cifras tal como las publican cada una y la Agencia de Derechos Fundamentales de la UE; verificado el 22 de diciembre de 2026.",
- "xen_note": "Algunas partes de esta sección solo están en inglés."
+ "xen_note": "Algunas partes de esta sección solo están en inglés.",
+ "air_h": "Aviones sobre el mar en la zona",
+ "air_note": "Según los registros históricos de OpenSky Network, al menos 14 días después del suceso: aviones volando bajo sobre el mar a menos de unos 165 km, en los dos días anteriores. Los aviones son anónimos; los nombres de aviones de patrulla en esta ficha proceden solo de los informes citados.",
+ "air_window": "Búsqueda del {from} al {to}, aviones por debajo de {alt} m.",
+ "air_cov0": "No se recibió ningún avión a baja altura en esta zona y periodo. La cobertura de receptores en mar abierto es limitada, así que esto no dice nada sobre si hubo vuelos.",
+ "air_none": "Se recibieron {n} aviones a baja altura, pero ninguno siguió un patrón de patrulla o búsqueda sobre el mar.",
+ "air_row": "{label}: del {from} al {to}, unas {h} h en la zona, a unos {km} km como mínimo de la posición registrada ({basis}).",
+ "air_basis_pattern": "patrón de patrulla o búsqueda",
+ "air_basis_list": "aeronave de Estado en una lista pública",
+ "air_limits": "Que falte un avión no significa que no hubiera vuelos: la cobertura en mar abierto es limitada y las aeronaves de Estado pueden no emitir su posición. Estar en la zona no significa haber visto la embarcación. Horas redondeadas a 15 minutos, distancias a 5 km.",
+ "air_credit": "Datos:",
+ "air_label": "Avión {x}"
 }

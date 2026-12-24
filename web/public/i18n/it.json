@@ -655,5 +655,16 @@
  "ng_g_past": "Navi di soccorso del passato, non più in mare",
  "ng_iom": "Citata come fonte in {n} registrazioni OIM",
  "ng_note": "\"Citata come fonte\" conta le registrazioni OIM che nominano l'organizzazione tra le fonti; non significa che abbia effettuato ogni soccorso. Organizzazioni e cifre come pubblicate da ciascuna e dall'Agenzia UE per i diritti fondamentali; verificate il 22 dicembre 2026.",
- "xen_note": "Alcune parti di questa sezione sono disponibili solo in inglese."
+ "xen_note": "Alcune parti di questa sezione sono disponibili solo in inglese.",
+ "air_h": "Aerei sopra il mare nella zona",
+ "air_note": "Dai dati storici di OpenSky Network, almeno 14 giorni dopo l'evento: aerei a bassa quota sopra il mare entro circa 165 km, nei due giorni precedenti. Gli aerei sono anonimi; i nomi degli aerei di pattugliamento in questa scheda vengono solo dai resoconti citati.",
+ "air_window": "Ricerca da {from} a {to}, aerei sotto i {alt} m.",
+ "air_cov0": "In questa zona e in questo periodo non è stato ricevuto nessun aereo a bassa quota. La copertura dei ricevitori in mare aperto è limitata, quindi questo non dice nulla sul fatto che ci siano stati voli.",
+ "air_none": "Sono stati ricevuti {n} aerei a bassa quota, ma nessuno ha seguito uno schema di pattugliamento o ricerca sopra il mare.",
+ "air_row": "{label}: da {from} a {to}, circa {h} ore nella zona, arrivato fino a circa {km} km dalla posizione registrata ({basis}).",
+ "air_basis_pattern": "schema di pattugliamento o ricerca",
+ "air_basis_list": "aereo di Stato in un elenco pubblico",
+ "air_limits": "Un aereo assente non significa che non ci siano stati voli: la copertura in mare aperto è limitata e gli aerei di Stato possono non trasmettere la posizione. Essere nella zona non significa aver visto la barca. Orari arrotondati a 15 minuti, distanze a 5 km.",
+ "air_credit": "Dati:",
+ "air_label": "Aereo {x}"
 }

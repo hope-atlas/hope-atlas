@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas numpy scipy rasterio pillow copernicusmarine xarray gfw-api-python-client
+      - run: pip install pandas numpy scipy rasterio pillow copernicusmarine xarray gfw-api-python-client shapely pyopensky
       - name: Weekly IOM update (stops if the change looks wrong)
         if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
@@ -39,6 +39,14 @@ jobs:
           GFW_API_ACCESS_TOKEN: ${{ secrets.GFW_API_TOKEN }}
         run: |
           if [ -n "$GFW_API_ACCESS_TOKEN" ]; then python pipeline/nearby_ships.py web/public/data --max 150; else echo "no GFW token yet, skipped"; fi
+      - name: Aircraft over the sea near detailed cases (weekly, OpenSky; anonymised, at least 14 days after)
+        if: github.event.schedule == '0 6 * * 2' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true   # an outage at OpenSky must not stop the rest of the update
+        env:
+          OPENSKY_USERNAME: ${{ secrets.OPENSKY_USERNAME }}
+          OPENSKY_PASSWORD: ${{ secrets.OPENSKY_PASSWORD }}
+          OPENSKY_STATE_ICAO24: ${{ secrets.OPENSKY_STATE_ICAO24 }}
+        run: python pipeline/air_presence.py web/public/data --max 3
       - name: Departure points stated in IOM descriptions
         run: python pipeline/departures.py web/public/data
       - name: Check the atlas's own cited sources (weekly)
