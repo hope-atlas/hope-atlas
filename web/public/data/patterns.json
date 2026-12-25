@@ -1,5 +1,5 @@
 {
-"issued": "2026-12-24T05:54Z",
+"issued": "2026-12-25T05:55Z",
 "month": 12,
 "years": "2014–2025",
 "data_to": "2026-12-18",
@@ -309,8 +309,8 @@
 "route": "Western",
 "same_month": 9,
 "same_month_incidents": 8,
-"last12": 5,
-"prev_avg12": 5.7,
+"last12": 4,
+"prev_avg12": 6.0,
 "port": "Melilla",
 "port_km": 46
 },
