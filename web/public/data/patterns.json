@@ -1,5 +1,5 @@
 {
-"issued": "2026-12-25T05:55Z",
+"issued": "2026-12-26T05:43Z",
 "month": 12,
 "years": "2014–2025",
 "data_to": "2026-12-18",
@@ -12,8 +12,8 @@
 "route": "Eastern",
 "same_month": 73,
 "same_month_incidents": 12,
-"last12": 4,
-"prev_avg12": 17.0,
+"last12": 3,
+"prev_avg12": 17.3,
 "port": "Samos",
 "port_km": 54
 },
@@ -662,7 +662,7 @@
 "same_month": 46,
 "same_month_incidents": 3,
 "last12": 119,
-"prev_avg12": 157.7,
+"prev_avg12": 156.3,
 "port": "Lampedusa",
 "port_km": 150
 },
@@ -684,7 +684,7 @@
 "same_month": 32,
 "same_month_incidents": 3,
 "last12": 0,
-"prev_avg12": 14.0,
+"prev_avg12": 7.3,
 "port": "Cartagena",
 "port_km": 179
 },
