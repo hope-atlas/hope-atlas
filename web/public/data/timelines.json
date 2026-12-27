@@ -9,7 +9,7 @@
    "detected_note": "Reported as not intercepted before it hit the rocks; the Agrigento prosecutor's inquiry is examining how.",
    "alert_to_authorities": "unknown",
    "alert_note": "Whether any distress call reached Alarm Phone or a rescue centre is part of the investigation.",
-   "updated": "2026-12-22",
+   "updated": "2026-12-27",
    "steps": [
     {
      "when": "2026-12-16 (dawn)",
@@ -170,6 +170,33 @@
        "https://www.valigiablu.it/cala-maluk-naufragio-piantedosi-lampedusa/"
       ]
      ]
+    },
+    {
+     "when": "2026-12-23, morning",
+     "who": "Fire brigade divers",
+     "what": "The body of an adult man is recovered at about 17 m depth near Grottacce, close to Cala Maluk: 21 dead. One outlet reports that, according to survivors, one woman is still missing, and that a person who fell into the sea during the crossing was lost at a position no survivor could give. An article dated 27 December describes a recovery at the same place and depth with the same toll of 21; it is not clear whether it is a further recovery or the same one.",
+     "src": [
+      [
+       "AGI, 23 Dec 2026",
+       "https://www.agi.it/cronaca/news/2026-12-23/naufragio-lampedusa-21-morti-40587372/"
+      ],
+      [
+       "Sky TG24, 23 Dec 2026",
+       "https://tg24.sky.it/cronaca/2026/12/23/naufragio-lampedusa-morti-ultime-notizie"
+      ],
+      [
+       "TGcom24, 23 Dec 2026",
+       "https://www.tgcom24.mediaset.it/cronaca/lampedusa-migranti-recuperata-vittima_120472718-202602k.shtml"
+      ],
+      [
+       "Video Mediterraneo, Dec 2026",
+       "https://www.videomediterraneo.it/notizie/cronaca/naufragio-recuperata-la-21esima-vittima/"
+      ],
+      [
+       "Sicilianews24, 27 Dec 2026",
+       "https://www.sicilianews24.it/lampedusa-un-recupero-a-17-metri-nei-pressi-di-cala-grottacce-854107.html"
+      ]
+     ]
     }
    ],
    "facts": {
@@ -309,7 +336,7 @@
     },
     "people_on_board": {
      "status": "known",
-     "value": "Reports differ: about 50 according to survivors (N+); 49 (Domani); 55 in early reconstructions (Valigia Blu). Reported dead, missing and survivors (20 + 2 + 32 = 54) do not yet match all of them.",
+     "value": "Reports differ: about 50 according to survivors (N+); 49 (Domani); 54 (Sky TG24, 19 Dec); 55 in early reconstructions (Valigia Blu). Reported dead, missing and survivors do not yet add up to one agreed figure.",
      "src": [
       [
        "N+ (Mexico), 18 Dec 2026",
@@ -326,6 +353,10 @@
       [
        "Valigia Blu, 22 Dec 2026",
        "https://www.valigiablu.it/cala-maluk-naufragio-piantedosi-lampedusa/"
+      ],
+      [
+       "Sky TG24, 19 Dec 2026",
+       "https://tg24.sky.it/cronaca/2026/12/19/lampedusa-naufragio-strage-migranti-ultime-news"
       ]
      ]
     },
@@ -355,31 +386,27 @@
     },
     "toll": {
      "status": "known",
-     "value": "20 dead and 2 missing as of 22 December (child of about three recovered that morning); 32 survivors. Earlier: 14 dead on 18 December, 19 dead and 3 missing on 19 December. One outlet reported 21 dead on 22 December; another reports the second sighting as negative.",
+     "value": "21 dead as of 23 December (an adult man recovered near Grottacce that morning); 32 survivors. One outlet reports one woman still missing according to survivors, plus a person lost overboard during the crossing. Earlier: 14 dead on 18 December, 19 dead and 3 missing on 19 December, 20 dead and 2 missing on 22 December.",
      "src": [
+      [
+       "AGI, 23 Dec 2026",
+       "https://www.agi.it/cronaca/news/2026-12-23/naufragio-lampedusa-21-morti-40587372/"
+      ],
+      [
+       "Sky TG24, 23 Dec 2026",
+       "https://tg24.sky.it/cronaca/2026/12/23/naufragio-lampedusa-morti-ultime-notizie"
+      ],
+      [
+       "TGcom24, 23 Dec 2026",
+       "https://www.tgcom24.mediaset.it/cronaca/lampedusa-migranti-recuperata-vittima_120472718-202602k.shtml"
+      ],
+      [
+       "Video Mediterraneo, Dec 2026",
+       "https://www.videomediterraneo.it/notizie/cronaca/naufragio-recuperata-la-21esima-vittima/"
+      ],
       [
        "Adnkronos, 22 Dec 2026",
        "https://www.adnkronos.com/cronaca/naufragio-a-lampedusa-recuperato-corpo-bimbo_6PWz9SjnFo8t3gLBnaN1t3"
-      ],
-      [
-       "LiveSicilia, 22 Dec 2026",
-       "https://livesicilia.it/naufragio-a-lampedusa-recuperato-corpo-bambino/"
-      ],
-      [
-       "Italpress via Radio Time, 22 Dec 2026",
-       "https://www.radiotime.it/2026/12/22/recuperato-il-corpo-di-un-altro-bimbo-a-lampedusa-le-vittime-del-naufragio-di-migranti-salgono-a-20/"
-      ],
-      [
-       "NewSicilia, 22 Dec 2026",
-       "https://newsicilia.it/cala-maluk/cronaca/naufragio-di-cala-maluk-salgono-a-21-le-vittime-recuperati-altri-due-corpi-a-lampedusa-uno-e-un-bambino-di-3-anni/1132344/"
-      ],
-      [
-       "La Sintesi, 22 Dec 2026",
-       "https://lasintesi.online/naufragio-a-lampedusa-sale-a-20-il-bilancio-delle-vittime-recuperato-il-corpo-di-un-bimbo-di-tre-anni/"
-      ],
-      [
-       "ANSA via L'Adige, 19 Dec 2026",
-       "https://www.ladige.it/attualita/naufragio-lampedusa-tre-migranti-mancano-allappello-bs6sijq8"
       ]
      ]
     }

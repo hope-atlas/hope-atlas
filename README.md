@@ -6,7 +6,7 @@ An open, non-commercial atlas of recorded migrant deaths in the Mediterranean si
 
 Live at **https://hopeatlas.info**. [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25502696.svg)](https://doi.org/10.5281/zenodo.25502696)
 
-The site is static: it is served by Cloudflare (Workers static assets, settings in `wrangler.jsonc`, which publishes only `web/public/`) and runs on any static host with no server, no cookies and no third-party services.
+The site is static: it is served by Cloudflare (Workers static assets, settings in `wrangler.jsonc`, which publishes only `web/public/`) and runs on any static host with no server, no cookies and no third-party services. On hopeatlas.info, visits are counted with Cloudflare Web Analytics (cookie-free, aggregate; see the privacy page).
 
 | Folder | Contents |
 |---|---|
