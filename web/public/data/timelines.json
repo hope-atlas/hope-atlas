@@ -9,7 +9,7 @@
    "detected_note": "Reported as not intercepted before it hit the rocks; the Agrigento prosecutor's inquiry is examining how.",
    "alert_to_authorities": "unknown",
    "alert_note": "Whether any distress call reached Alarm Phone or a rescue centre is part of the investigation.",
-   "updated": "2026-12-27",
+   "updated": "2026-12-28",
    "steps": [
     {
      "when": "2026-12-16 (dawn)",
@@ -195,6 +195,32 @@
       [
        "Sicilianews24, 27 Dec 2026",
        "https://www.sicilianews24.it/lampedusa-un-recupero-a-17-metri-nei-pressi-di-cala-grottacce-854107.html"
+      ]
+     ]
+    },
+    {
+     "when": "2026-12-23",
+     "who": "Prefecture of Agrigento, Lampedusa municipality",
+     "what": "After a short blessing at the Cala Pisana cemetery, twelve coffins (three families of mothers and children) are taken by ferry from Lampedusa to Porto Empedocle. Nearly all the dead have been identified, largely by surviving husbands and brothers; one body is still unidentified.",
+     "src": [
+      [
+       "LiveSicilia, 23 Dec 2026",
+       "https://livesicilia.it/naufragio-lampedusa-bare-sepolture-agrigento/"
+      ]
+     ]
+    },
+    {
+     "when": "2026-12-26",
+     "who": "Prefecture of Agrigento",
+     "what": "The twelve are buried in three cemeteries in the province of Agrigento (Agrigento, Palma di Montechiaro and Campobello di Licata), chosen so that families are not separated. Teleacras puts the estimated total number of victims at 24, so searches for the missing continue.",
+     "src": [
+      [
+       "Teleacras, 26 Dec 2026",
+       "https://www.teleacras.it/2026/12/26/naufragio-di-lampedusa-tumulate-nellagrigentino-le-prime-dodici-salme/"
+      ],
+      [
+       "LiveSicilia, 23 Dec 2026",
+       "https://livesicilia.it/naufragio-lampedusa-bare-sepolture-agrigento/"
       ]
      ]
     }
@@ -386,7 +412,7 @@
     },
     "toll": {
      "status": "known",
-     "value": "21 dead as of 23 December (an adult man recovered near Grottacce that morning); 32 survivors. One outlet reports one woman still missing according to survivors, plus a person lost overboard during the crossing. Earlier: 14 dead on 18 December, 19 dead and 3 missing on 19 December, 20 dead and 2 missing on 22 December.",
+     "value": "21 dead as of 23 December (an adult man recovered near Grottacce that morning); 32 survivors. Estimates of the missing differ: one outlet reports one woman still missing according to survivors, plus a person lost overboard during the crossing; another (26 December) puts the estimated total of victims at 24. Earlier: 14 dead on 18 December, 19 dead and 3 missing on 19 December, 20 dead and 2 missing on 22 December.",
      "src": [
       [
        "AGI, 23 Dec 2026",
@@ -407,6 +433,20 @@
       [
        "Adnkronos, 22 Dec 2026",
        "https://www.adnkronos.com/cronaca/naufragio-a-lampedusa-recuperato-corpo-bimbo_6PWz9SjnFo8t3gLBnaN1t3"
+      ],
+      [
+       "Teleacras, 26 Dec 2026",
+       "https://www.teleacras.it/2026/12/26/naufragio-di-lampedusa-tumulate-nellagrigentino-le-prime-dodici-salme/"
+      ]
+     ]
+    },
+    "survivors_status": {
+     "status": "known",
+     "value": "Heard as people with information on the facts (witnesses), not as suspects, as of 20 December.",
+     "src": [
+      [
+       "Quotidiano Nazionale, 20 Dec 2026",
+       "https://www.quotidiano.net/cronaca/lampedusa-il-giallo-dei-trafficanti-iwwu7mae"
       ]
      ]
     }
@@ -729,7 +769,7 @@
    "detected_before_landing": true,
    "detected_note": "Known to the Italian and Greek coast guards and to Frontex about 15 hours before it sank.",
    "alert_to_authorities": "yes",
-   "updated": "2026-12-19",
+   "updated": "2026-12-28",
    "steps": [
     {
      "when": "2023-06-09 (morning)",
@@ -866,6 +906,25 @@
       [
        "InfoMigrants, May 2025",
        "https://www.infomigrants.net/en/post/64801/greek-naval-court-charges-coast-guards-for-pylos-shipwreck"
+      ]
+     ]
+    },
+    {
+     "when": "2025-11",
+     "who": "Prosecutor at the Piraeus naval appeal court",
+     "what": "After survivors appealed against the shelving of the case against senior officers, the appeal prosecutor orders criminal proceedings against four senior Coast Guard officers, including the current head of the Coast Guard, for failure to rescue and negligent manslaughter: 21 officers charged in all. The prosecutor says the coastguard vessel's sudden, powerful towing appears to be the only possible cause of the capsizing; the Coast Guard says the people on board refused help. Sources differ on timing: UPI reported in May 2025 that four officials, including the then chief, had already been charged alongside the 17.",
+     "src": [
+      [
+       "AFP via The Express Tribune, 8 Nov 2025",
+       "https://tribune.com.pk/story/2576430/shipwreck-greek-official-prosecuted"
+      ],
+      [
+       "Marine Insight (Reuters, BBC), 7 Nov 2025",
+       "https://www.marineinsight.com/shipping-news/greek-coast-guard-chief-among-21-officers-charged-over-one-of-deadliest-maritime-disasters/"
+      ],
+      [
+       "UPI, 27 May 2025",
+       "https://www.yahoo.com/news/21-greek-coast-guards-officials-115859262.html"
       ]
      ]
     }
@@ -1027,7 +1086,7 @@
     },
     "investigation": {
      "status": "known",
-     "value": "Greek Ombudsman (report Feb 2025); Piraeus Naval Court (17 charged, May 2025)",
+     "value": "Greek Ombudsman (report Feb 2025); Piraeus Naval Court (17 charged, May 2025); four senior officers, including the head of the Coast Guard, ordered prosecuted on appeal (Nov 2025), 21 in all. Charges do not necessarily lead to trial.",
      "src": [
       [
        "Govwatch on the Ombudsman's report",
@@ -1036,6 +1095,14 @@
       [
        "Reuters, 23 May 2025",
        "https://www.yahoo.com/news/greek-court-charges-17-coast-095100534.html"
+      ],
+      [
+       "AFP via The Express Tribune, 8 Nov 2025",
+       "https://tribune.com.pk/story/2576430/shipwreck-greek-official-prosecuted"
+      ],
+      [
+       "Marine Insight (Reuters, BBC), 7 Nov 2025",
+       "https://www.marineinsight.com/shipping-news/greek-coast-guard-chief-among-21-officers-charged-over-one-of-deadliest-maritime-disasters/"
       ]
      ]
     },
@@ -1087,7 +1154,7 @@
    "detected_before_landing": true,
    "detected_note": "Sighted by a Frontex aircraft about four hours before it broke up near the beach.",
    "alert_to_authorities": "yes",
-   "updated": "2026-12-19",
+   "updated": "2026-12-28",
    "steps": [
     {
      "when": "2023-02-25 23:03",
@@ -1176,6 +1243,25 @@
       [
        "La Notizia, Feb 2026",
        "https://www.lanotiziagiornale.it/cutro-il-processo-inizia-nel-silenzio-a-tre-anni-dalla-strage-laula-resta-al-buio/"
+      ]
+     ]
+    },
+    {
+     "when": "2026-12-21",
+     "who": "Catanzaro appeal court",
+     "what": "On appeal, two of the three people sentenced in December 2024 are acquitted of causing death as a consequence of another crime and convicted only of facilitating illegal immigration: their sentences (about 11 and 16 years) are cut to four years and their immediate release is ordered. The third's 16-year sentence is confirmed. The trial of the six officers continues in Crotone.",
+     "src": [
+      [
+       "Italpress, 21 Dec 2026",
+       "https://www.italpress.com/naufragio-di-cutro-ridotta-in-appello-la-pena-per-due-presunti-scafisti/"
+      ],
+      [
+       "Agenzia Nova, 21 Dec 2026",
+       "https://www.agenzianova.com/en/news/Cutro-sentences-reduced-to-four-years-for-two-alleged-traffickers-of-the-shipwreck--release-ordered/"
+      ],
+      [
+       "Sky TG24, 21 Dec 2026",
+       "https://tg24.sky.it/cronaca/2026/12/21/naufragio-cutro-sentenza-processo-appello"
       ]
      ]
     }
@@ -1284,6 +1370,24 @@
       [
        "Il Crotonese, 18 Sep 2026",
        "https://www.ilcrotonese.it/2026/09/18/naufragio-cutro-lequipaggio-il-radar-non-ha-battuto-nulla/1738030/"
+      ]
+     ]
+    },
+    "drivers_charged": {
+     "status": "known",
+     "value": "Yes. One person sentenced to 20 years (February 2024); three sentenced to 11 to 16 years (December 2024). On appeal (21 December 2026) two of the three had their sentences cut to four years and were released; the third's 16 years were confirmed.",
+     "src": [
+      [
+       "ANSA, 10 Dec 2024",
+       "https://ansa.it/english/news/general_news/2024/12/10/three-alleged-smugglers-convicted-over-cutro-shipwreck_2ff9fdcf-d02f-4f3e-a61f-4fc4778f33fd.html"
+      ],
+      [
+       "Italpress, 21 Dec 2026",
+       "https://www.italpress.com/naufragio-di-cutro-ridotta-in-appello-la-pena-per-due-presunti-scafisti/"
+      ],
+      [
+       "Agenzia Nova, 21 Dec 2026",
+       "https://www.agenzianova.com/en/news/Cutro-sentences-reduced-to-four-years-for-two-alleged-traffickers-of-the-shipwreck--release-ordered/"
       ]
      ]
     }

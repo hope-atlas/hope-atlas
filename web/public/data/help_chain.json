@@ -151,7 +151,7 @@
     },
     "account": {
      "s": "open",
-     "t": "The Greek Ombudsman (Feb 2025) found indications of criminal offences by coast guard officers; the Piraeus naval court charged 17 officers (May 2025). Key communications were reported missing from the court file.",
+     "t": "The Greek Ombudsman (Feb 2025) found indications of criminal offences by coast guard officers; the Piraeus naval court charged 17 officers (May 2025), and in November 2025 the appeal prosecutor ordered four senior officers, including the head of the Coast Guard, prosecuted: 21 in all. Key communications were reported missing from the court file. No trial has concluded.",
      "src": [
       [
        "Govwatch on the Ombudsman's report",
@@ -164,6 +164,14 @@
       [
        "Mada Masr, 27 May 2025",
        "https://www.madamasr.com/en/2025/05/27/news/u/greek-coast-guard-officials-face-criminal-investigation-2-years-after-deadly-shipwreck/"
+      ],
+      [
+       "AFP via The Express Tribune, 8 Nov 2025",
+       "https://tribune.com.pk/story/2576430/shipwreck-greek-official-prosecuted"
+      ],
+      [
+       "Marine Insight (Reuters, BBC), 7 Nov 2025",
+       "https://www.marineinsight.com/shipping-news/greek-coast-guard-chief-among-21-officers-charged-over-one-of-deadliest-maritime-disasters/"
       ]
      ]
     }
@@ -235,7 +243,7 @@
     },
     "account": {
      "s": "open",
-     "t": "Six officers (four Guardia di Finanza, two Coast Guard) are on trial in Crotone for manslaughter and culpable shipwreck; prosecutors allege poor coordination and errors in exchanging information. Trial opened in January 2026.",
+     "t": "Six officers (four Guardia di Finanza, two Coast Guard) are on trial in Crotone for manslaughter and culpable shipwreck; prosecutors allege poor coordination and errors in exchanging information. Trial opened in January 2026. Separately, on 21 December 2026 the Catanzaro appeal court cut the sentences of two people convicted of steering or managing the boat to four years and ordered their release, confirming the third's 16 years.",
      "src": [
       [
        "Il Post, 30 Jan 2026",
@@ -252,6 +260,10 @@
       [
        "Il Crotonese, 18 Sep 2026",
        "https://www.ilcrotonese.it/2026/09/18/naufragio-cutro-lequipaggio-il-radar-non-ha-battuto-nulla/1738030/"
+      ],
+      [
+       "Italpress, 21 Dec 2026",
+       "https://www.italpress.com/naufragio-di-cutro-ridotta-in-appello-la-pena-per-due-presunti-scafisti/"
       ]
      ]
     }
