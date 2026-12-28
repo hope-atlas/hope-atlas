@@ -1,5 +1,5 @@
 {
-"issued": "2026-12-27T05:46Z",
+"issued": "2026-12-28T06:01Z",
 "month": 12,
 "years": "2014–2025",
 "data_to": "2026-12-18",
@@ -464,7 +464,7 @@
 "same_month": 365,
 "same_month_incidents": 12,
 "last12": 164,
-"prev_avg12": 210.3,
+"prev_avg12": 209.0,
 "port": "Lampedusa",
 "port_km": 334
 },
@@ -739,7 +739,7 @@
 "same_month": 3,
 "same_month_incidents": 1,
 "last12": 30,
-"prev_avg12": 12.7,
+"prev_avg12": 11.7,
 "port": "Cartagena",
 "port_km": 332
 },
