@@ -1,5 +1,5 @@
 {
-"issued": "2026-12-28T06:01Z",
+"issued": "2026-12-29T06:28Z",
 "month": 12,
 "years": "2014–2025",
 "data_to": "2026-12-18",
@@ -936,8 +936,8 @@
 "route": "Western",
 "same_month": 19,
 "same_month_incidents": 1,
-"last12": 19,
-"prev_avg12": 22.7,
+"last12": 0,
+"prev_avg12": 29.0,
 "port": "Palma",
 "port_km": 231
 },
