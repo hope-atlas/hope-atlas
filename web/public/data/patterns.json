@@ -1,5 +1,5 @@
 {
-"issued": "2026-12-29T06:28Z",
+"issued": "2026-12-29T07:30Z",
 "month": 12,
 "years": "2014–2025",
 "data_to": "2026-12-18",
@@ -78,7 +78,7 @@
 "route": "Central",
 "same_month": 89,
 "same_month_incidents": 7,
-"last12": 110,
+"last12": 113,
 "prev_avg12": 177.7,
 "port": "Lampedusa",
 "port_km": 10
@@ -221,7 +221,7 @@
 "route": "Eastern",
 "same_month": 45,
 "same_month_incidents": 6,
-"last12": 24,
+"last12": 29,
 "prev_avg12": 16.0,
 "port": "Lesvos (Mytilene)",
 "port_km": 67
