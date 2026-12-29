@@ -136,8 +136,13 @@
     flag('tl_alert', t.alert_to_authorities, t.alert_note);
     const ol = document.createElement('ol'); ol.className = 'tl-steps';
     (t.steps || []).forEach((s) => { const li = document.createElement('li'); if (s.when === 'unknown') li.className = 'unk';
-      const w = document.createElement('b'); w.textContent = s.when === 'unknown' ? H.t('tl_unknown') : s.when; li.append(w, ' ', (s.who && s.who !== 'unknown' ? s.who + ': ' : '') + s.what);
-      (s.src || []).forEach(([lbl, u]) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = lbl; li.append(' · ', a); });
+      const w = document.createElement('b'); w.className = 'tl-w'; w.textContent = s.when === 'unknown' ? H.t('tl_unknown') : s.when;
+      const body = document.createElement('span'); body.className = 'tl-b';
+      if (s.who && s.who !== 'unknown') { const who = document.createElement('span'); who.className = 'tl-who'; who.textContent = s.who + ': '; body.append(who); }
+      body.append(s.what);
+      const src = document.createElement('span'); src.className = 'tl-s';
+      (s.src || []).forEach(([lbl, u], i) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = lbl; src.append(i ? ' · ' : '', a); });
+      li.append(w, ' ', body); if (src.childNodes.length) li.append(' ', src);
       ol.append(li); });
     box.append(ol);
     const n = document.createElement('div'); n.className = 'm'; n.textContent = H.t('tl_note', { d: H.date(t.updated) }); box.append(n);
