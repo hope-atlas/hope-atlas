@@ -1,5 +1,5 @@
 {
-"issued": "2026-12-29T07:30Z",
+"issued": "2026-12-30T12:46Z",
 "month": 12,
 "years": "2014–2025",
 "data_to": "2026-12-18",
@@ -12,8 +12,8 @@
 "route": "Eastern",
 "same_month": 73,
 "same_month_incidents": 12,
-"last12": 3,
-"prev_avg12": 17.3,
+"last12": 2,
+"prev_avg12": 17.7,
 "port": "Samos",
 "port_km": 54
 },
@@ -210,8 +210,8 @@
 "route": "Western",
 "same_month": 45,
 "same_month_incidents": 21,
-"last12": 172,
-"prev_avg12": 38.7,
+"last12": 171,
+"prev_avg12": 39.0,
 "port": "Ceuta",
 "port_km": 46
 },
@@ -1024,8 +1024,8 @@
 "route": "Western",
 "same_month": 1,
 "same_month_incidents": 1,
-"last12": 19,
-"prev_avg12": 3.3,
+"last12": 18,
+"prev_avg12": 3.7,
 "port": "Palma",
 "port_km": 73
 },
@@ -1057,8 +1057,8 @@
 "route": "Western",
 "same_month": 38,
 "same_month_incidents": 2,
-"last12": 37,
-"prev_avg12": 76.7,
+"last12": 19,
+"prev_avg12": 82.7,
 "port": "Palma",
 "port_km": 242
 },
