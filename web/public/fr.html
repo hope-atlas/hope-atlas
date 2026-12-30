@@ -20,12 +20,12 @@
 <meta property="og:site_name" content="HOPE Atlas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive atlas of recorded migrant deaths in the Mediterranean since 2014, with tabs, a filterable map with linked charts, hotspots, corridors, seasons, data quality and the law of rescue at sea. Calm, sober design in five languages, similar to a data dashboard. Includes a demo of a responder console.">
-<meta name="description" content="Depuis janvier 2014, l&#x27;OIM a enregistré 35 954 personnes mortes ou disparues dans 3 182 incidents en Méditerranée. 64 % d&#x27;entre elles n&#x27;ont jamais été retrouvées. Ce sont des chiffres minimaux : de nombreux naufrages ne sont jamais enregistrés.">
+<meta name="description" content="Depuis janvier 2014, l&#x27;OIM a enregistré 35 961 personnes mortes ou disparues dans 3 186 incidents en Méditerranée. 64 % d&#x27;entre elles n&#x27;ont jamais été retrouvées. Ce sont des chiffres minimaux : de nombreux naufrages ne sont jamais enregistrés.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HOPE Atlas : migrants morts et naufrages en Méditerranée depuis 2014">
-<meta property="og:description" content="Depuis janvier 2014, l&#x27;OIM a enregistré 35 954 personnes mortes ou disparues dans 3 182 incidents en Méditerranée. 64 % d&#x27;entre elles n&#x27;ont jamais été retrouvées. Ce sont des chiffres minimaux : de nombreux naufrages ne sont jamais enregistrés.">
+<meta property="og:description" content="Depuis janvier 2014, l&#x27;OIM a enregistré 35 961 personnes mortes ou disparues dans 3 186 incidents en Méditerranée. 64 % d&#x27;entre elles n&#x27;ont jamais été retrouvées. Ce sont des chiffres minimaux : de nombreux naufrages ne sont jamais enregistrés.">
 <link rel="stylesheet" href="styles.css">
-<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@type": "Dataset", "name": "HOPE Atlas: Humanitarian Open Platform for Evidence on Mediterranean crossings", "description": "Since January 2014, IOM has recorded 35,954 people dead or missing in 3,182 incidents in the Mediterranean. 64% of them were never found. These are minimum counts: many shipwrecks are never recorded.", "url": "https://hopeatlas.info/", "sameAs": "https://doi.org/10.5281/zenodo.25502696", "identifier": "https://doi.org/10.5281/zenodo.25502696", "inLanguage": ["en", "it", "fr", "es", "ar"], "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "HOPE Atlas", "url": "https://hopeatlas.info/"}, "isBasedOn": "https://missingmigrants.iom.int/", "keywords": ["migrant deaths", "Mediterranean", "shipwrecks", "search and rescue", "missing migrants", "migration"], "temporalCoverage": "2014-01-01/2026-12-18", "spatialCoverage": {"@type": "Place", "name": "Mediterranean Sea"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hopeatlas.info/data/incidents.json"}]}</script>
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@type": "Dataset", "name": "HOPE Atlas: Humanitarian Open Platform for Evidence on Mediterranean crossings", "description": "Since January 2014, IOM has recorded 35,961 people dead or missing in 3,186 incidents in the Mediterranean. 64% of them were never found. These are minimum counts: many shipwrecks are never recorded.", "url": "https://hopeatlas.info/", "sameAs": "https://doi.org/10.5281/zenodo.25502696", "identifier": "https://doi.org/10.5281/zenodo.25502696", "inLanguage": ["en", "it", "fr", "es", "ar"], "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "HOPE Atlas", "url": "https://hopeatlas.info/"}, "isBasedOn": "https://missingmigrants.iom.int/", "keywords": ["migrant deaths", "Mediterranean", "shipwrecks", "search and rescue", "missing migrants", "migration"], "temporalCoverage": "2014-01-01/2026-12-27", "spatialCoverage": {"@type": "Place", "name": "Mediterranean Sea"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hopeatlas.info/data/incidents.json"}]}</script>
 </head>
 <body>
 <a class="skip" href="#tabs">Skip to content</a>
@@ -33,7 +33,7 @@
   <div class="brand">
     <h1><span data-i18n="title">HOPE Atlas</span></h1>
     <p class="sub"><b data-i18n="subtitle">Plateforme humanitaire ouverte de données sur les traversées de la Méditerranée</b> · <span data-t="tagline">Vies perdues en Méditerranée, 2014–2026</span></p>
-    <p class="ver" data-t="version">Version 1.1 · données jusqu&#x27;au 18 décembre 2026 · OIM, Missing Migrants Project</p>
+    <p class="ver" data-t="version">Version 1.1 · données jusqu&#x27;au 27 décembre 2026 · OIM, Missing Migrants Project</p>
   </div>
   <label class="langsel"><span data-i18n="language">Langue</span>
     <select id="lang" aria-label="Language">
@@ -43,7 +43,7 @@
   </label>
 </header>
 <p class="trnote" id="trnote" data-i18n="translation_note" hidden>Traduction assistée en attente de relecture par un locuteur natif. Le texte anglais fait foi.</p>
-<p class="lede" data-t="lede">Depuis janvier 2014, l&#x27;OIM a enregistré 35 954 personnes mortes ou disparues dans 3 182 incidents en Méditerranée. 64 % d&#x27;entre elles n&#x27;ont jamais été retrouvées. Ce sont des chiffres minimaux : de nombreux naufrages ne sont jamais enregistrés.</p>
+<p class="lede" data-t="lede">Depuis janvier 2014, l&#x27;OIM a enregistré 35 961 personnes mortes ou disparues dans 3 186 incidents en Méditerranée. 64 % d&#x27;entre elles n&#x27;ont jamais été retrouvées. Ce sont des chiffres minimaux : de nombreux naufrages ne sont jamais enregistrés.</p>
 
 <nav class="tabs" role="tablist" id="tabs">
   <button role="tab" type="button" data-tab="overview" aria-selected="true" data-i18n="tab_overview">Vue d&#x27;ensemble</button>

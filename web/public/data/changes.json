@@ -1,12 +1,18 @@
 {
- "incidents": 3182,
- "victims": 35954,
+ "incidents": 3186,
+ "victims": 35961,
  "added": [
-  "2026.MMP1581"
+  "2026.MMP1584",
+  "2026.MMP1585",
+  "2026.MMP1587",
+  "2026.MMP1588",
+  "2026.MMP1589"
  ],
- "removed": [],
+ "removed": [
+  "2026.MMP1575"
+ ],
  "revised": [
   "2026.MMP1564"
  ],
- "victims_before": 35946
+ "victims_before": 35954
 }
