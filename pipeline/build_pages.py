@@ -112,7 +112,7 @@ def main_pages(inc, dicts, st, ver):
     for L in LANGS:
         d = dict(dicts["en"]); d.update(dicts[L])
         v = {"victims": nf(st["victims"], L), "incidents": nf(st["incidents"], L), "missing_share": pct(st["missing_share"], L),
-             "last_year": st["last"][:4], "version": ver, "last_date": dlong(st["last"], L)}
+             "last_year": st["last"][:4], "version": ver, "last_date": dlong(st["last"], L), "checked_date": dlong(st["checked"], L)}
         lede = fill(d["lede"], v)
         desc = lede if len(lede) < 300 else lede[:297] + "…"
         url = SITE + PAGE[L]
@@ -272,13 +272,17 @@ def sitemap(inc):
 
 
 def main():
-    inc = json.loads((PUB / "data/incidents.json").read_text())["rows"]
+    incf = json.loads((PUB / "data/incidents.json").read_text())
+    inc = incf["rows"]
+    # the date the IOM file was last downloaded, shown next to the latest incident date
+    checked = next((m["value"][:10] for m in incf.get("meta", []) if m.get("label") == "Downloaded"), None)
     dicts = {L: json.loads((PUB / f"i18n/{L}.json").read_text()) for L in LANGS}
     ver = "1.0"
     m = re.search(r"version:\s*'([\d.]+)'", (PUB / "site.js").read_text())
     if m:
         ver = m.group(1)
     st = stats(inc)
+    st["checked"] = checked or st["last"]
     main_pages(inc, dicts, st, ver)
     n = incident_pages(inc, dicts)
     question_pages(inc, st, dicts)

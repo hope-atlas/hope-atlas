@@ -27,6 +27,7 @@
       children: H.nf(d3.sum(inc, (d) => d.children || 0)), females: H.nf(d3.sum(inc, (d) => d.females || 0)),
       flagged: H.nf(flagged.length), flagged_victims: H.nf(d3.sum(flagged, (d) => d.total)), cumulative: H.nf(inc.filter((d) => d.cumulative).length),
       high_share: H.pct(d3.sum(inc.filter((d) => qmax(d.quality) >= 4), (d) => d.total) / V),
+      checked_date: H.date(D.checked.slice(0, 10) || lastDate, { month: 'long' }),
       last_date: H.date(lastDate, { month: 'long' }), last_year: lastDate.slice(0, 4), version: VERSION, year: lastDate.slice(0, 4),
     };
     S.to = lastDate;
@@ -718,6 +719,8 @@
       H.loadJSON('data/incidents.json'), H.loadJSON('data/crossings.json'), H.loadJSON('data/estimates.json'), H.loadJSON('data/land.json'),
       H.loadJSON('data/hotspots.json').catch(() => null), H.loadJSON('data/outlook.json').catch(() => null)]);
     D = { inc: inc.rows, cross: cross.rows, est: est.rows, land, hot, out, links: null };
+    // when the IOM file was last downloaded (incidents.json meta), shown next to the latest incident date
+    D.checked = ((inc.meta || []).find((m) => m.label === 'Downloaded') || {}).value || '';
     // the sea-state layer only works with a recent forecast: grey the button out otherwise
     const fresh = out && out.rows && out.rows.length && (Date.now() - Date.parse(out.issued)) < 3 * 864e5;
     if (!fresh) { D.out = null; const b = $('[data-mode="seastate"]'); if (b) { b.disabled = true; b.title = H.t('out_none'); b.setAttribute('aria-disabled', 'true'); } }

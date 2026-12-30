@@ -4,7 +4,7 @@
  "title": "HOPE Atlas",
  "subtitle": "Humanitarian Open Platform for Evidence on Mediterranean crossings",
  "tagline": "Lives lost in the Mediterranean, 2014–{last_year}",
- "version": "Version {version} · data to {last_date} · IOM Missing Migrants Project",
+ "version": "Version {version} · IOM Missing Migrants Project data, checked {checked_date} · latest recorded incident {last_date}",
  "lede": "Since January 2014, IOM has recorded {victims} people dead or missing in {incidents} incidents in the Mediterranean. {missing_share} of them were never found. These are minimum counts: many shipwrecks are never recorded.",
  "warn_title": "Content warning.",
  "warn_text": "This site is about deaths at sea, including children. Each incident links to its original report; some reports contain photographs or video of victims.",

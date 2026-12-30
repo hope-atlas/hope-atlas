@@ -4,7 +4,7 @@
  "title": "HOPE Atlas",
  "subtitle": "Plataforma humanitaria abierta de evidencias sobre las travesías del Mediterráneo",
  "tagline": "Vidas perdidas en el Mediterráneo, 2014–{last_year}",
- "version": "Versión {version} · datos hasta el {last_date} · OIM, Missing Migrants Project",
+ "version": "Versión {version} · datos de la OIM, Missing Migrants Project, consultados el {checked_date} · último incidente registrado: {last_date}",
  "lede": "Desde enero de 2014, la OIM ha registrado {victims} personas muertas o desaparecidas en {incidents} incidentes en el Mediterráneo. El {missing_share} nunca fue encontrado. Son cifras mínimas: muchos naufragios nunca se registran.",
  "warn_title": "Aviso de contenido.",
  "warn_text": "Este sitio trata de muertes en el mar, también de niños. Cada incidente enlaza con su informe original; algunos contienen fotos o vídeos de las víctimas.",
