@@ -450,7 +450,8 @@ a:hover{color:var(--accent)}
 .top{border-top:10px solid var(--ink);padding-top:14px;position:relative}
 .top::before{content:"";position:absolute;top:-10px;inset-inline-start:0;width:120px;height:10px;background:var(--signal)}
 h1,.inc-head h1{font-family:var(--display);font-weight:800;font-stretch:72%;text-transform:uppercase;letter-spacing:.005em;line-height:.92}
-h1{font-size:clamp(46px,7vw,84px)}
+h1{font-size:clamp(34px,4.6vw,56px)}
+.top h1{font-size:clamp(46px,7vw,84px)}
 [dir="rtl"] h1{font-stretch:100%;text-transform:none}
 .sub{font-family:var(--ui);font-size:15px;margin-top:10px}.sub b{font-weight:700}
 .ver{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted);text-transform:uppercase}
@@ -573,6 +574,7 @@ a{text-decoration-color:var(--axis);text-decoration-thickness:1px}
 a:hover{text-decoration-color:var(--accent)}
 .xmap .sel>div,#wx-stats>div{padding-inline-end:14px;margin-inline-end:14px}
 .xmap .sel .v,#wx-stats .v{font-size:30px}
-.xmap .sel,#wx-stats{flex-wrap:nowrap;overflow-x:auto}
+@media (min-width:901px){.xmap .sel,#wx-stats{flex-wrap:nowrap}}
+@media (max-width:900px){.xgrid{grid-template-columns:minmax(0,1fr)}.sel>div{padding-inline-end:12px;margin-inline-end:12px}.sel .v,.xmap .sel .v{font-size:26px}}
 @media (max-width:700px){.sec[data-fold]>h2{justify-content:flex-start}.sec[data-fold]>h2::after{margin-inline-start:auto;padding-inline-start:12px}}
 [dir="rtl"] .ver,[dir="rtl"] .tag,[dir="rtl"] .lbl,[dir="rtl"] h2.grp,[dir="rtl"] .mini h3,[dir="rtl"] .tl>summary,[dir="rtl"] .tbl th,[dir="rtl"] .hc-sv,[dir="rtl"] .foot{font-family:var(--ui);letter-spacing:0;text-transform:none}

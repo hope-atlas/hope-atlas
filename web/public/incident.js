@@ -20,13 +20,19 @@
   const facts = () => H.dossierFacts(D.tl, D.r, D.F, { near: D.near, img: D.img, dep: D.dep });
   const known = (f, id) => f[id] && f[id].status === 'known' ? f[id].value : null;
   const plain = (v) => (v ? String(v).split(' · IOM:')[0] : v);
-  const lc = (v) => (v && H.lang !== 'de' ? v.charAt(0).toLowerCase() + v.slice(1) : v);
+  // lower-case the first letter to run on in a sentence, but never a name (days, months, places, agencies)
+  const NAMES = /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|[A-Z]{2,}|[A-Z][a-z]+\s+[A-Z])/;
+  const lc = (v) => (v && !NAMES.test(v) ? v.charAt(0).toLowerCase() + v.slice(1) : v);
+  // values from the record often end with their own full stop; the sentence adds one
+  const end = (v) => (v == null ? v : String(v).trim().replace(/[\s.;:,]+$/, ''));
+  // a short place name: IOM's first clause, without the departure note or brackets
+  const shortPlace = (r) => (r.location || '').trim().split(/\s+-\s+|\.\s/)[0].replace(/\s*\(.*$/, '').replace(/[\s.,;]+$/, '').slice(0, 90);
 
   function header() {
     const r = D.r;
     $('#inc-tag').textContent = H.t(r.route) + ' ' + H.t('route_suffix') + (r.corridor ? ' · ' + r.corridor : '');
     // a short place for the heading; IOM's full location text stays in the full record below
-    const place = (r.location || '').split(/\s+-\s+|\.\s/)[0].replace(/\s*\(.*$/, '').slice(0, 90);
+    const place = shortPlace(r);
     $('#inc-title').textContent = H.date(r.date, { month: 'long' }) + (place ? ' · ' + place : '');
     $('#inc-sub').textContent = H.t('rec_id', { id: r.id }) + ' · ' + H.t('source_quality', { q: r.quality_max || '?' }) + (r.source ? ' · ' + r.source : '');
     document.title = H.date(r.date, { month: 'long' }) + ': ' + H.nf(r.total) + ' ' + H.t('dead_missing') + (place ? ' · ' + place : '') + ' · HOPE Atlas';
@@ -38,14 +44,14 @@
   /* A short account built only from answers marked known, each sentence traceable to the record below. */
   function story() {
     const r = D.r, f = facts(), parts = [];
-    const dep = plain(known(f, 'departure_place')), when = lc(known(f, 'departure_time')), boat = lc(known(f, 'boat'));
+    const dep = end(plain(known(f, 'departure_place'))), when = end(lc(known(f, 'departure_time'))), boat = end(lc(known(f, 'boat')));
     if (dep || boat) parts.push(H.t('st_left', { boat: boat || H.t('st_a_boat'), dep: dep || H.t('st_unknown_place'), when: when ? ' (' + when + ')' : '' }));
-    const nat = known(f, 'nationalities'); if (nat) parts.push(H.t('st_people', { v: nat }));
-    parts.push(H.t('st_toll', { date: H.date(r.date, { month: 'long' }), where: r.location || r.country || H.t('st_unknown_place'), n: H.nf(r.total) }) +
-      (r.children ? ' ' + H.t('children_among', { n: H.nf(r.children) }) + '.' : ''));
-    const det = f.detected; if (det && det.status === 'known') parts.push(H.t('st_detected', { v: det.value }));
-    const call = f.distress_call; parts.push(call && call.status === 'known' ? H.t('st_call', { v: call.value }) : H.t('st_call_unknown'));
-    const inv = known(f, 'investigation'); if (inv) parts.push(H.t('st_inv', { v: inv }));
+    const nat = known(f, 'nationalities'); if (nat) parts.push(H.t('st_people', { v: end(nat) }));
+    parts.push(H.tn('st_toll', r.total, { date: H.date(r.date, { month: 'long' }), where: lc(shortPlace(r)) || r.country || H.t('st_unknown_place') }) +
+      (r.children ? ' ' + H.tn('children_among', r.children) + '.' : ''));
+    const det = f.detected; if (det && det.status === 'known') parts.push(H.t('st_detected', { v: end(det.value) }));
+    const call = f.distress_call; parts.push(call && call.status === 'known' ? H.t('st_call', { v: end(call.value) }) : H.t('st_call_unknown'));
+    const inv = known(f, 'investigation'); if (inv) parts.push(H.t('st_inv', { v: end(inv) }));
     const pub = D.F.fields.filter((x) => x.public), k = pub.filter((x) => f[x.id] && f[x.id].status === 'known').length;
     parts.push(H.t('st_gaps', { k, n: pub.length }));
     $('#inc-story').textContent = parts.join(' ');
@@ -107,7 +113,7 @@
     const li = (t) => ul.append(el('li', null, t));
     li(H.t('cons_dead', { n: H.nf(r.dead || 0) }));
     if (r.missing) li(H.t('cons_missing', { n: H.nf(r.missing) }));
-    if (r.children) li(H.t('children_among', { n: H.nf(r.children) }));
+    if (r.children) li(H.tn('children_among', r.children));
     if (r.survivors) li(H.t('cons_survivors', { n: H.nf(r.survivors) }));
     ['investigation', 'drivers_charged', 'organisers', 'comms_records'].forEach((id) => {
       const q = D.F.fields.find((x) => x.id === id), v = f[id];

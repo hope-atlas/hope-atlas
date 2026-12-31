@@ -51,7 +51,11 @@ def dlong(d, lang):
     y, m, dd = d.split("-")
     mon = MONTHS[lang].split()[int(m) - 1]
     dd = str(int(dd))
-    return f"{mon} {dd}, {y}" if lang == "en" else f"{dd} {mon} {y}"
+    if lang == "en":
+        return f"{mon} {dd}, {y}"
+    if lang == "es":  # Spanish writes "30 de diciembre de 2026", as the browser's own date format does
+        return f"{dd} de {mon} de {y}"
+    return f"{dd} {mon} {y}"
 
 
 def fill(t, v):

@@ -13,6 +13,14 @@
     if (typeof s !== 'string') return key;
     return s.replace(/\{(\w+)\}/g, (m, k) => { const v = (vars || H.vars)[k]; return v === undefined ? m : String(v); });
   };
+  /* Count-aware text: tries key_one, key_two, key_few, key_many, key_other (the language's own plural rules), then key. */
+  H.tn = (key, n, vars) => {
+    let cat = 'other'; try { cat = new Intl.PluralRules(H.locale()).select(n); } catch (e) { /* older browsers: plain key */ }
+    const k = key + '_' + cat;
+    // this language's own form for the count, else its general form; English only if the language has neither
+    const use = H.dict[k] !== undefined ? k : H.dict[key] !== undefined ? key : H.en[k] !== undefined ? k : key;
+    return H.t(use, Object.assign({ n: H.nf(n) }, vars || {}));
+  };
   H.tc = (corridor) => (H.dict.corr && H.dict.corr[corridor]) || corridor;
   /* On hopeatlas.info (and a local test server) each record and language has its own page; elsewhere (previews) the query form is used. */
   H.ownSite = /(^|\.)hopeatlas\.info$|^localhost$|^127\./.test(location.hostname);

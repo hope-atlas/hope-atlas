@@ -63,7 +63,7 @@
     const [x, y] = d3.pointer(ev, el); tt.replaceChildren();
     H.line(tt, H.date(r.date, { month: 'long' }) + ' · ' + H.t(r.route) + ' ' + H.t('route_suffix')).style.fontWeight = '600';
     H.line(tt, H.nf(r.total) + ' ' + H.t('dead_missing') + (r.dead != null ? ` (${H.nf(r.dead)} ${H.t('dead')}, ${H.nf(r.missing || 0)} ${H.t('missing')})` : '') + (r.survivors != null ? `, ${H.nf(r.survivors)} ${H.t('survivors')}` : ''));
-    if (r.children) H.line(tt, H.t('children_among', { n: H.nf(r.children) }));
+    if (r.children) H.line(tt, H.tn('children_among', r.children));
     if (r.location) H.line(tt, r.location, 'm');
     H.line(tt, (r.cause || '') + ' · ' + H.t('source_quality', { q: qmax(r.quality) }) + (r.source ? ' · ' + r.source : ''), 'm');
     tt.classList.remove('pin');
