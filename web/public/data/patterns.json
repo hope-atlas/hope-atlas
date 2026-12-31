@@ -1,5 +1,5 @@
 {
-"issued": "2026-12-30T20:28Z",
+"issued": "2026-12-31T13:03Z",
 "month": 12,
 "years": "2014–2025",
 "data_to": "2026-12-27",
@@ -210,8 +210,8 @@
 "route": "Western",
 "same_month": 45,
 "same_month_incidents": 21,
-"last12": 172,
-"prev_avg12": 39.0,
+"last12": 171,
+"prev_avg12": 39.3,
 "port": "Ceuta",
 "port_km": 46
 },
@@ -661,8 +661,8 @@
 "route": "Central",
 "same_month": 46,
 "same_month_incidents": 3,
-"last12": 119,
-"prev_avg12": 156.3,
+"last12": 117,
+"prev_avg12": 157.0,
 "port": "Lampedusa",
 "port_km": 150
 },
